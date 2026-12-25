@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { getCurrentSession, isAdminRole } from "@/lib/auth";
+import { getCurrentSession } from "@/lib/auth";
 import {
   readDocument,
   sanitizeDownloadFilename,
@@ -19,6 +19,18 @@ export async function GET(
       );
     }
 
+    // Re-check active status & current role from DB
+    const currentUser = await prisma.user.findUnique({
+      where: { id: session.sub },
+      select: { isActive: true, role: true },
+    });
+    if (!currentUser || !currentUser.isActive) {
+      return NextResponse.json(
+        { error: "Account is inactive." },
+        { status: 401 }
+      );
+    }
+
     const { docId } = await context.params;
     const doc = await prisma.applicationDocument.findUnique({
       where: { id: docId },
@@ -28,7 +40,10 @@ export async function GET(
         storedName: true,
         mimeType: true,
         application: {
-          select: { customerId: true },
+          select: {
+            customerId: true,
+            assignedConsultantId: true,
+          },
         },
       },
     });
@@ -40,9 +55,19 @@ export async function GET(
       );
     }
 
-    const isOwner = doc.application.customerId === session.sub;
-    const isStaff = isAdminRole(session.role);
-    if (!isOwner && !isStaff) {
+    // Strict RBAC:
+    // - SUPER_ADMIN: any document
+    // - CONSULTANT: only applications assigned to them
+    // - CUSTOMER: only their own application
+    // - STAFF: NO document access (403)
+    const role = currentUser.role;
+    const allowed =
+      role === "SUPER_ADMIN" ||
+      (role === "CONSULTANT" &&
+        doc.application.assignedConsultantId === session.sub) ||
+      (role === "CUSTOMER" && doc.application.customerId === session.sub);
+
+    if (!allowed) {
       return NextResponse.json(
         { error: "Forbidden: you do not have access to this document." },
         { status: 403 }

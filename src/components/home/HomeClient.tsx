@@ -21,7 +21,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
-import { getWhatsAppUrl, siteSettings } from "@/config/site-settings";
+import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { PublicFaqItem, PublicVisaCardItem } from "@/lib/home-data";
 import { Badge } from "@/components/ui/Badge";
@@ -253,6 +253,7 @@ const copy = {
 };
 
 export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
+  const siteSettings = useSiteSettings();
   const { lang } = useLanguage();
   const t = copy[lang];
 
@@ -795,7 +796,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                   {t.ctaEligibility}
                 </Link>
                 <a
-                  href={getWhatsAppUrl()}
+                  href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappDefaultMessage)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={buttonClasses({

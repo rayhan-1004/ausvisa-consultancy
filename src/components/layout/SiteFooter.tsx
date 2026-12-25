@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { Mail, MapPin, Phone, Scale } from "lucide-react";
-import { siteSettings } from "@/config/site-settings";
+import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function SiteFooter() {
+  const siteSettings = useSiteSettings();
   const { lang } = useLanguage();
   const year = new Date().getFullYear();
 

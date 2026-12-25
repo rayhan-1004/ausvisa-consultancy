@@ -10,7 +10,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { getWhatsAppUrl, siteSettings } from "@/config/site-settings";
+import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -30,6 +30,7 @@ interface VisaOption {
 }
 
 export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
+  const siteSettings = useSiteSettings();
   const { lang } = useLanguage();
   const [fullName, setFullName] = React.useState("");
   const [phone, setPhone] = React.useState("");
@@ -355,7 +356,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
 
                 <div className="pt-2">
                   <a
-                    href={getWhatsAppUrl()}
+                    href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappDefaultMessage)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={buttonClasses({

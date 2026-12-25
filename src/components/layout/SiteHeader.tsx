@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Menu, Phone, X } from "lucide-react";
-import { siteSettings } from "@/config/site-settings";
+import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { buttonClasses } from "@/components/ui/Button";
 
@@ -48,6 +48,7 @@ const navCopy = {
 };
 
 export function SiteHeader({ sessionUser }: SiteHeaderProps) {
+  const siteSettings = useSiteSettings();
   const { lang, toggleLang } = useLanguage();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);

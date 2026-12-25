@@ -5,8 +5,10 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { siteSettings } from "@/config/site-settings";
+import { getLiveSiteSettings } from "@/lib/site-settings-server";
 import { getCurrentSession, getDashboardPathForRole } from "@/lib/auth";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import { SiteSettingsProvider } from "@/components/settings/SiteSettingsProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -56,7 +58,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getCurrentSession();
+  const [session, liveSettings] = await Promise.all([
+    getCurrentSession(),
+    getLiveSiteSettings(),
+  ]);
   const sessionUser = session
     ? {
         fullName: session.fullName,
@@ -71,12 +76,14 @@ export default async function RootLayout({
       className={`${plusJakarta.variable} ${playfair.variable} ${notoBengali.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory-50 text-ink-900">
-        <LanguageProvider>
-          <SiteHeader sessionUser={sessionUser} />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <SiteFooter />
-          <FloatingWhatsApp />
-        </LanguageProvider>
+        <SiteSettingsProvider settings={liveSettings}>
+          <LanguageProvider>
+            <SiteHeader sessionUser={sessionUser} />
+            <main className="flex flex-1 flex-col">{children}</main>
+            <SiteFooter />
+            <FloatingWhatsApp />
+          </LanguageProvider>
+        </SiteSettingsProvider>
       </body>
     </html>
   );

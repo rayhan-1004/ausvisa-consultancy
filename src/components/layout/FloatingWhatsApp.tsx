@@ -2,20 +2,22 @@
 
 import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
-import { getWhatsAppUrl } from "@/config/site-settings";
+import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function FloatingWhatsApp() {
+  const siteSettings = useSiteSettings();
   const { lang } = useLanguage();
   const pathname = usePathname();
   const isVisaDetailPage =
     pathname.startsWith("/visas/") && pathname !== "/visas";
 
-  const href = getWhatsAppUrl(
+  const message = encodeURIComponent(
     lang === "bn"
       ? "আসসালামু আলাইকুম, আমি অস্ট্রেলিয়ান ভিসা পরামর্শের জন্য কথা বলতে চাই।"
-      : undefined
+      : siteSettings.whatsappDefaultMessage
   );
+  const href = `https://wa.me/${siteSettings.whatsappNumber}?text=${message}`;
 
   return (
     <a

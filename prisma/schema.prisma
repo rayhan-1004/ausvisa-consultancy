@@ -53,6 +53,9 @@ enum DocumentStatus {
 
 enum LeadStatus {
   NEW
+  CALLED
+  INTERESTED
+  APPLIED
   CONTACTED
   QUALIFIED
   CONVERTED
@@ -60,8 +63,10 @@ enum LeadStatus {
 }
 
 enum AppointmentStatus {
+  PENDING
   SCHEDULED
   CONFIRMED
+  RESCHEDULED
   COMPLETED
   CANCELLED
   NO_SHOW
@@ -110,6 +115,7 @@ model User {
   payments              Payment[]
   notifications         Notification[]
   blogPosts             BlogPost[]
+  applicationNotes      ApplicationNote[]
 
   @@index([role])
 }
@@ -219,6 +225,7 @@ model Application {
 
   documents     ApplicationDocument[]
   statusHistory ApplicationStatusHistory[]
+  notes         ApplicationNote[]
   payments      Payment[]
 
   @@index([customerId])
@@ -273,6 +280,18 @@ model ApplicationStatusHistory {
   @@index([applicationId])
 }
 
+model ApplicationNote {
+  id            String      @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  authorId      String?
+  author        User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  content       String
+  createdAt     DateTime    @default(now())
+
+  @@index([applicationId])
+}
+
 // ============================================================================
 // 8. LEAD, 9. APPOINTMENT, 10. PAYMENT, 11. NOTIFICATION
 // ============================================================================
@@ -291,6 +310,8 @@ model Lead {
   pointsScore      Int?
   recommendedVisas String?
   status           LeadStatus @default(NEW)
+  notes            String?
+  followUpDate     DateTime?
   assignedToId     String?
   assignedTo       User?      @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
   createdAt        DateTime   @default(now())
@@ -449,6 +470,10 @@ model SiteSetting {
   registrationNote   String?
   disclaimerEn       String
   disclaimerBn       String?
+  facebookUrl        String?
+  linkedinUrl        String?
+  youtubeUrl         String?
+  instagramUrl       String?
   defaultLanguage    String   @default("en")
   updatedAt          DateTime @updatedAt
 }
