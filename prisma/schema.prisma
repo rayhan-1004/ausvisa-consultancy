@@ -1,0 +1,426 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// ENUMS
+// ============================================================================
+
+enum Role {
+  SUPER_ADMIN
+  CONSULTANT
+  STAFF
+  CUSTOMER
+}
+
+enum VisaCategory {
+  STUDY
+  VISIT
+  SKILLED
+  EMPLOYER_SPONSORED
+  FAMILY
+  GRADUATE
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  DOCUMENTS_REQUIRED
+  LODGED
+  ADDITIONAL_INFO_REQUESTED
+  APPROVED
+  REFUSED
+  WITHDRAWN
+}
+
+enum DocumentStatus {
+  PENDING
+  UPLOADED
+  VERIFIED
+  REJECTED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum NotificationType {
+  INFO
+  APPLICATION_UPDATE
+  DOCUMENT_REQUEST
+  APPOINTMENT
+  PAYMENT
+  SYSTEM
+}
+
+// ============================================================================
+// 1. USER & 2. CUSTOMER PROFILE
+// ============================================================================
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  phone        String?
+  role         Role     @default(CUSTOMER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  customerProfile       CustomerProfile?
+  applications          Application[]              @relation("CustomerApplications")
+  assignedApplications  Application[]              @relation("ConsultantApplications")
+  statusChangesMade     ApplicationStatusHistory[] @relation("StatusChangedBy")
+  uploadedDocuments     ApplicationDocument[]      @relation("DocumentUploader")
+  verifiedDocuments     ApplicationDocument[]      @relation("DocumentVerifier")
+  assignedLeads         Lead[]                     @relation("LeadAssignee")
+  customerAppointments  Appointment[]              @relation("CustomerAppointments")
+  consultantAppointments Appointment[]             @relation("ConsultantAppointments")
+  payments              Payment[]
+  notifications         Notification[]
+  blogPosts             BlogPost[]
+
+  @@index([role])
+}
+
+model CustomerProfile {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateOfBirth          DateTime?
+  nationality          String?
+  passportNumber       String?
+  passportExpiry       DateTime?
+  currentCountry       String?
+  address              String?
+  highestEducation     String?
+  englishTestType      String?
+  englishTestScore     String?
+  occupation           String?
+  yearsOfExperience    Int?
+  maritalStatus        String?
+  preferredLanguage    String    @default("en")
+  notes                String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+// ============================================================================
+// 3. VISA TYPE & 4. VISA DOCUMENT REQUIREMENT
+// ============================================================================
+
+model VisaType {
+  id                    String       @id @default(cuid())
+  slug                  String       @unique
+  subclass              String
+  title                 String
+  titleBn               String?
+  category              VisaCategory
+  shortDescription      String
+  shortDescriptionBn    String?
+  overview              String?
+  eligibility           Json // Array of eligibility criteria strings
+  processSteps          Json // Array of { step: number, title: string, description: string }
+  governmentFee         String? // Intentionally nullable; never invent official govt fees
+  governmentFeeNote     String       @default("To be confirmed")
+  serviceChargeAmount   Decimal?     @db.Decimal(10, 2)
+  serviceChargeCurrency String       @default("AUD")
+  serviceChargeLabel    String? // e.g., "AUD 1,200 (DEMO)"
+  isServiceChargeDemo   Boolean      @default(true)
+  processingTimeNote    String?
+  isFeatured            Boolean      @default(true)
+  isActive              Boolean      @default(true)
+  displayOrder          Int          @default(0)
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  documentRequirements VisaDocumentRequirement[]
+  applications         Application[]
+  leads                Lead[]
+  appointments         Appointment[]
+  successStories       SuccessStory[]
+
+  @@index([category])
+  @@index([displayOrder])
+}
+
+model VisaDocumentRequirement {
+  id          String   @id @default(cuid())
+  visaTypeId  String
+  visaType    VisaType @relation(fields: [visaTypeId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  isMandatory Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  applicationDocuments ApplicationDocument[]
+
+  @@index([visaTypeId])
+}
+
+// ============================================================================
+// 5. APPLICATION, 6. APPLICATION DOCUMENT & 7. APPLICATION STATUS HISTORY
+// ============================================================================
+
+model Application {
+  id                   String            @id @default(cuid())
+  referenceCode        String            @unique
+  customerId           String
+  customer             User              @relation("CustomerApplications", fields: [customerId], references: [id], onDelete: Cascade)
+  assignedConsultantId String?
+  assignedConsultant   User?             @relation("ConsultantApplications", fields: [assignedConsultantId], references: [id], onDelete: SetNull)
+  visaTypeId           String
+  visaType             VisaType          @relation(fields: [visaTypeId], references: [id])
+  status               ApplicationStatus @default(DRAFT)
+  targetIntakeOrDate   String?
+  applicantNotes       String?
+  internalNotes        String?
+  submittedAt          DateTime?
+  lodgedAt             DateTime?
+  decidedAt            DateTime?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  documents     ApplicationDocument[]
+  statusHistory ApplicationStatusHistory[]
+  payments      Payment[]
+
+  @@index([customerId])
+  @@index([assignedConsultantId])
+  @@index([visaTypeId])
+  @@index([status])
+}
+
+model ApplicationDocument {
+  id                String                   @id @default(cuid())
+  applicationId     String
+  application       Application              @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  requirementId     String?
+  requirement       VisaDocumentRequirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  documentName      String
+  fileUrl           String?
+  fileSizeBytes     Int?
+  mimeType          String?
+  status            DocumentStatus           @default(PENDING)
+  reviewerNotes     String?
+  uploadedById      String?
+  uploadedBy        User?                    @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+  verifiedById      String?
+  verifiedBy        User?                    @relation("DocumentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+  uploadedAt        DateTime?
+  verifiedAt        DateTime?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+
+  @@index([applicationId])
+  @@index([status])
+}
+
+model ApplicationStatusHistory {
+  id            String             @id @default(cuid())
+  applicationId String
+  application   Application        @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  fromStatus    ApplicationStatus?
+  toStatus      ApplicationStatus
+  note          String?
+  changedById   String?
+  changedBy     User?              @relation("StatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime           @default(now())
+
+  @@index([applicationId])
+}
+
+// ============================================================================
+// 8. LEAD, 9. APPOINTMENT, 10. PAYMENT, 11. NOTIFICATION
+// ============================================================================
+
+model Lead {
+  id           String     @id @default(cuid())
+  fullName     String
+  email        String
+  phone        String
+  visaTypeId   String?
+  visaType     VisaType?  @relation(fields: [visaTypeId], references: [id], onDelete: SetNull)
+  source       String     @default("website")
+  message      String?
+  status       LeadStatus @default(NEW)
+  assignedToId String?
+  assignedTo   User?      @relation("LeadAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([status])
+  @@index([email])
+}
+
+model Appointment {
+  id           String            @id @default(cuid())
+  customerId   String?
+  customer     User?             @relation("CustomerAppointments", fields: [customerId], references: [id], onDelete: SetNull)
+  consultantId String?
+  consultant   User?             @relation("ConsultantAppointments", fields: [consultantId], references: [id], onDelete: SetNull)
+  visaTypeId   String?
+  visaType     VisaType?         @relation(fields: [visaTypeId], references: [id], onDelete: SetNull)
+  guestName    String?
+  guestEmail   String?
+  guestPhone   String?
+  scheduledAt  DateTime
+  durationMins Int               @default(30)
+  mode         String            @default("ONLINE") // ONLINE | IN_OFFICE | PHONE
+  meetingLink  String?
+  status       AppointmentStatus @default(SCHEDULED)
+  notes        String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([scheduledAt])
+  @@index([status])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  applicationId String?
+  application   Application?  @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  userId        String
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount        Decimal       @db.Decimal(10, 2)
+  currency      String        @default("AUD")
+  description   String
+  status        PaymentStatus @default(PENDING)
+  paymentMethod String?
+  transactionId String?       @unique
+  paidAt        DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([userId])
+  @@index([applicationId])
+  @@index([status])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  linkUrl   String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  @@index([userId, isRead])
+}
+
+// ============================================================================
+// 12. BLOG POST, 13. FAQ, 14. TESTIMONIAL, 15. SUCCESS STORY, 16. SITE SETTING
+// ============================================================================
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String
+  content     String
+  coverImage  String?
+  category    String?
+  authorId    String?
+  author      User?     @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished])
+}
+
+model Faq {
+  id          String   @id @default(cuid())
+  question    String
+  questionBn  String?
+  answer      String
+  answerBn    String?
+  category    String   @default("General")
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  clientName  String
+  clientRole  String?
+  visaLabel   String?
+  quote       String
+  rating      Int      @default(5)
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model SuccessStory {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  clientLabel String
+  visaTypeId  String?
+  visaType    VisaType? @relation(fields: [visaTypeId], references: [id], onDelete: SetNull)
+  summary     String
+  outcomeNote String?
+  timeline    String?
+  isPublished Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished])
+}
+
+model SiteSetting {
+  id                 String   @id @default("default")
+  agencyName         String
+  tagline            String?
+  phone              String
+  whatsappNumber     String
+  email              String
+  address            String
+  officeHours        String?
+  registrationNote   String?
+  disclaimerEn       String
+  disclaimerBn       String?
+  defaultLanguage    String   @default("en")
+  updatedAt          DateTime @updatedAt
+}

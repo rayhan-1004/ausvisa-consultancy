@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #081426;
+  --navy-900: #0d1f3c;
+  --navy-800: #162e54;
+  --navy-700: #23416e;
+  --gold-600: #946f21;
+  --gold-500: #b88e35;
+  --gold-400: #cfa953;
+  --gold-100: #f7f0df;
+  --ivory-50: #f9f8f5;
+  --ivory-100: #f1eee7;
+  --surface: #ffffff;
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-600: #475569;
+  --border-subtle: #e2dfd7;
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-100: var(--gold-100);
+  --color-ivory-50: var(--ivory-50);
+  --color-ivory-100: var(--ivory-100);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-600: var(--ink-600);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-jakarta), var(--font-bengali), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), var(--font-bengali), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--ivory-50);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
