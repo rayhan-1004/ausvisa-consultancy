@@ -46,8 +46,8 @@ export const siteSettings: SiteSettingsConfig = {
     process.env.NEXT_PUBLIC_AGENCY_ADDRESS ||
     "Level 8, Gulshan Avenue, Dhaka 1212, Bangladesh",
   addressBn: "লেভেল ৮, গুলশান এভিনিউ, ঢাকা ১২১২, বাংলাদেশ",
-  officeHours: "Sat – Thu: 10:00 AM – 6:30 PM (BST)",
-  officeHoursBn: "শনি – বৃহস্পতি: সকাল ১০:০০ – সন্ধ্যা ৬:৩০ (বিএসটি)",
+  officeHours: "Sat - Thu: 10:00 AM - 6:30 PM (BST)",
+  officeHoursBn: "শনি - বৃহস্পতি: সকাল ১০:০০ - সন্ধ্যা ৬:৩০ (বিএসটি)",
   disclaimerEn:
     "AusVisa Consultancy is an independent private visa consultancy and is NOT affiliated with, endorsed by, or part of the Australian Government or the Department of Home Affairs. Official Australian visa information and direct application portals are available at immi.homeaffairs.gov.au. Visa decisions are made solely by the Australian Department of Home Affairs; we do not guarantee visa approval, processing times, or outcomes.",
   disclaimerBn:

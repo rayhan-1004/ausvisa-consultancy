@@ -151,7 +151,7 @@ export async function POST(request: Request) {
         visaTypeId: matchedVisa?.id ?? null,
         source: "ELIGIBILITY_CHECK",
         preferredContact: data.preferredContact,
-        message: `Eligibility check (${data.visaInterest}) — Est. points: ${points.baseScore}`,
+        message: `Eligibility check (${data.visaInterest}), Est. points: ${points.baseScore}`,
         answers: answersPayload,
         pointsScore: points.baseScore,
         recommendedVisas: recommendedLabel,

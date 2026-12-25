@@ -15,7 +15,7 @@ export default function NotFound() {
           <Compass className="h-7 w-7" aria-hidden="true" />
         </div>
         <p className="mt-5 font-mono text-xs font-bold uppercase tracking-widest text-gold-600">
-          404 — {lang === "bn" ? "পৃষ্ঠা পাওয়া যায়নি" : "Page Not Found"}
+          404, {lang === "bn" ? "পৃষ্ঠা পাওয়া যায়নি" : "Page Not Found"}
         </p>
         <h1 className="mt-2 font-serif text-3xl font-semibold text-navy-900">
           {lang === "bn"

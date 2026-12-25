@@ -176,7 +176,7 @@ export function EligibilityWizardClient() {
       ) {
         return lang === "bn"
           ? "সঠিক কর্মঅভিজ্ঞতার বছর লিখুন।"
-          : "Please enter valid years of work experience (0–50).";
+          : "Please enter valid years of work experience (0-50).";
       }
       return null;
     }
@@ -745,15 +745,15 @@ export function EligibilityWizardClient() {
                           className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 disabled:bg-ivory-100 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="SUPERIOR">
-                            Superior (IELTS 8 / PTE 79) — 20 pts
+                            Superior (IELTS 8 / PTE 79), 20 pts
                           </option>
                           <option value="PROFICIENT">
-                            Proficient (IELTS 7 / PTE 65) — 10 pts
+                            Proficient (IELTS 7 / PTE 65), 10 pts
                           </option>
                           <option value="COMPETENT">
-                            Competent (IELTS 6 / PTE 50) — 0 pts
+                            Competent (IELTS 6 / PTE 50), 0 pts
                           </option>
-                          <option value="NONE">Below Competent / None — 0 pts</option>
+                          <option value="NONE">Below Competent / None, 0 pts</option>
                         </select>
                       </div>
                     </div>
@@ -812,7 +812,7 @@ export function EligibilityWizardClient() {
                         >
                           <option value="NO">No (0 pts)</option>
                           <option value="YES">
-                            Yes — 2+ years CRICOS study in Australia (+5 pts)
+                            Yes, 2+ years CRICOS study in Australia (+5 pts)
                           </option>
                         </select>
                       </div>

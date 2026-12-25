@@ -264,8 +264,8 @@ export function VisaDetailClient({
                     </p>
                     <p className="mt-2 text-sm font-semibold text-navy-900">
                       {lang === "bn"
-                        ? "নিশ্চিত করা হবে — অফিসিয়াল সোর্স যাচাই করুন"
-                        : "To be confirmed — check official source"}
+                        ? "নিশ্চিত করা হবে, অফিসিয়াল সোর্স যাচাই করুন"
+                        : "To be confirmed, check official source"}
                     </p>
                     <a
                       href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing"

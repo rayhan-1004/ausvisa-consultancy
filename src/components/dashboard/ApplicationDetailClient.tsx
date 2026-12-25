@@ -65,7 +65,7 @@ function SummaryRow({ label, value }: { label: string; value?: string | null }) 
     <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:justify-between sm:gap-4">
       <span className="text-xs font-medium text-ink-600">{label}</span>
       <span className="text-sm font-medium text-navy-900 sm:text-right break-words">
-        {value && value.trim() !== "" ? value : "—"}
+        {value && value.trim() !== "" ? value : "-"}
       </span>
     </div>
   );
@@ -230,7 +230,7 @@ export function ApplicationDetailClient({
                 label="English Test"
                 value={
                   f.englishTestType && f.englishTestType !== "NONE"
-                    ? `${f.englishTestType} — Score: ${f.englishOverallScore || "—"} (${f.englishTestDate || "—"})`
+                    ? `${f.englishTestType}, Score: ${f.englishOverallScore || "-"} (${f.englishTestDate || "-"})`
                     : "None"
                 }
               />
@@ -238,7 +238,7 @@ export function ApplicationDetailClient({
                 label="Previous Visa Refusal"
                 value={
                   f.hasVisaRefusal
-                    ? `Yes — ${f.visaRefusalDetails || ""}`
+                    ? `Yes, ${f.visaRefusalDetails || ""}`
                     : "No"
                 }
               />

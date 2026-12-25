@@ -79,13 +79,13 @@ Statements without evidence carry limited weight. Ensure your academic transcrip
     publishedAt: "2026-10-25T09:00:00Z",
     content: `Skilled professionals aiming to migrate to Australia typically compare three points-tested subclasses: Subclass 189 (Skilled Independent), Subclass 190 (Skilled Nominated), and Subclass 491 (Skilled Work Regional). Understanding the practical differences helps you focus your preparation where your occupation has realistic prospects.
 
-### Subclass 189 — Skilled Independent (Permanent)
+### Subclass 189, Skilled Independent (Permanent)
 Subclass 189 requires no state nomination or employer sponsorship and grants immediate permanent residence anywhere in Australia. However, invitation rounds are competitive and depend heavily on federal priority occupations and high SkillSelect points.
 
-### Subclass 190 — Skilled Nominated (Permanent)
+### Subclass 190, Skilled Nominated (Permanent)
 Subclass 190 adds 5 points through nomination by an Australian State or Territory government. Each jurisdiction publishes its own occupation list, Registration of Interest (ROI) criteria, and residency or work experience preferences. Nominated applicants commit to living and working in the nominating state initially.
 
-### Subclass 491 — Skilled Work Regional (5-Year Provisional)
+### Subclass 491, Skilled Work Regional (5-Year Provisional)
 Subclass 491 adds 15 points through regional state nomination or eligible regional family sponsorship. Visa holders live, work, and study in designated regional areas (which include major growth cities like Adelaide, Perth, Gold Coast, and Canberra) and may transition to permanent residence via Subclass 191 once residency and compliance criteria are met.
 
 ### Practical First Step
@@ -144,7 +144,7 @@ Different visa subclasses apply specific validity rules to English test reports 
     title: "Skills in Demand (Subclass 482): What Applicants and Employers Should Know",
     titleBn: "স্কিলস ইন ডিমান্ড (সাবক্লাস ৪৮২): নিয়োগকর্তা স্পন্সরড ওয়ার্ক ভিসার মূল বিষয়সমূহ",
     excerpt:
-      "An overview of the three stages of employer sponsorship — business approval, position nomination, and visa application — plus common compliance checks.",
+      "An overview of the three stages of employer sponsorship, business approval, position nomination, and visa application, plus common compliance checks.",
     excerptBn:
       "অস্ট্রেলিয়ান নিয়োগকর্তার স্পন্সরশিপ অনুমোদন, পদ নমিনেশন এবং কর্মীর ভিসা আবেদনের তিনটি ধাপ ও প্রয়োজনীয় শর্তাবলি।",
     category: "Employer Sponsored",
@@ -192,7 +192,7 @@ Consistent relationship statements from both partners detailing how you met, how
 export const TESTIMONIAL_SEED_DATA: TestimonialSeedItem[] = [
   {
     clientName: "Rafiqul Islam (DEMO)",
-    clientRole: "Master of IT Applicant — Dhaka",
+    clientRole: "Master of IT Applicant, Dhaka",
     visaLabel: "Student Visa (Subclass 500)",
     quote:
       "DEMO TESTIMONIAL: The document checklist and Genuine Student review helped me fix two gaps in my financial sponsor file before lodging. Every consultancy fee was explained in writing upfront.",
@@ -201,7 +201,7 @@ export const TESTIMONIAL_SEED_DATA: TestimonialSeedItem[] = [
   },
   {
     clientName: "Farzana Akter (DEMO)",
-    clientRole: "Civil Engineer — Chattogram",
+    clientRole: "Civil Engineer, Chattogram",
     visaLabel: "Skilled Nominated (Subclass 190)",
     quote:
       "DEMO TESTIMONIAL: Instead of making unrealistic promises, the consultant mapped out my Engineers Australia skills assessment and realistic state options step by step.",
@@ -210,7 +210,7 @@ export const TESTIMONIAL_SEED_DATA: TestimonialSeedItem[] = [
   },
   {
     clientName: "Tanvir Ahmed (DEMO)",
-    clientRole: "Software Developer — Sylhet",
+    clientRole: "Software Developer, Sylhet",
     visaLabel: "Skilled Work Regional (Subclass 491)",
     quote:
       "DEMO TESTIMONIAL: Having Bangla and English explanations for every employment reference requirement saved weeks of back-and-forth with my previous employers.",
@@ -219,7 +219,7 @@ export const TESTIMONIAL_SEED_DATA: TestimonialSeedItem[] = [
   },
   {
     clientName: "Sadia Chowdhury (DEMO)",
-    clientRole: "Family Visitor — Dhaka",
+    clientRole: "Family Visitor, Dhaka",
     visaLabel: "Visitor Visa (Subclass 600)",
     quote:
       "DEMO TESTIMONIAL: My parents' visitor application was organized cleanly with clear leave letters, bank history explanations, and realistic itinerary notes.",
@@ -228,7 +228,7 @@ export const TESTIMONIAL_SEED_DATA: TestimonialSeedItem[] = [
   },
   {
     clientName: "Kamrul Hasan (DEMO)",
-    clientRole: "Chef & Hospitality Specialist — Dhaka",
+    clientRole: "Chef & Hospitality Specialist, Dhaka",
     visaLabel: "Skills in Demand (Subclass 482)",
     quote:
       "DEMO TESTIMONIAL: They coordinated clearly on my qualifications, employment evidence, and health cover requirements while keeping official government charges completely transparent.",
@@ -237,7 +237,7 @@ export const TESTIMONIAL_SEED_DATA: TestimonialSeedItem[] = [
   },
   {
     clientName: "Nusrat Jahan (DEMO)",
-    clientRole: "Spouse Applicant — Khulna",
+    clientRole: "Spouse Applicant, Khulna",
     visaLabel: "Partner Visa (Subclass 309/100)",
     quote:
       "DEMO TESTIMONIAL: Organizing four-pillar relationship evidence felt overwhelming until the team broke it into a structured timeline with Form 888 guidance.",
@@ -250,7 +250,7 @@ export const SUCCESS_STORY_SEED_DATA: SuccessStorySeedItem[] = [
   {
     slug: "demo-student-500-masters-melbourne",
     title: "Structured Genuine Student File for Master of Data Science (DEMO)",
-    clientLabel: "DEMO CASE — Engineering Graduate, Dhaka",
+    clientLabel: "DEMO CASE, Engineering Graduate, Dhaka",
     visaSlug: "student-visa-500",
     summary:
       "DEMO CASE STUDY: Applicant had a 14-month gap between graduation and postgraduate admission. We documented their full-time junior analyst role with tax filings, payslips, and a focused GS statement linking coursework to career progression.",
@@ -261,7 +261,7 @@ export const SUCCESS_STORY_SEED_DATA: SuccessStorySeedItem[] = [
   {
     slug: "demo-skilled-190-state-nomination-audit",
     title: "Employment Evidence Audit for Skilled Nominated Pathway (DEMO)",
-    clientLabel: "DEMO CASE — Mechanical Engineer, Chattogram",
+    clientLabel: "DEMO CASE, Mechanical Engineer, Chattogram",
     visaSlug: "skilled-nominated-190",
     summary:
       "DEMO CASE STUDY: Reconciled 6 years of employment across three employers into verifiable reference letters, bank salary statements, and tax summaries prior to skills assessment and state ROI submission.",
@@ -272,7 +272,7 @@ export const SUCCESS_STORY_SEED_DATA: SuccessStorySeedItem[] = [
   {
     slug: "demo-partner-309-four-pillar-compilation",
     title: "Four-Pillar Evidence Compilation for Offshore Partner File (DEMO)",
-    clientLabel: "DEMO CASE — Married Couple, Dhaka & Sydney",
+    clientLabel: "DEMO CASE, Married Couple, Dhaka & Sydney",
     visaSlug: "partner-visa-309-100",
     summary:
       "DEMO CASE STUDY: Assembled chronological financial transfers, shared travel records, Form 888 declarations, and aligned relationship statements for a clean combined 309/100 submission.",
@@ -283,7 +283,7 @@ export const SUCCESS_STORY_SEED_DATA: SuccessStorySeedItem[] = [
   {
     slug: "demo-graduate-485-onshore-transition",
     title: "Timely Post-Study Transition to Temporary Graduate Visa (DEMO)",
-    clientLabel: "DEMO CASE — Accounting Graduate, Brisbane",
+    clientLabel: "DEMO CASE, Accounting Graduate, Brisbane",
     visaSlug: "temporary-graduate-485",
     summary:
       "DEMO CASE STUDY: Verified completion letter dates, scheduled English re-testing, arranged AFP clearance and OVHC ahead of student visa expiry to ensure uninterrupted lawful status.",
@@ -398,7 +398,7 @@ export const EXTENDED_FAQ_SEED_DATA: ExtendedFaqSeedItem[] = [
     question: "Can my spouse and children be included in my Australian visa application?",
     questionBn: "আমার অস্ট্রেলিয়ান ভিসা আবেদনে কি স্বামী/স্ত্রী এবং সন্তানদের অন্তর্ভুক্ত করা যাবে?",
     answer:
-      "Many Australian visas — including Student (500), Skilled (189/190/491), Skills in Demand (482), and Graduate (485) — allow eligible partners and dependent children to be included, subject to relationship, financial, health, and character evidence.",
+      "Many Australian visas, including Student (500), Skilled (189/190/491), Skills in Demand (482), and Graduate (485), allow eligible partners and dependent children to be included, subject to relationship, financial, health, and character evidence.",
     answerBn:
       "স্টুডেন্ট (৫০০), স্কিলড (১৮৯/১৯০/৪৯১), স্কিলস ইন ডিমান্ড (৪৮২) ও গ্র্যাজুয়েট (৪৮৫)-সহ অনেক ভিসায় প্রয়োজনীয় প্রমাণ সাপেক্ষে জীবনসঙ্গী ও নির্ভরশীল সন্তানদের অন্তর্ভুক্ত করা যায়।",
     category: "Visitor & Family",

@@ -67,13 +67,13 @@ export default async function InvoicePage({
         applicationCode:
           payment.application?.applicationCode ||
           payment.application?.referenceCode ||
-          "—",
+          "-",
         visaTitle: payment.application
           ? `${payment.application.visaType.title} (${payment.application.visaType.subclass})`
           : "Consultancy Service",
         amount: Number(payment.amount.toString()),
         method: payment.method,
-        transactionId: payment.transactionId || "—",
+        transactionId: payment.transactionId || "-",
         paidDate: payment.paidAt
           ? payment.paidAt.toLocaleDateString("en-AU")
           : payment.createdAt.toLocaleDateString("en-AU"),

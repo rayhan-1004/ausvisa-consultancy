@@ -13,7 +13,7 @@ const contactSchema = z.object({
     .trim()
     .min(10, "Please share at least 10 characters about your inquiry.")
     .max(2000),
-  // Honeypot field — must stay empty for legitimate users
+  // Honeypot field, must stay empty for legitimate users
   companyWebsite: z.string().max(200).optional().or(z.literal("")),
 });
 

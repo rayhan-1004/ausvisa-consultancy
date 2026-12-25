@@ -773,7 +773,7 @@ export const VISA_SEED_DATA: VisaSeedItem[] = [
         step: 1,
         title: "Pathway Comparison",
         description:
-          "Compare Subclass 870 (temporary up to 3–5 years), 143 (contributory), and 103 timelines and costs.",
+          "Compare Subclass 870 (temporary up to 3-5 years), 143 (contributory), and 103 timelines and costs.",
       },
       {
         step: 2,

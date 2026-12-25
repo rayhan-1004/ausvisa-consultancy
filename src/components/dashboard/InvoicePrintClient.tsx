@@ -94,14 +94,14 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
           </div>
         </div>
 
-        {/* Line Item — Mobile Stacked Card (hidden on sm+ and print) */}
+        {/* Line Item, Mobile Stacked Card (hidden on sm+ and print) */}
         <div className="mt-6 space-y-3 rounded-md border border-border-subtle p-3.5 text-sm sm:hidden print:hidden">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-600">
               Description
             </p>
             <p className="mt-0.5 font-medium text-navy-900">
-              Consultancy Service Charge — {invoice.visaTitle}
+              Consultancy Service Charge, {invoice.visaTitle}
             </p>
             <p className="text-xs text-ink-600">
               Application {invoice.applicationCode} (Private agency advisory fee only)
@@ -123,7 +123,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
           </div>
         </div>
 
-        {/* Line Item Table — Desktop & Print */}
+        {/* Line Item Table, Desktop & Print */}
         <div className="mt-8 hidden overflow-x-auto rounded-md border border-border-subtle sm:block print:block">
           <table className="w-full text-left text-sm">
             <thead className="bg-ivory-100 text-xs uppercase tracking-wider text-navy-900">
@@ -137,7 +137,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
               <tr>
                 <td className="px-4 py-4">
                   <p className="font-medium text-navy-900">
-                    Consultancy Service Charge — {invoice.visaTitle}
+                    Consultancy Service Charge, {invoice.visaTitle}
                   </p>
                   <p className="text-xs text-ink-600">
                     Application {invoice.applicationCode} (Private agency advisory fee only)

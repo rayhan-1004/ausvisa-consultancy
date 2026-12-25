@@ -925,7 +925,7 @@ export function ApplyWizardClient({
                     targetStep: 4,
                     title: "4. Education",
                     lines: [
-                      `${form.highestEducation} — ${form.institutionName}`,
+                      `${form.highestEducation}, ${form.institutionName}`,
                       `Year: ${form.passingYear} • Result: ${form.resultCgpa}`,
                     ],
                   },
@@ -946,7 +946,7 @@ export function ApplyWizardClient({
                         ? `${form.englishTestType}: ${form.englishOverallScore} (${form.englishTestDate})`
                         : "English Test: None",
                       form.hasVisaRefusal
-                        ? `Previous Refusal: Yes — ${form.visaRefusalDetails}`
+                        ? `Previous Refusal: Yes, ${form.visaRefusalDetails}`
                         : "Previous Refusal: No",
                     ],
                   },

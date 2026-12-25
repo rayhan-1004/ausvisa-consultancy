@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -53,18 +54,28 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* Header */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
+      {/* Header with Melbourne Australia backdrop */}
+      <section className="relative overflow-hidden bg-navy-950 text-white">
+        <div aria-hidden="true" className="absolute inset-0">
+          <Image
+            src="/images/melbourne-city.jpg"
+            alt="Melbourne city skyline in Australia"
+            fill
+            sizes="100vw"
+            className="object-cover object-center animate-ken-burns"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-950/80 to-navy-950/55" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <p className="animate-hero-up text-xs font-semibold uppercase tracking-widest text-gold-400">
             {lang === "bn" ? "আমাদের সম্পর্কে" : "About Our Practice"}
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="animate-hero-up animate-hero-delay-1 mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
             {lang === "bn"
-              ? `${siteSettings.agencyNameBn} — স্বচ্ছ ও সুসংগঠিত ভিসা পরামর্শ`
-              : `${siteSettings.agencyName} — Disciplined, Private Australian Visa Advisory`}
+              ? `${siteSettings.agencyNameBn}, স্বচ্ছ ও সুসংগঠিত ভিসা পরামর্শ`
+              : `${siteSettings.agencyName}, Disciplined, Private Australian Visa Advisory`}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="animate-hero-up animate-hero-delay-2 mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
             {lang === "bn"
               ? "আমরা একটি স্বাধীন বেসরকারি পরামর্শ প্রতিষ্ঠান, যারা প্রতিটি আবেদনকারীর ফাইল নিখুঁতভাবে যাচাই ও প্রস্তুত করতে প্রতিশ্রুতিবদ্ধ।"
               : "We are an independent private consultancy focused on clear eligibility assessments, accurate document preparation, and honest communication at every stage."}
@@ -81,13 +92,13 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
             </h2>
             <p className="text-sm leading-relaxed text-ink-700 sm:text-base">
               {lang === "bn"
-                ? "অস্ট্রেলিয়ান ভিসা আবেদনকারীদের সবচেয়ে বড় চ্যালেঞ্জ হলো অস্পষ্ট তথ্য, অবাস্তব প্রতিশ্রুতি এবং ডকুমেন্টের সূক্ষ্ম ত্রুটি। এই সমস্যা সমাধানের লক্ষ্যেই আমাদের প্রতিষ্ঠানের যাত্রা — যেখানে প্রতিটি ক্লায়েন্ট শুরুতেই জানেন তাঁর প্রকৃত যোগ্যতা, সরকারি ও বেসরকারি ফির পার্থক্য এবং প্রতিটি ধাপের প্রয়োজনীয় কাগজপত্র।"
+                ? "অস্ট্রেলিয়ান ভিসা আবেদনকারীদের সবচেয়ে বড় চ্যালেঞ্জ হলো অস্পষ্ট তথ্য, অবাস্তব প্রতিশ্রুতি এবং ডকুমেন্টের সূক্ষ্ম ত্রুটি। এই সমস্যা সমাধানের লক্ষ্যেই আমাদের প্রতিষ্ঠানের যাত্রা, যেখানে প্রতিটি ক্লায়েন্ট শুরুতেই জানেন তাঁর প্রকৃত যোগ্যতা, সরকারি ও বেসরকারি ফির পার্থক্য এবং প্রতিটি ধাপের প্রয়োজনীয় কাগজপত্র।"
                 : "Many Australian visa applicants struggle with fragmented advice, unrealistic approval promises, and avoidable documentation inconsistencies. We built this practice around a simpler standard: honest eligibility feedback before you commit, written separation of official government charges from our private service fee, and structured pre-lodgement audits."}
             </p>
             <p className="text-sm leading-relaxed text-ink-700 sm:text-base">
               {lang === "bn"
                 ? "আমরা অস্ট্রেলিয়ান সরকার বা ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স-এর কোনো অংশ নই এবং কোনো ভিসা অনুমোদনের গ্যারান্টি দিই না; তবে আমরা নিশ্চিত করি আপনার আবেদন যেন সবচেয়ে সুসংগঠিতভাবে উপস্থাপিত হয়।"
-                : "We operate strictly as an independent private consultancy — never affiliated with the Australian Government or the Department of Home Affairs. While only Home Affairs makes visa decisions, disciplined preparation gives every legitimate case its clearest presentation."}
+                : "We operate strictly as an independent private consultancy, never affiliated with the Australian Government or the Department of Home Affairs. While only Home Affairs makes visa decisions, disciplined preparation gives every legitimate case its clearest presentation."}
             </p>
           </div>
 
@@ -163,7 +174,7 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
                 title: lang === "bn" ? "দ্বিভাষিক সহায়তা" : "Bilingual Guidance",
                 desc:
                   lang === "bn"
-                    ? "ইংরেজি ও বাংলা — উভয় ভাষায় সহজ যোগাযোগ।"
+                    ? "ইংরেজি ও বাংলা, উভয় ভাষায় সহজ যোগাযোগ।"
                     : "Consult comfortably in English or Bangla from first inquiry to lodgement.",
               },
             ].map((item) => {
@@ -197,7 +208,7 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
             </h2>
             <p className="mt-1 text-sm text-ink-600">
               {lang === "bn"
-                ? "প্লেসহোল্ডার টিম প্রোফাইল — পরবর্তীতে আসল টিম সদস্যদের তথ্য যুক্ত করা হবে।"
+                ? "প্লেসহোল্ডার টিম প্রোফাইল, পরবর্তীতে আসল টিম সদস্যদের তথ্য যুক্ত করা হবে।"
                 : "Placeholder team profiles ready to be replaced with your real consultants."}
             </p>
           </div>

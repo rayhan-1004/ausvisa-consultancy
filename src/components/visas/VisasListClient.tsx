@@ -191,8 +191,8 @@ export function VisasListClient({ visas }: { visas: VisaDetailRecord[] }) {
                           </p>
                           <p className="mt-1 font-medium text-navy-900">
                             {lang === "bn"
-                              ? "নিশ্চিত করা হবে — অফিসিয়াল সোর্স দেখুন"
-                              : "To be confirmed — check official source"}
+                              ? "নিশ্চিত করা হবে, অফিসিয়াল সোর্স দেখুন"
+                              : "To be confirmed, check official source"}
                           </p>
                         </div>
                         <div className="sm:border-l sm:border-border-subtle sm:pl-3">

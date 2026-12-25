@@ -144,7 +144,7 @@ export function ApplicationPaymentsSection({
       trackPaymentSubmitted(method);
       setSuccess(
         lang === "bn"
-          ? "পেমেন্ট তথ্য জমা হয়েছে — অ্যাডমিন যাচাইয়ের পর ইনভয়েস চালু হবে।"
+          ? "পেমেন্ট তথ্য জমা হয়েছে, অ্যাডমিন যাচাইয়ের পর ইনভয়েস চালু হবে।"
           : "Payment submitted for verification. Once verified by our team, your invoice will be available to print."
       );
       router.refresh();
@@ -431,7 +431,7 @@ export function ApplicationPaymentsSection({
                       </Badge>
                     </div>
                     <p className="text-ink-600 break-all">
-                      {formatPaymentMethod(pay.method, lang)} • TrxID: {pay.transactionId || "—"} •{" "}
+                      {formatPaymentMethod(pay.method, lang)} • TrxID: {pay.transactionId || "-"} •{" "}
                       {pay.paidAt
                         ? new Date(pay.paidAt).toLocaleDateString("en-AU")
                         : new Date(pay.createdAt).toLocaleDateString("en-AU")}

@@ -281,7 +281,7 @@ export function AdminApplicationDetailClient({
             <Badge variant={st.variant}>{st.labelEn}</Badge>
           </div>
           <CardTitle className="mt-2 text-2xl">
-            {application.customer.fullName} — {application.visaType.title} (
+            {application.customer.fullName}, {application.visaType.title} (
             {application.visaType.subclass})
           </CardTitle>
           <CardDescription>
@@ -439,7 +439,7 @@ export function AdminApplicationDetailClient({
                         {doc.originalName} •{" "}
                         {doc.sizeBytes
                           ? `${(doc.sizeBytes / 1024).toFixed(1)} KB`
-                          : "—"}
+                          : "-"}
                       </p>
                     ) : (
                       <p className="text-xs text-ink-600">Not uploaded yet</p>
@@ -541,7 +541,7 @@ export function AdminApplicationDetailClient({
             Internal Notes (Admin / Consultant Only)
           </CardTitle>
           <CardDescription>
-            Private staff notes — never visible on the customer portal.
+            Private staff notes, never visible on the customer portal.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -591,27 +591,27 @@ export function AdminApplicationDetailClient({
           </CardHeader>
           <CardContent className="space-y-2 text-xs text-ink-700">
             <p>
-              <strong>Passport Name:</strong> {f.fullNameAsPassport || "—"}
+              <strong>Passport Name:</strong> {f.fullNameAsPassport || "-"}
             </p>
             <p>
-              <strong>DOB / Gender / Marital:</strong> {f.dateOfBirth || "—"} /{" "}
-              {f.gender || "—"} / {f.maritalStatus || "—"}
+              <strong>DOB / Gender / Marital:</strong> {f.dateOfBirth || "-"} /{" "}
+              {f.gender || "-"} / {f.maritalStatus || "-"}
             </p>
             <p>
-              <strong>Passport:</strong> {f.passportNumber || "—"} (
-              {f.passportIssueDate || "—"} to {f.passportExpiryDate || "—"})
+              <strong>Passport:</strong> {f.passportNumber || "-"} (
+              {f.passportIssueDate || "-"} to {f.passportExpiryDate || "-"})
             </p>
             <p>
-              <strong>Mobile / Email:</strong> {f.mobile || "—"} /{" "}
-              {f.email || "—"}
+              <strong>Mobile / Email:</strong> {f.mobile || "-"} /{" "}
+              {f.email || "-"}
             </p>
             <p>
-              <strong>Present Address:</strong> {f.presentAddress || "—"}
+              <strong>Present Address:</strong> {f.presentAddress || "-"}
             </p>
             <p>
-              <strong>Education:</strong> {f.highestEducation || "—"} —{" "}
-              {f.institutionName || "—"} ({f.passingYear || "—"},{" "}
-              {f.resultCgpa || "—"})
+              <strong>Education:</strong> {f.highestEducation || "-"}, {" "}
+              {f.institutionName || "-"} ({f.passingYear || "-"},{" "}
+              {f.resultCgpa || "-"})
             </p>
             <p>
               <strong>Work Experience:</strong>{" "}
@@ -627,7 +627,7 @@ export function AdminApplicationDetailClient({
             </p>
             <p>
               <strong>Visa Refusal History:</strong>{" "}
-              {f.hasVisaRefusal ? `Yes — ${f.visaRefusalDetails}` : "No"}
+              {f.hasVisaRefusal ? `Yes, ${f.visaRefusalDetails}` : "No"}
             </p>
             <p>
               <strong>Dependents / Travel:</strong> {f.dependentsCount || "0"} /{" "}

@@ -604,7 +604,7 @@ export function BookConsultationClient({
                         ? lang === "bn"
                           ? selectedDateObj.displayBn
                           : selectedDateObj.displayEn
-                        : "—"}
+                        : "-"}
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5">

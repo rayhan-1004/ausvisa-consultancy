@@ -183,7 +183,7 @@ async function main() {
     });
   }
 
-  // 4. FAQs (idempotent by question text — ensures >= 12 FAQs without duplicates)
+  // 4. FAQs (idempotent by question text, ensures >= 12 FAQs without duplicates)
   for (const faq of EXTENDED_FAQ_SEED_DATA) {
     const existing = await prisma.faq.findFirst({
       where: { question: faq.question },

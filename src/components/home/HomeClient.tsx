@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -26,6 +27,8 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { PublicFaqItem, PublicVisaCardItem } from "@/lib/home-data";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import {
   Card,
   CardContent,
@@ -72,11 +75,11 @@ const copy = {
     eyebrow: "Independent Private Australian Visa Advisory",
     heroTitle: "Structured Guidance for Your Australian Visa Pathway",
     heroSubtitle:
-      "Clear eligibility assessments, disciplined document audits, and transparent case management for students, skilled professionals, employers, and families — without false promises or hidden charges.",
+      "Clear eligibility assessments, disciplined document audits, and transparent case management for students, skilled professionals, employers, and families, without false promises or hidden charges.",
     ctaEligibility: "Check Eligibility",
     ctaApply: "Apply Now",
     heroNotice:
-      "Private consultancy — not affiliated with the Australian Government. Visa outcomes are decided solely by the Department of Home Affairs.",
+      "Private consultancy, not affiliated with the Australian Government. Visa outcomes are decided solely by the Department of Home Affairs.",
     briefTitle: "Advisory Standards at a Glance",
     briefItems: [
       "10 Australian visa subclasses structured with clear checklists",
@@ -140,7 +143,7 @@ const copy = {
       {
         icon: ShieldCheck,
         title: "Transparent Fee Separation",
-        desc: "Official Department of Home Affairs fees and our private consultancy charges are clearly itemized — no opaque bundles.",
+        desc: "Official Department of Home Affairs fees and our private consultancy charges are clearly itemized, no opaque bundles.",
       },
       {
         icon: HeartHandshake,
@@ -163,11 +166,11 @@ const copy = {
     eyebrow: "স্বাধীন বেসরকারি অস্ট্রেলিয়ান ভিসা পরামর্শ সেবা",
     heroTitle: "আপনার অস্ট্রেলিয়ান ভিসা যাত্রায় সুসংগঠিত ও স্বচ্ছ পরামর্শ",
     heroSubtitle:
-      "শিক্ষার্থী, দক্ষ পেশাজীবী, নিয়োগকর্তা ও পরিবারের জন্য নির্ভুল যোগ্যতা যাচাই, ডকুমেন্ট অডিট এবং স্বচ্ছ আবেদন ব্যবস্থাপনা — কোনো অবাস্তব প্রতিশ্রুতি বা গোপন চার্জ ছাড়াই।",
+      "শিক্ষার্থী, দক্ষ পেশাজীবী, নিয়োগকর্তা ও পরিবারের জন্য নির্ভুল যোগ্যতা যাচাই, ডকুমেন্ট অডিট এবং স্বচ্ছ আবেদন ব্যবস্থাপনা, কোনো অবাস্তব প্রতিশ্রুতি বা গোপন চার্জ ছাড়াই।",
     ctaEligibility: "যোগ্যতা যাচাই করুন",
     ctaApply: "এখনই আবেদন করুন",
     heroNotice:
-      "বেসরকারি পরামর্শ প্রতিষ্ঠান — অস্ট্রেলিয়ান সরকারের সাথে সম্পৃক্ত নয়। ভিসার চূড়ান্ত সিদ্ধান্ত একমাত্র ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স গ্রহণ করে।",
+      "বেসরকারি পরামর্শ প্রতিষ্ঠান, অস্ট্রেলিয়ান সরকারের সাথে সম্পৃক্ত নয়। ভিসার চূড়ান্ত সিদ্ধান্ত একমাত্র ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স গ্রহণ করে।",
     briefTitle: "আমাদের পরামর্শ মানদণ্ড",
     briefItems: [
       "১০টি প্রধান অস্ট্রেলিয়ান ভিসা ক্যাটাগরির সুস্পষ্ট চেকলিস্ট",
@@ -271,69 +274,86 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
   return (
     <div className="w-full overflow-x-clip">
       {/* =====================================================================
-          HERO SECTION
+          HERO SECTION (FULL-BLEED AUSTRALIA PHOTOGRAPHY + MOTION)
       ====================================================================== */}
-      <section className="relative bg-navy-950 text-white">
-        {/* Subtle architectural hairline pattern (no purple gradients) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(207,169,83,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(207,169,83,0.16) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <section className="relative overflow-hidden bg-navy-950 text-white">
+        {/* Iconic Sydney Harbour & Opera House golden-hour background */}
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+          <Image
+            src="/images/australia-hero.jpg"
+            alt="Sydney Harbour, Opera House, and Australian skyline at golden hour"
+            fill
+            priority
+            sizes="100vw"
+            quality={85}
+            className="object-cover object-center animate-ken-burns"
+          />
+          {/* Directional editorial scrim for crisp text legibility while showing Australia */}
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-950/75 to-navy-950/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-sm border border-gold-400/35 bg-navy-900/90 px-3 py-1 text-xs font-medium tracking-wide text-gold-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
+              <div className="animate-hero-up inline-flex items-center gap-2 rounded-sm border border-gold-400/45 bg-navy-950/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-gold-400 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse" />
                 {t.eyebrow}
               </div>
 
-              <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                {t.heroTitle}
-              </h1>
+              <div className="space-y-4">
+                <h1 className="animate-hero-up animate-hero-delay-1 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.4rem]">
+                  {t.heroTitle}
+                </h1>
+                <div
+                  aria-hidden="true"
+                  className="animate-line-expand h-0.5 w-24 bg-gold-400"
+                />
+              </div>
 
-              <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="animate-hero-up animate-hero-delay-2 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                 {t.heroSubtitle}
               </p>
 
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+              <div className="animate-hero-up animate-hero-delay-3 flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
                 <Link
                   href="/eligibility"
                   className={buttonClasses({
                     variant: "gold",
                     size: "lg",
-                    className: "w-full sm:w-auto",
+                    className:
+                      "group w-full sm:w-auto animate-gold-pulse shadow-lg",
                   })}
                 >
                   {t.ctaEligibility}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
                 <Link
                   href="/apply"
                   className={buttonClasses({
                     variant: "outlineDark",
                     size: "lg",
-                    className: "w-full sm:w-auto",
+                    className:
+                      "w-full sm:w-auto bg-navy-950/50 backdrop-blur-sm hover:bg-white/15",
                   })}
                 >
                   {t.ctaApply}
                 </Link>
               </div>
 
-              <p className="max-w-xl border-l-2 border-gold-500/70 pl-3.5 text-xs leading-relaxed text-slate-300">
+              <p className="animate-hero-up animate-hero-delay-4 max-w-xl border-l-2 border-gold-400/80 pl-3.5 text-xs leading-relaxed text-slate-200/95">
                 {t.heroNotice}
               </p>
             </div>
 
             {/* Right advisory summary panel */}
-            <div className="lg:col-span-5">
-              <div className="rounded-lg border border-white/15 bg-navy-900/90 p-6 shadow-xl sm:p-7">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="animate-hero-up animate-hero-delay-3 lg:col-span-5">
+              <div className="rounded-xl border border-white/20 bg-navy-950/75 p-6 shadow-2xl backdrop-blur-md sm:p-7 lg:animate-float-gentle">
+                <div className="flex items-center justify-between border-b border-white/15 pb-4">
                   <h2 className="font-serif text-lg font-semibold text-white">
                     {t.briefTitle}
                   </h2>
@@ -346,29 +366,29 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                   {t.briefItems.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-slate-200"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-slate-100"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/20 text-gold-400">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/25 text-gold-400">
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 text-center">
-                  <div className="rounded-md bg-navy-950/70 p-3">
+                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/15 pt-5 text-center">
+                  <div className="rounded-lg border border-white/10 bg-navy-900/75 p-3">
                     <p className="font-serif text-2xl font-semibold text-gold-400">
-                      {visas.length}
+                      <AnimatedCounter target={visas.length} />
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-300">
+                    <p className="mt-0.5 text-xs text-slate-200">
                       {lang === "bn" ? "ভিসা সাবক্লাস" : "Visa Subclasses"}
                     </p>
                   </div>
-                  <div className="rounded-md bg-navy-950/70 p-3">
+                  <div className="rounded-lg border border-white/10 bg-navy-900/75 p-3">
                     <p className="font-serif text-2xl font-semibold text-gold-400">
                       EN / বাংলা
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-300">
+                    <p className="mt-0.5 text-xs text-slate-200">
                       {lang === "bn" ? "দ্বিভাষিক পরামর্শ" : "Bilingual Desk"}
                     </p>
                   </div>
@@ -429,7 +449,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
 
         {/* Visa Cards Grid */}
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {filteredVisas.map((visa) => {
+          {filteredVisas.map((visa, idx) => {
             const Icon = getCategoryIcon(visa.category);
             const isExpanded = expandedSlug === visa.slug;
             const title =
@@ -440,9 +460,9 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 : visa.shortDescription;
 
             return (
+              <Reveal key={visa.id} delayMs={(idx % 4) * 70}>
               <Card
-                key={visa.id}
-                className="flex flex-col justify-between transition-shadow hover:shadow-md"
+                className="card-interactive flex h-full flex-col justify-between"
               >
                 <div>
                   <CardHeader>
@@ -543,7 +563,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                                   <strong className="text-navy-900">
                                     {doc.name}
                                   </strong>
-                                  {doc.description ? ` — ${doc.description}` : ""}
+                                  {doc.description ? `, ${doc.description}` : ""}
                                 </span>
                                 <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-gold-600">
                                   {doc.isMandatory ? t.mandatory : t.optional}
@@ -592,6 +612,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                   </div>
                 </CardFooter>
               </Card>
+              </Reveal>
             );
           })}
         </div>
@@ -628,59 +649,106 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
           </div>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.processSteps.map((step) => (
-              <div
-                key={step.num}
-                className="relative rounded-lg border border-border-subtle bg-ivory-50 p-6"
-              >
-                <span className="font-serif text-3xl font-semibold text-gold-500">
-                  {step.num}
-                </span>
-                <h3 className="mt-3 font-serif text-lg font-semibold text-navy-900">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                  {step.desc}
-                </p>
-              </div>
+            {t.processSteps.map((step, idx) => (
+              <Reveal key={step.num} delayMs={idx * 90}>
+                <div className="card-interactive relative h-full rounded-lg border border-border-subtle bg-ivory-50 p-6">
+                  <span className="font-serif text-3xl font-semibold text-gold-500">
+                    {step.num}
+                  </span>
+                  <h3 className="mt-3 font-serif text-lg font-semibold text-navy-900">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                    {step.desc}
+                  </p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          WHY CHOOSE US SECTION
+          WHY CHOOSE US + MELBOURNE EDITORIAL BANNER
       ====================================================================== */}
       <section
         id="why-us"
         className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">
-            {t.whyEyebrow}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl lg:text-4xl">
-            {t.whyTitle}
-          </h2>
-        </div>
+        <Reveal>
+          <div className="relative mb-12 overflow-hidden rounded-xl border border-border-subtle bg-navy-950 shadow-md">
+            <div className="grid items-center lg:grid-cols-12">
+              <div className="relative h-56 w-full overflow-hidden sm:h-72 lg:col-span-6 lg:h-80">
+                <Image
+                  src="/images/melbourne-city.jpg"
+                  alt="Melbourne city skyline and Yarra River waterfront in Australia"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+              <div className="space-y-4 p-6 text-white sm:p-10 lg:col-span-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
+                  {t.whyEyebrow}
+                </p>
+                <h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
+                  {t.whyTitle}
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  {lang === "bn"
+                    ? "সিডনি, মেলবোর্ন, ব্রিসবেন কিংবা পার্থ, অস্ট্রেলিয়ার যেকোনো শহরে পড়াশোনা, দক্ষ ক্যারিয়ার বা পারিবারিক পুনর্মিলনের পরিকল্পনায় আমরা প্রতিটি কাগজপত্র নিখুঁতভাবে যাচাই করি।"
+                    : "Whether you are planning university study, skilled migration, employer sponsorship, or family reunification in Sydney, Melbourne, Brisbane, or regional Australia, every file receives methodical pre-lodgement review."}
+                </p>
+                <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4 text-center">
+                  <div>
+                    <p className="font-serif text-2xl font-semibold text-gold-400">
+                      <AnimatedCounter target={10} />
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      {lang === "bn" ? "ভিসা পথ" : "Visa Pathways"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-serif text-2xl font-semibold text-gold-400">
+                      <AnimatedCounter target={4} />
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      {lang === "bn" ? "ধাপে অডিট" : "Stage Audit"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-serif text-2xl font-semibold text-gold-400">
+                      <AnimatedCounter target={100} suffix="%" />
+                    </p>
+                    <p className="text-[11px] text-slate-300">
+                      {lang === "bn" ? "স্বচ্ছ ফি" : "Fee Clarity"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {t.whyItems.map((item) => {
+        <div className="grid gap-6 sm:grid-cols-2">
+          {t.whyItems.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <Card key={item.title}>
-                <CardHeader className="pb-2">
-                  <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-navy-900 text-gold-400">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <CardTitle>{item.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm leading-relaxed text-ink-600">
-                    {item.desc}
-                  </p>
-                </CardContent>
-              </Card>
+              <Reveal key={item.title} delayMs={idx * 85}>
+                <Card className="card-interactive h-full">
+                  <CardHeader className="pb-2">
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-navy-900 text-gold-400">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <CardTitle>{item.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm leading-relaxed text-ink-600">
+                      {item.desc}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Reveal>
             );
           })}
         </div>
@@ -707,7 +775,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
           </div>
 
           <div className="mt-9 space-y-3">
-            {faqs.map((faq) => {
+            {faqs.map((faq, idx) => {
               const isOpen = openFaqId === faq.id;
               const q =
                 lang === "bn" && faq.questionBn ? faq.questionBn : faq.question;
@@ -715,32 +783,31 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 lang === "bn" && faq.answerBn ? faq.answerBn : faq.answer;
 
               return (
-                <div
-                  key={faq.id}
-                  className="rounded-lg border border-border-subtle bg-white"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
-                  >
-                    <span className="font-medium text-navy-900 text-sm sm:text-base">
-                      {q}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-gold-600 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen ? (
-                    <div className="border-t border-border-subtle/70 px-5 py-4 text-sm leading-relaxed text-ink-600">
-                      {a}
-                    </div>
-                  ) : null}
-                </div>
+                <Reveal key={faq.id} delayMs={idx * 65}>
+                  <div className="card-interactive rounded-lg border border-border-subtle bg-white">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
+                    >
+                      <span className="font-medium text-navy-900 text-sm sm:text-base">
+                        {q}
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-gold-600 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen ? (
+                      <div className="border-t border-border-subtle/70 px-5 py-4 text-sm leading-relaxed text-ink-600">
+                        {a}
+                      </div>
+                    ) : null}
+                  </div>
+                </Reveal>
               );
             })}
           </div>
@@ -762,7 +829,8 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
       ====================================================================== */}
       <section id="consultation" className="bg-navy-900 text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid items-center gap-8 rounded-xl border border-gold-500/30 bg-navy-950/75 p-6 sm:p-10 lg:grid-cols-12">
+          <Reveal>
+          <div className="grid items-center gap-8 rounded-xl border border-gold-500/30 bg-navy-950/75 p-6 shadow-xl sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
                 {t.ctaEyebrow}
@@ -841,6 +909,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

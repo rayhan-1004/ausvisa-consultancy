@@ -50,7 +50,7 @@ const ALLOWED_TYPES = new Set([
 ]);
 
 function formatBytes(bytes: number | null): string {
-  if (!bytes || bytes <= 0) return "—";
+  if (!bytes || bytes <= 0) return "-";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
@@ -257,15 +257,15 @@ export function ApplicationDocumentsSection({
     if (doc.status === "REJECTED") {
       return (
         <Badge variant="demo">
-          {lang === "bn" ? "প্রত্যাখ্যাত — পুনরায় দিন" : "Rejected"}
+          {lang === "bn" ? "প্রত্যাখ্যাত, পুনরায় দিন" : "Rejected"}
         </Badge>
       );
     }
     return (
       <Badge variant="gold">
         {lang === "bn"
-          ? "আপলোড হয়েছে — পর্যালোচনাধীন"
-          : "Uploaded — Pending review"}
+          ? "আপলোড হয়েছে, পর্যালোচনাধীন"
+          : "Uploaded, Pending review"}
       </Badge>
     );
   }
@@ -321,8 +321,8 @@ export function ApplicationDocumentsSection({
             />
             <p>
               {lang === "bn"
-                ? "সব আবশ্যিক ডকুমেন্ট আপলোড হয়েছে — আমাদের টিম এগুলো পর্যালোচনা করে আপনার আবেদনের স্ট্যাটাস হালনাগাদ করবে।"
-                : "All required documents uploaded — our team will review them and update your application status."}
+                ? "সব আবশ্যিক ডকুমেন্ট আপলোড হয়েছে, আমাদের টিম এগুলো পর্যালোচনা করে আপনার আবেদনের স্ট্যাটাস হালনাগাদ করবে।"
+                : "All required documents uploaded, our team will review them and update your application status."}
             </p>
           </div>
         ) : null}

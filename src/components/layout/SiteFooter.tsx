@@ -189,7 +189,7 @@ export function SiteFooter() {
               <p className="font-semibold uppercase tracking-wider text-gold-400">
                 {lang === "bn"
                   ? "আইনি ডিসক্লেইমার (বেসরকারি প্রতিষ্ঠান)"
-                  : "Important Legal Notice — Independent Private Consultancy"}
+                  : "Important Legal Notice, Independent Private Consultancy"}
               </p>
               <p>
                 {lang === "bn"

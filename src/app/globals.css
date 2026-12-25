@@ -49,3 +49,131 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
+
+/* ============================================================================
+   Editorial Motion & Animation System
+   ============================================================================ */
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes goldPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(207, 169, 83, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(207, 169, 83, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(207, 169, 83, 0);
+  }
+}
+
+@keyframes lineExpand {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-delay-1 {
+  animation-delay: 90ms;
+}
+
+.animate-hero-delay-2 {
+  animation-delay: 190ms;
+}
+
+.animate-hero-delay-3 {
+  animation-delay: 290ms;
+}
+
+.animate-hero-delay-4 {
+  animation-delay: 400ms;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-gold-pulse {
+  animation: goldPulseRing 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-line-expand {
+  transform-origin: left;
+  animation: lineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
+/* Interactive card elevation */
+.card-interactive {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px -14px rgba(8, 20, 38, 0.16);
+  border-color: rgba(184, 142, 53, 0.55);
+}
+
+/* Respect accessibility reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-hero-up,
+  .animate-float-gentle,
+  .animate-gold-pulse,
+  .animate-line-expand {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-interactive:hover {
+    transform: none;
+  }
+}

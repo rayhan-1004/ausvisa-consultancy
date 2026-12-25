@@ -118,10 +118,10 @@ export function CustomerPaymentsListClient({
                       </Badge>
                     </div>
                     <p className="text-ink-700">
-                      {p.applicationCode || "—"} {p.visaTitle ? `• ${p.visaTitle}` : ""}
+                      {p.applicationCode || "-"} {p.visaTitle ? `• ${p.visaTitle}` : ""}
                     </p>
                     <p className="text-ink-600 break-all">
-                      {formatPaymentMethod(p.method, lang)} • TrxID: {p.transactionId || "—"}
+                      {formatPaymentMethod(p.method, lang)} • TrxID: {p.transactionId || "-"}
                     </p>
                     {p.rejectionReason ? (
                       <p className="text-red-700">

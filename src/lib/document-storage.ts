@@ -113,7 +113,7 @@ export function validateUploadedFile(
       ok: false,
       status: 400,
       error:
-        "Invalid file signature. Only authentic PDF, JPG, or PNG files are accepted. (অবৈধ ফাইল ফরম্যাট — সঠিক PDF, JPG বা PNG ফাইল দিন।)",
+        "Invalid file signature. Only authentic PDF, JPG, or PNG files are accepted. (অবৈধ ফাইল ফরম্যাট, সঠিক PDF, JPG বা PNG ফাইল দিন।)",
     };
   }
 

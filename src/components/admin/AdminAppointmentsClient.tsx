@@ -133,7 +133,7 @@ export function AdminAppointmentsClient({
                     {a.guestName || "Client"}
                   </p>
                   <p className="text-xs text-ink-600 break-all">
-                    {a.guestPhone || "—"} • {a.guestEmail || "—"}
+                    {a.guestPhone || "-"} • {a.guestEmail || "-"}
                   </p>
                 </div>
                 <Badge

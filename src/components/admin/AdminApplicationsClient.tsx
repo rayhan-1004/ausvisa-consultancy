@@ -198,7 +198,7 @@ export function AdminApplicationsClient({
                     {a.customerName}
                   </p>
                   <p className="text-xs text-ink-600 break-all">
-                    {a.customerEmail} • {a.customerPhone || "—"}
+                    {a.customerEmail} • {a.customerPhone || "-"}
                   </p>
                   <p className="text-xs text-ink-700">{a.visaLabel}</p>
                   <p className="text-xs text-ink-600">

@@ -213,7 +213,7 @@ export function AdminPaymentsClient({
               >
                 {dueList.map((d) => (
                   <option key={d.applicationId} value={d.applicationId}>
-                    {d.code} — {d.customerName} (Due: {formatBdt(d.due)})
+                    {d.code}, {d.customerName} (Due: {formatBdt(d.due)})
                   </option>
                 ))}
               </select>
@@ -325,11 +325,11 @@ export function AdminPaymentsClient({
                 <p className="text-sm font-medium text-navy-900">
                   {p.customerName}{" "}
                   <span className="text-xs font-normal text-ink-600">
-                    ({p.applicationCode || "—"})
+                    ({p.applicationCode || "-"})
                   </span>
                 </p>
                 <p className="text-ink-600 break-all">
-                  {p.method} • TrxID: {p.transactionId || "—"} •{" "}
+                  {p.method} • TrxID: {p.transactionId || "-"} •{" "}
                   {p.paidAt
                     ? new Date(p.paidAt).toLocaleDateString("en-AU")
                     : new Date(p.createdAt).toLocaleDateString("en-AU")}
@@ -446,7 +446,7 @@ export function AdminPaymentsClient({
               >
                 <div>
                   <p className="font-semibold text-navy-900">
-                    {d.code} — {d.customerName}
+                    {d.code}, {d.customerName}
                   </p>
                   <p className="text-ink-600">{d.visaLabel}</p>
                 </div>
