@@ -12,6 +12,7 @@ import { SiteSettingsProvider } from "@/components/settings/SiteSettingsProvider
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { MarketingScripts } from "@/components/analytics/MarketingScripts";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -84,6 +85,7 @@ export default async function RootLayout({
             <FloatingWhatsApp />
           </LanguageProvider>
         </SiteSettingsProvider>
+        <MarketingScripts />
       </body>
     </html>
   );

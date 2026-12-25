@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { UserPlus } from "lucide-react";
+import { KeyRound, UserPlus } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -31,6 +31,8 @@ export function AdminUsersClient({ users }: { users: AdminUserRow[] }) {
   const [phone, setPhone] = React.useState("");
   const [role, setRole] = React.useState<"CONSULTANT" | "STAFF">("CONSULTANT");
   const [password, setPassword] = React.useState("");
+  const [resetUserId, setResetUserId] = React.useState<string | null>(null);
+  const [resetPasswordVal, setResetPasswordVal] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [msg, setMsg] = React.useState<string | null>(null);
   const [err, setErr] = React.useState<string | null>(null);
@@ -81,6 +83,33 @@ export function AdminUsersClient({ users }: { users: AdminUserRow[] }) {
         `${user.fullName} is now ${!user.isActive ? "Active" : "Deactivated"}.`
       );
       router.refresh();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleAdminResetPassword(user: AdminUserRow) {
+    if (resetPasswordVal.length < 8) {
+      setErr("New password must be at least 8 characters.");
+      return;
+    }
+    setBusy(true);
+    setMsg(null);
+    setErr(null);
+    try {
+      const res = await fetch(`/api/admin/users/${user.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newPassword: resetPasswordVal }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setErr(data.error || "Unable to reset password.");
+        return;
+      }
+      setMsg(`Password reset successfully for ${user.email}.`);
+      setResetUserId(null);
+      setResetPasswordVal("");
     } finally {
       setBusy(false);
     }
@@ -205,15 +234,50 @@ export function AdminUsersClient({ users }: { users: AdminUserRow[] }) {
               </p>
             </div>
 
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={busy}
-              onClick={() => toggleActive(u)}
-              className="w-full shrink-0 sm:w-auto"
-            >
-              {u.isActive ? "Deactivate" : "Activate"}
-            </Button>
+            <div className="flex flex-col gap-2 sm:items-end">
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={busy}
+                  onClick={() => {
+                    setResetUserId(resetUserId === u.id ? null : u.id);
+                    setResetPasswordVal("");
+                  }}
+                >
+                  <KeyRound className="h-3.5 w-3.5" /> Reset Password
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={busy}
+                  onClick={() => toggleActive(u)}
+                >
+                  {u.isActive ? "Deactivate" : "Activate"}
+                </Button>
+              </div>
+              {resetUserId === u.id ? (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <input
+                    type="password"
+                    minLength={8}
+                    placeholder="New password (min 8)"
+                    aria-label={`New password for ${u.fullName}`}
+                    value={resetPasswordVal}
+                    onChange={(e) => setResetPasswordVal(e.target.value)}
+                    className="h-9 rounded-md border border-border-subtle bg-white px-2.5 text-xs"
+                  />
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    disabled={busy}
+                    onClick={() => handleAdminResetPassword(u)}
+                  >
+                    Save
+                  </Button>
+                </div>
+              ) : null}
+            </div>
           </Card>
         ))}
       </div>

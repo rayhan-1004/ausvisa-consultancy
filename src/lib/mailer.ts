@@ -73,3 +73,22 @@ export async function sendPaymentVerifiedEmail(params: {
     text: `Hello ${params.customerName},\n\nYour service charge payment of ${params.amountLabel} for application ${params.applicationCode} has been verified.\nInvoice No: ${params.invoiceNo}\n\nYou can view or print your invoice anytime from your client portal.\n\nAusVisa Consultancy`,
   });
 }
+
+export async function sendPasswordResetEmail(params: {
+  to: string;
+  fullName: string;
+  resetUrl: string;
+}) {
+  const result = await sendTransactionalEmail({
+    to: params.to,
+    subject: "Password Reset Request — AusVisa Consultancy",
+    text: `Hello ${params.fullName},\n\nWe received a request to reset your password. Use the link below within 30 minutes (single-use):\n${params.resetUrl}\n\nIf you did not request this, you can safely ignore this email.\n\nAusVisa Consultancy`,
+  });
+
+  if (result.skipped) {
+    // Server-side log only — never returned in API response or UI
+    console.info(`[PasswordReset] SMTP not configured. Reset link for ${params.to}: ${params.resetUrl}`);
+  }
+
+  return result;
+}

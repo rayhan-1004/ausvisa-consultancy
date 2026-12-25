@@ -9,6 +9,7 @@ import {
   resolveTotalPayableBdt,
 } from "@/lib/payment-provider";
 import { notifyUsersByRoles } from "@/lib/notifications";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const submitPaymentSchema = z.object({
   method: z.enum(["BKASH", "NAGAD", "BANK"]),
@@ -87,6 +88,17 @@ export async function GET(_request: Request, context: RouteContext) {
 
 export async function POST(request: Request, context: RouteContext) {
   try {
+    const ip = getClientIp(request);
+    if (checkRateLimit(`payment:${ip}`, 10, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        {
+          error:
+            "Too many payment submissions. Please wait a few minutes and try again. / অনেকবার পেমেন্ট জমা দেওয়া হয়েছে, অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।",
+        },
+        { status: 429 }
+      );
+    }
+
     const session = await getCurrentSession();
     if (!session) {
       return NextResponse.json({ error: "Authentication required." }, { status: 401 });

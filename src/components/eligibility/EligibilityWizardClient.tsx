@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { trackEligibilityComplete } from "@/lib/analytics";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -241,6 +242,7 @@ export function EligibilityWizardClient() {
         return;
       }
 
+      trackEligibilityComplete(form.visaInterest, data.points?.baseScore);
       setResult({
         leadId: data.leadId,
         points: data.points,

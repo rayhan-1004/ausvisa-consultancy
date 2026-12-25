@@ -17,6 +17,11 @@ import {
   computePaymentSummary,
   formatBdt,
 } from "@/lib/payment-provider";
+import {
+  formatPaymentMethod,
+  formatPaymentStatus,
+} from "@/lib/status-labels";
+import { trackPaymentSubmitted } from "@/lib/analytics";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -136,6 +141,7 @@ export function ApplicationPaymentsSection({
       setAmount("");
       setTransactionId("");
       setNote("");
+      trackPaymentSubmitted(method);
       setSuccess(
         lang === "bn"
           ? "পেমেন্ট তথ্য জমা হয়েছে — অ্যাডমিন যাচাইয়ের পর ইনভয়েস চালু হবে।"
@@ -421,11 +427,11 @@ export function ApplicationPaymentsSection({
                               : "gold"
                         }
                       >
-                        {pay.status}
+                        {formatPaymentStatus(pay.status, lang)}
                       </Badge>
                     </div>
                     <p className="text-ink-600 break-all">
-                      {pay.method} • TrxID: {pay.transactionId || "—"} •{" "}
+                      {formatPaymentMethod(pay.method, lang)} • TrxID: {pay.transactionId || "—"} •{" "}
                       {pay.paidAt
                         ? new Date(pay.paidAt).toLocaleDateString("en-AU")
                         : new Date(pay.createdAt).toLocaleDateString("en-AU")}
@@ -433,7 +439,9 @@ export function ApplicationPaymentsSection({
                     {pay.status === "REJECTED" && pay.rejectionReason ? (
                       <div className="flex items-start gap-1.5 rounded bg-red-50 px-2.5 py-1.5 text-red-800">
                         <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                        <span>Reason: {pay.rejectionReason}</span>
+                        <span>
+                          {lang === "bn" ? "কারণ:" : "Reason:"} {pay.rejectionReason}
+                        </span>
                       </div>
                     ) : null}
                     {isVerified ? (

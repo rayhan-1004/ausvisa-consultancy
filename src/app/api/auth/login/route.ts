@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getDashboardPathForRole, setSessionCookie } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const loginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -11,6 +12,17 @@ const loginSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    if (checkRateLimit(`login:${ip}`, 10, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        {
+          error:
+            "Too many login attempts. Please wait 10 minutes and try again. / অনেকবার লগইন চেষ্টা করা হয়েছে, অনুগ্রহ করে ১০ মিনিট পর আবার চেষ্টা করুন।",
+        },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const parsed = loginSchema.safeParse(body);
 

@@ -86,6 +86,15 @@ export function LoginForm() {
         onChange={(e) => setPassword(e.target.value)}
       />
 
+      <div className="flex justify-end">
+        <Link
+          href="/forgot-password"
+          className="text-xs font-semibold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-600"
+        >
+          Forgot password?
+        </Link>
+      </div>
+
       <Button
         type="submit"
         variant="primary"

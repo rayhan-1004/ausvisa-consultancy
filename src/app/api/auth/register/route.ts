@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getDashboardPathForRole, setSessionCookie } from "@/lib/auth";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const registerSchema = z.object({
   fullName: z.string().trim().min(2, "Full name must be at least 2 characters."),
@@ -16,6 +17,17 @@ const registerSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    if (checkRateLimit(`register:${ip}`, 6, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        {
+          error:
+            "Too many registration attempts. Please try again later. / অনেকবার রেজিস্ট্রেশন চেষ্টা করা হয়েছে, অনুগ্রহ করে কিছুক্ষণ পর চেষ্টা করুন।",
+        },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const parsed = registerSchema.safeParse(body);
 

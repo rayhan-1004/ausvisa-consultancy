@@ -4,6 +4,10 @@ import Link from "next/link";
 import { Printer } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { formatBdt } from "@/lib/payment-provider";
+import {
+  formatPaymentMethod,
+  formatPaymentStatus,
+} from "@/lib/status-labels";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
@@ -110,17 +114,19 @@ export function CustomerPaymentsListClient({
                               : "gold"
                         }
                       >
-                        {p.status}
+                        {formatPaymentStatus(p.status, lang)}
                       </Badge>
                     </div>
                     <p className="text-ink-700">
                       {p.applicationCode || "—"} {p.visaTitle ? `• ${p.visaTitle}` : ""}
                     </p>
                     <p className="text-ink-600 break-all">
-                      {p.method} • TrxID: {p.transactionId || "—"}
+                      {formatPaymentMethod(p.method, lang)} • TrxID: {p.transactionId || "—"}
                     </p>
                     {p.rejectionReason ? (
-                      <p className="text-red-700">Reason: {p.rejectionReason}</p>
+                      <p className="text-red-700">
+                        {lang === "bn" ? "কারণ:" : "Reason:"} {p.rejectionReason}
+                      </p>
                     ) : null}
                     <div className="flex flex-wrap gap-2 pt-1">
                       {p.applicationId ? (
@@ -131,7 +137,7 @@ export function CustomerPaymentsListClient({
                             size: "sm",
                           })}
                         >
-                          Open Application
+                          {lang === "bn" ? "আবেদন দেখুন" : "Open Application"}
                         </Link>
                       ) : null}
                       {isVerified ? (
@@ -142,7 +148,8 @@ export function CustomerPaymentsListClient({
                             size: "sm",
                           })}
                         >
-                          <Printer className="h-3.5 w-3.5" /> Invoice
+                          <Printer className="h-3.5 w-3.5" />{" "}
+                          {lang === "bn" ? "ইনভয়েস" : "Invoice"}
                         </Link>
                       ) : null}
                     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { trackConsultationBooked } from "@/lib/analytics";
 import Link from "next/link";
 import {
   Building2,
@@ -154,6 +155,7 @@ export function BookConsultationClient({
         return;
       }
 
+      trackConsultationBooked(type);
       setConfirmation(data.appointment);
     } catch {
       setError("Network error while booking. Please try again.");

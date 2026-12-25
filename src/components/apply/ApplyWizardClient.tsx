@@ -17,6 +17,7 @@ import {
   type ApplicationFormData,
 } from "@/lib/application-schema";
 import { isValidBangladeshMobile } from "@/lib/points-calculator";
+import { trackApplicationSubmitted } from "@/lib/analytics";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -305,6 +306,7 @@ export function ApplyWizardClient({
         return;
       }
 
+      trackApplicationSubmitted(selectedVisa?.slug || "unknown");
       setSubmittedResult({
         id: data.application.id,
         applicationCode: data.application.applicationCode,

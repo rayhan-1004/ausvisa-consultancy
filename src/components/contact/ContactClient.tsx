@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { trackLeadSubmit } from "@/lib/analytics";
 import {
   CheckCircle2,
   Clock,
@@ -68,6 +69,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
         return;
       }
 
+      trackLeadSubmit("contact_form");
       setSuccess(true);
       setFullName("");
       setPhone("");

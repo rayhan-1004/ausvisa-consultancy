@@ -14,6 +14,10 @@ import {
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { formatApplicationStatus } from "@/lib/application-schema";
 import { formatSlotLabel } from "@/lib/consultation-slots";
+import {
+  formatAppointmentStatus,
+  formatAppointmentType,
+} from "@/lib/status-labels";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import {
@@ -478,7 +482,9 @@ export function CustomerDashboardClient({
                       <span className="font-mono text-xs font-semibold text-navy-900">
                         {appt.bookingCode || appt.id.slice(0, 10)}
                       </span>
-                      <Badge variant="gold">{appt.status}</Badge>
+                      <Badge variant="gold">
+                        {formatAppointmentStatus(appt.status, lang)}
+                      </Badge>
                     </div>
                     <p className="mt-2 font-semibold text-navy-900">
                       {appt.bookingDate
@@ -488,9 +494,7 @@ export function CustomerDashboardClient({
                         : new Date(appt.scheduledAt).toLocaleString("en-AU")}
                     </p>
                     <p className="mt-0.5 text-xs text-ink-600">
-                      {appt.type === "OFFICE_VISIT"
-                        ? "Office Visit"
-                        : "Online Call"}
+                      {formatAppointmentType(appt.type, lang)}
                       {appt.visaTitle ? ` • ${appt.visaTitle}` : ""}
                     </p>
                   </div>
