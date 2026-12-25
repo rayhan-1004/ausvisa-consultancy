@@ -4,7 +4,11 @@ import path from "path";
 
 export const MAX_DOCUMENT_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
 
-const STORAGE_ROOT = path.join(process.cwd(), "storage", "documents");
+// On Vercel serverless functions, /var/task is read-only; /tmp provides temporary per-instance storage for demo only.
+// Local / VPS deployments persist to <project>/storage/documents (outside public/).
+const STORAGE_ROOT = process.env.VERCEL
+  ? path.join("/tmp", "ausvisa-documents")
+  : path.join(process.cwd(), "storage", "documents");
 const SAFE_STORED_NAME_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(pdf|jpg|png)$/i;
 
