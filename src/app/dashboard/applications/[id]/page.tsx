@@ -47,6 +47,19 @@ export default async function ApplicationDetailPage({
       statusHistory: {
         orderBy: { createdAt: "asc" },
       },
+      documents: {
+        select: {
+          id: true,
+          requirementId: true,
+          documentName: true,
+          originalName: true,
+          mimeType: true,
+          sizeBytes: true,
+          status: true,
+          rejectionReason: true,
+          uploadedAt: true,
+        },
+      },
     },
   });
 
@@ -82,6 +95,17 @@ export default async function ApplicationDetailPage({
             toStatus: h.toStatus,
             note: h.note,
             createdAt: h.createdAt.toISOString(),
+          })),
+          documents: application.documents.map((d) => ({
+            id: d.id,
+            requirementId: d.requirementId,
+            documentName: d.documentName,
+            originalName: d.originalName,
+            mimeType: d.mimeType,
+            sizeBytes: d.sizeBytes,
+            status: d.status,
+            rejectionReason: d.rejectionReason,
+            uploadedAt: d.uploadedAt ? d.uploadedAt.toISOString() : null,
           })),
         }}
       />

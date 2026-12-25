@@ -31,7 +31,19 @@ export default async function CustomerDashboardPage() {
       orderBy: { updatedAt: "desc" },
       include: {
         visaType: {
-          select: { slug: true, subclass: true, title: true, titleBn: true },
+          select: {
+            slug: true,
+            subclass: true,
+            title: true,
+            titleBn: true,
+            documentRequirements: {
+              where: { isMandatory: true },
+              select: { id: true },
+            },
+          },
+        },
+        documents: {
+          select: { requirementId: true },
         },
       },
     }),
@@ -56,17 +68,30 @@ export default async function CustomerDashboardPage() {
     <DashboardShell userName={displayName} userEmail={displayEmail}>
       <CustomerDashboardClient
         userName={displayName}
-        applications={applications.map((a) => ({
-          id: a.id,
-          referenceCode: a.referenceCode,
-          applicationCode: a.applicationCode,
-          status: a.status,
-          currentStep: a.currentStep,
-          createdAt: a.createdAt.toISOString(),
-          updatedAt: a.updatedAt.toISOString(),
-          submittedAt: a.submittedAt ? a.submittedAt.toISOString() : null,
-          visaType: a.visaType,
-        }))}
+        applications={applications.map((a) => {
+          const reqIds = new Set(a.visaType.documentRequirements.map((r) => r.id));
+          const uploadedRequired = a.documents.filter(
+            (d) => d.requirementId && reqIds.has(d.requirementId)
+          ).length;
+          return {
+            id: a.id,
+            referenceCode: a.referenceCode,
+            applicationCode: a.applicationCode,
+            status: a.status,
+            currentStep: a.currentStep,
+            createdAt: a.createdAt.toISOString(),
+            updatedAt: a.updatedAt.toISOString(),
+            submittedAt: a.submittedAt ? a.submittedAt.toISOString() : null,
+            documentsUploaded: uploadedRequired,
+            documentsRequired: reqIds.size,
+            visaType: {
+              slug: a.visaType.slug,
+              subclass: a.visaType.subclass,
+              title: a.visaType.title,
+              titleBn: a.visaType.titleBn,
+            },
+          };
+        })}
         appointments={appointments.map((appt) => ({
           id: appt.id,
           bookingCode: appt.bookingCode,

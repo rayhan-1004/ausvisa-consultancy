@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Clock, FileText } from "lucide-react";
+import { ArrowLeft, Clock } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
   formatApplicationStatus,
@@ -16,6 +16,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/Card";
+import {
+  ApplicationDocumentsSection,
+  type UploadedDocumentItem,
+} from "@/components/dashboard/ApplicationDocumentsSection";
 
 interface ApplicationDetailViewProps {
   application: {
@@ -45,6 +49,7 @@ interface ApplicationDetailViewProps {
       note: string | null;
       createdAt: string;
     }[];
+    documents: UploadedDocumentItem[];
   };
 }
 
@@ -241,53 +246,13 @@ export function ApplicationDetailClient({
         </CardContent>
       </Card>
 
-      {/* Document Checklist Preview (Upload opens soon) */}
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <CardTitle className="flex items-center gap-2 text-lg">
-              <FileText className="h-4 w-4 text-gold-600" aria-hidden="true" />
-              {lang === "bn"
-                ? "ডকুমেন্ট চেকলিস্ট প্রিভিউ"
-                : "Required Document Checklist Preview"}
-            </CardTitle>
-            <Badge variant="demo">
-              {lang === "bn" ? "আপলোড শীঘ্রই চালু হবে" : "Upload opens soon"}
-            </Badge>
-          </div>
-          <CardDescription>
-            {lang === "bn"
-              ? "পরবর্তী ধাপে ডকুমেন্ট আপলোড চালু হলে এই নথিগুলো জমা দিতে পারবেন।"
-              : "Prepare these supporting documents; secure document upload will open in the next step of your application."}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="divide-y divide-border-subtle">
-            {application.visaType.documentRequirements.map((doc) => (
-              <li
-                key={doc.id}
-                className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-start gap-2">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <p className="text-sm font-medium text-navy-900">{doc.name}</p>
-                    {doc.description ? (
-                      <p className="text-xs text-ink-600">{doc.description}</p>
-                    ) : null}
-                  </div>
-                </div>
-                <Badge variant="neutral" className="w-fit shrink-0">
-                  {lang === "bn" ? "আপলোড শীঘ্রই" : "Upload opens soon"}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+      {/* Private Document Upload Section */}
+      <ApplicationDocumentsSection
+        applicationId={application.id}
+        applicationStatus={application.status}
+        requirements={application.visaType.documentRequirements}
+        initialDocuments={application.documents}
+      />
     </div>
   );
 }

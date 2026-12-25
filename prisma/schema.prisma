@@ -47,6 +47,7 @@ enum DocumentStatus {
   PENDING
   UPLOADED
   VERIFIED
+  APPROVED
   REJECTED
 }
 
@@ -233,20 +234,27 @@ model ApplicationDocument {
   requirementId     String?
   requirement       VisaDocumentRequirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
   documentName      String
+  originalName      String?
+  storedName        String?                  @unique
   fileUrl           String?
   fileSizeBytes     Int?
+  sizeBytes         Int?
   mimeType          String?
   status            DocumentStatus           @default(PENDING)
+  rejectionReason   String?
   reviewerNotes     String?
   uploadedById      String?
   uploadedBy        User?                    @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
   verifiedById      String?
   verifiedBy        User?                    @relation("DocumentVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+  reviewedById      String?
   uploadedAt        DateTime?
   verifiedAt        DateTime?
+  reviewedAt        DateTime?
   createdAt         DateTime                 @default(now())
   updatedAt         DateTime                 @updatedAt
 
+  @@unique([applicationId, requirementId])
   @@index([applicationId])
   @@index([status])
 }

@@ -33,6 +33,8 @@ export interface DashboardApplicationItem {
   createdAt: string;
   updatedAt: string;
   submittedAt: string | null;
+  documentsUploaded: number;
+  documentsRequired: number;
   visaType: {
     slug: string;
     subclass: string;
@@ -245,7 +247,9 @@ export function CustomerDashboardClient({
                             month: "short",
                             day: "numeric",
                           })}
-                          {isDraft ? ` • Step ${app.currentStep}/8` : ""}
+                          {isDraft
+                            ? ` • Step ${app.currentStep}/8`
+                            : ` • Documents ${app.documentsUploaded}/${app.documentsRequired}`}
                         </p>
 
                         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -343,9 +347,17 @@ export function CustomerDashboardClient({
                               </span>
                             </td>
                             <td className="px-4 py-3">
-                              <Badge variant={st.variant}>
-                                {lang === "bn" ? st.labelBn : st.labelEn}
-                              </Badge>
+                              <div className="flex flex-col items-start gap-1">
+                                <Badge variant={st.variant}>
+                                  {lang === "bn" ? st.labelBn : st.labelEn}
+                                </Badge>
+                                {!isDraft ? (
+                                  <span className="text-[11px] text-ink-600">
+                                    Documents {app.documentsUploaded}/
+                                    {app.documentsRequired}
+                                  </span>
+                                ) : null}
+                              </div>
                             </td>
                             <td className="px-4 py-3 text-xs text-ink-600">
                               {new Date(app.updatedAt).toLocaleDateString("en-AU", {
