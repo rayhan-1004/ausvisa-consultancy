@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Globe, Menu, Phone, X } from "lucide-react";
 import { siteSettings } from "@/config/site-settings";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
@@ -17,24 +18,26 @@ interface SiteHeaderProps {
 
 const navCopy = {
   en: {
-    visas: "Visa Pathways",
-    process: "Process",
-    whyUs: "Why Us",
+    home: "Home",
+    visas: "Visas",
+    about: "About",
+    blog: "Blog",
     faq: "FAQ",
-    contact: "Consultation",
-    signIn: "Sign In",
-    apply: "Apply Now",
+    contact: "Contact",
+    signIn: "Login",
+    register: "Register",
     portal: "My Portal",
     privateTag: "Private Visa Advisory",
   },
   bn: {
-    visas: "ভিসা ক্যাটাগরি",
-    process: "প্রক্রিয়া",
-    whyUs: "আমাদের সেবা",
+    home: "হোম",
+    visas: "ভিসা",
+    about: "আমাদের সম্পর্কে",
+    blog: "ব্লগ",
     faq: "প্রশ্নোত্তর",
-    contact: "পরামর্শ",
+    contact: "যোগাযোগ",
     signIn: "লগইন",
-    apply: "আবেদন করুন",
+    register: "রেজিস্টার",
     portal: "পোর্টাল",
     privateTag: "বেসরকারি ভিসা পরামর্শ",
   },
@@ -42,16 +45,23 @@ const navCopy = {
 
 export function SiteHeader({ sessionUser }: SiteHeaderProps) {
   const { lang, toggleLang } = useLanguage();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const t = navCopy[lang];
 
   const navLinks = [
-    { href: "/#visas", label: t.visas },
-    { href: "/#process", label: t.process },
-    { href: "/#why-us", label: t.whyUs },
-    { href: "/#faq", label: t.faq },
-    { href: "/#consultation", label: t.contact },
+    { href: "/", label: t.home },
+    { href: "/visas", label: t.visas },
+    { href: "/about", label: t.about },
+    { href: "/blog", label: t.blog },
+    { href: "/faq", label: t.faq },
+    { href: "/contact", label: t.contact },
   ];
+
+  function isActive(href: string) {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border-subtle bg-white/95 backdrop-blur-sm">
@@ -100,17 +110,25 @@ export function SiteHeader({ sessionUser }: SiteHeaderProps) {
         {/* Desktop nav */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-5 lg:flex"
         >
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-ink-700 hover:text-navy-900 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navLinks.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={[
+                  "text-sm font-medium transition-colors",
+                  active
+                    ? "text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-8"
+                    : "text-ink-700 hover:text-navy-900",
+                ].join(" ")}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right actions */}
@@ -145,7 +163,7 @@ export function SiteHeader({ sessionUser }: SiteHeaderProps) {
                   href="/register"
                   className={buttonClasses({ variant: "primary", size: "sm" })}
                 >
-                  {t.apply}
+                  {t.register}
                 </Link>
               </>
             )}
@@ -176,7 +194,12 @@ export function SiteHeader({ sessionUser }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2.5 text-sm font-medium text-navy-900 hover:bg-ivory-100"
+                className={[
+                  "rounded-md px-3 py-2.5 text-sm font-medium",
+                  isActive(item.href)
+                    ? "bg-navy-900 text-white"
+                    : "text-navy-900 hover:bg-ivory-100",
+                ].join(" ")}
               >
                 {item.label}
               </Link>
@@ -217,7 +240,7 @@ export function SiteHeader({ sessionUser }: SiteHeaderProps) {
                     className: "w-full",
                   })}
                 >
-                  {t.apply}
+                  {t.register}
                 </Link>
               </>
             )}

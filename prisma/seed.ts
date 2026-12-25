@@ -1,6 +1,12 @@
 import { PrismaClient, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { FAQ_SEED_DATA, VISA_SEED_DATA } from "../src/data/visa-seed-data";
+import { VISA_SEED_DATA } from "../src/data/visa-seed-data";
+import {
+  BLOG_SEED_DATA,
+  EXTENDED_FAQ_SEED_DATA,
+  SUCCESS_STORY_SEED_DATA,
+  TESTIMONIAL_SEED_DATA,
+} from "../src/data/content-seed-data";
 import { siteSettings } from "../src/config/site-settings";
 
 const prisma = new PrismaClient();
@@ -61,6 +67,8 @@ async function main() {
     },
   ];
 
+  let consultantUserId: string | null = null;
+
   for (const account of demoUsers) {
     const passwordHash = await bcrypt.hash(account.password, 12);
     const user = await prisma.user.upsert({
@@ -79,6 +87,10 @@ async function main() {
         passwordHash,
       },
     });
+
+    if (account.role === Role.CONSULTANT) {
+      consultantUserId = user.id;
+    }
 
     if (account.role === Role.CUSTOMER) {
       await prisma.customerProfile.upsert({
@@ -100,6 +112,8 @@ async function main() {
   }
 
   // 3. 10 Visa Types + Document Checklists
+  const visaSlugToId = new Map<string, string>();
+
   for (const visa of VISA_SEED_DATA) {
     const upsertedVisa = await prisma.visaType.upsert({
       where: { slug: visa.slug },
@@ -144,7 +158,8 @@ async function main() {
       },
     });
 
-    // Replace document requirements idempotently
+    visaSlugToId.set(visa.slug, upsertedVisa.id);
+
     await prisma.visaDocumentRequirement.deleteMany({
       where: { visaTypeId: upsertedVisa.id },
     });
@@ -160,23 +175,134 @@ async function main() {
     });
   }
 
-  // 4. FAQs
-  const existingFaqCount = await prisma.faq.count();
-  if (existingFaqCount === 0) {
-    await prisma.faq.createMany({
-      data: FAQ_SEED_DATA.map((faq) => ({
-        question: faq.question,
-        questionBn: faq.questionBn,
-        answer: faq.answer,
-        answerBn: faq.answerBn,
-        category: faq.category,
-        sortOrder: faq.sortOrder,
+  // 4. FAQs (idempotent by question text — ensures >= 12 FAQs without duplicates)
+  for (const faq of EXTENDED_FAQ_SEED_DATA) {
+    const existing = await prisma.faq.findFirst({
+      where: { question: faq.question },
+    });
+
+    if (existing) {
+      await prisma.faq.update({
+        where: { id: existing.id },
+        data: {
+          questionBn: faq.questionBn,
+          answer: faq.answer,
+          answerBn: faq.answerBn,
+          category: faq.category,
+          sortOrder: faq.sortOrder,
+          isPublished: true,
+        },
+      });
+    } else {
+      await prisma.faq.create({
+        data: {
+          question: faq.question,
+          questionBn: faq.questionBn,
+          answer: faq.answer,
+          answerBn: faq.answerBn,
+          category: faq.category,
+          sortOrder: faq.sortOrder,
+          isPublished: true,
+        },
+      });
+    }
+  }
+
+  // 5. 6 Blog Posts (idempotent by slug)
+  for (const post of BLOG_SEED_DATA) {
+    await prisma.blogPost.upsert({
+      where: { slug: post.slug },
+      update: {
+        title: post.title,
+        titleBn: post.titleBn,
+        excerpt: post.excerpt,
+        excerptBn: post.excerptBn,
+        content: post.content,
+        category: post.category,
+        readTimeMins: post.readTimeMins,
+        authorId: consultantUserId,
         isPublished: true,
-      })),
+        publishedAt: new Date(post.publishedAt),
+      },
+      create: {
+        slug: post.slug,
+        title: post.title,
+        titleBn: post.titleBn,
+        excerpt: post.excerpt,
+        excerptBn: post.excerptBn,
+        content: post.content,
+        category: post.category,
+        readTimeMins: post.readTimeMins,
+        authorId: consultantUserId,
+        isPublished: true,
+        publishedAt: new Date(post.publishedAt),
+      },
     });
   }
 
-  console.log("Seed complete: 10 visa types, 3 demo users, site settings, and FAQs.");
+  // 6. 6 Demo Testimonials (idempotent by clientName)
+  for (const item of TESTIMONIAL_SEED_DATA) {
+    const existing = await prisma.testimonial.findFirst({
+      where: { clientName: item.clientName },
+    });
+
+    if (existing) {
+      await prisma.testimonial.update({
+        where: { id: existing.id },
+        data: {
+          clientRole: item.clientRole,
+          visaLabel: item.visaLabel,
+          quote: item.quote,
+          rating: item.rating,
+          sortOrder: item.sortOrder,
+          isPublished: true,
+        },
+      });
+    } else {
+      await prisma.testimonial.create({
+        data: {
+          clientName: item.clientName,
+          clientRole: item.clientRole,
+          visaLabel: item.visaLabel,
+          quote: item.quote,
+          rating: item.rating,
+          sortOrder: item.sortOrder,
+          isPublished: true,
+        },
+      });
+    }
+  }
+
+  // 7. 4 Demo Success Stories (idempotent by slug)
+  for (const story of SUCCESS_STORY_SEED_DATA) {
+    const visaTypeId = visaSlugToId.get(story.visaSlug) ?? null;
+    await prisma.successStory.upsert({
+      where: { slug: story.slug },
+      update: {
+        title: story.title,
+        clientLabel: story.clientLabel,
+        visaTypeId,
+        summary: story.summary,
+        outcomeNote: story.outcomeNote,
+        timeline: story.timeline,
+        isPublished: true,
+      },
+      create: {
+        slug: story.slug,
+        title: story.title,
+        clientLabel: story.clientLabel,
+        visaTypeId,
+        summary: story.summary,
+        outcomeNote: story.outcomeNote,
+        timeline: story.timeline,
+        isPublished: true,
+      },
+    });
+  }
+
+  console.log(
+    "Seed complete: 10 visa types, 12 FAQs, 6 blog posts, 6 demo testimonials, 4 demo success stories, 3 demo users, and site settings."
+  );
 }
 
 main()

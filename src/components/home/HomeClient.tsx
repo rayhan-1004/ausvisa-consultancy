@@ -302,7 +302,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                 <Link
-                  href="#consultation"
+                  href="/contact"
                   className={buttonClasses({
                     variant: "gold",
                     size: "lg",
@@ -557,34 +557,52 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 </div>
 
                 <CardFooter className="flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpandedSlug(isExpanded ? null : visa.slug)
-                    }
-                    aria-expanded={isExpanded}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-gold-600 transition-colors cursor-pointer sm:text-sm"
-                  >
-                    {isExpanded ? t.hideDetails : t.viewDetails}
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-
                   <Link
-                    href="/register"
-                    className={buttonClasses({ variant: "secondary", size: "sm" })}
+                    href={`/visas/${visa.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-gold-600 transition-colors sm:text-sm"
                   >
-                    {t.ctaApply}
+                    {lang === "bn" ? "বিস্তারিত দেখুন" : "View Visa Details"}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedSlug(isExpanded ? null : visa.slug)
+                      }
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-ink-600 hover:text-navy-900 transition-colors cursor-pointer"
+                    >
+                      {isExpanded ? t.hideDetails : lang === "bn" ? "চেকলিস্ট" : "Quick Preview"}
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform ${
+                          isExpanded ? "rotate-180" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <Link
+                      href="/register"
+                      className={buttonClasses({ variant: "secondary", size: "sm" })}
+                    >
+                      {t.ctaApply}
+                    </Link>
+                  </div>
                 </CardFooter>
               </Card>
             );
           })}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            href="/visas"
+            className={buttonClasses({ variant: "primary", size: "md" })}
+          >
+            {lang === "bn" ? "সব ভিসা খুঁজুন ও ফিল্টার করুন" : "Explore & Filter All Visa Pathways"}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -725,6 +743,16 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
               );
             })}
           </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/faq"
+              className={buttonClasses({ variant: "secondary", size: "md" })}
+            >
+              {lang === "bn" ? "সব প্রশ্নোত্তর দেখুন" : "View All FAQs"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -746,15 +774,25 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
               </p>
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <Link
-                  href="/register"
+                  href="/contact"
                   className={buttonClasses({
                     variant: "gold",
                     size: "lg",
                     className: "w-full sm:w-auto",
                   })}
                 >
-                  {t.ctaButtonPrimary}
+                  {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/register"
+                  className={buttonClasses({
+                    variant: "outlineDark",
+                    size: "lg",
+                    className: "w-full sm:w-auto",
+                  })}
+                >
+                  {t.ctaButtonPrimary}
                 </Link>
                 <a
                   href={getWhatsAppUrl()}

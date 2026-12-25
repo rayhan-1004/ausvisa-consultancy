@@ -33,10 +33,22 @@ const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
+const appUrl =
+  process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ||
+  "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
   title: `${siteSettings.agencyName} | ${siteSettings.tagline}`,
   description:
     "Independent private Australian visa advisory for Student (500), Visitor (600), Skilled (189/190/491), Employer-Sponsored (482/186), Partner (309/100), Graduate (485), and Parent visa pathways.",
+  openGraph: {
+    siteName: siteSettings.agencyName,
+    title: `${siteSettings.agencyName} | ${siteSettings.tagline}`,
+    description:
+      "Independent private Australian visa advisory with structured document checklists, transparent fee separation, and bilingual English & Bangla support.",
+    type: "website",
+  },
 };
 
 export default async function RootLayout({

@@ -56,7 +56,7 @@ export default async function LoginPage() {
 
       <p className="mt-6 text-center text-xs text-ink-600">
         Need help accessing your portal?{" "}
-        <Link href="/#consultation" className="font-medium text-navy-900 underline">
+        <Link href="/contact" className="font-medium text-navy-900 underline">
           Contact our advisory desk
         </Link>
       </p>
