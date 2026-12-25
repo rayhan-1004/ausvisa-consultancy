@@ -5,6 +5,7 @@ import { getCurrentSession } from "@/lib/auth";
 import { canConsultantOrAdminAccessApplication } from "@/lib/admin-auth";
 import { prisma } from "@/lib/prisma";
 import type { ApplicationFormData } from "@/lib/application-schema";
+import { resolveTotalPayableBdt } from "@/lib/payment-provider";
 import { AdminApplicationDetailClient } from "@/components/admin/AdminApplicationDetailClient";
 
 export const dynamic = "force-dynamic";
@@ -91,6 +92,11 @@ export default async function AdminApplicationDetailPage({
         code: application.applicationCode || application.referenceCode,
         status: application.status,
         assignedConsultantId: application.assignedConsultantId,
+        totalPayable: resolveTotalPayableBdt(
+          application.totalPayable,
+          application.visaType.serviceChargeAmount
+        ),
+        paymentNote: application.paymentNote,
         submittedAt: application.submittedAt
           ? application.submittedAt.toISOString()
           : null,

@@ -10,6 +10,10 @@ const fallbackSettings: LiveSiteSettings = {
   linkedinUrl: null,
   youtubeUrl: null,
   instagramUrl: null,
+  bkashNumber: "01700-000001 (DEMO Merchant)",
+  nagadNumber: "01700-000002 (DEMO Merchant)",
+  bankDetails:
+    "DEMO Bank PLC | A/C Name: AusVisa Consultancy | A/C No: 0000-0000-0000 | Branch: Gulshan, Dhaka",
 };
 
 const SiteSettingsContext = React.createContext<LiveSiteSettings>(fallbackSettings);

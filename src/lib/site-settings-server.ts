@@ -9,7 +9,15 @@ export interface LiveSiteSettings extends SiteSettingsConfig {
   linkedinUrl: string | null;
   youtubeUrl: string | null;
   instagramUrl: string | null;
+  bkashNumber: string;
+  nagadNumber: string;
+  bankDetails: string;
 }
+
+const DEFAULT_BKASH = "01700-000001 (DEMO Merchant)";
+const DEFAULT_NAGAD = "01700-000002 (DEMO Merchant)";
+const DEFAULT_BANK =
+  "DEMO Bank PLC | A/C Name: AusVisa Consultancy | A/C No: 0000-0000-0000 | Branch: Gulshan, Dhaka";
 
 /**
  * Loads live agency settings from PostgreSQL `SiteSetting`, falling back
@@ -39,6 +47,9 @@ export async function getLiveSiteSettings(): Promise<LiveSiteSettings> {
         linkedinUrl: db.linkedinUrl ?? null,
         youtubeUrl: db.youtubeUrl ?? null,
         instagramUrl: db.instagramUrl ?? null,
+        bkashNumber: db.bkashNumber || DEFAULT_BKASH,
+        nagadNumber: db.nagadNumber || DEFAULT_NAGAD,
+        bankDetails: db.bankDetails || DEFAULT_BANK,
       };
     }
   } catch {
@@ -51,5 +62,8 @@ export async function getLiveSiteSettings(): Promise<LiveSiteSettings> {
     linkedinUrl: null,
     youtubeUrl: null,
     instagramUrl: null,
+    bkashNumber: DEFAULT_BKASH,
+    nagadNumber: DEFAULT_NAGAD,
+    bankDetails: DEFAULT_BANK,
   };
 }

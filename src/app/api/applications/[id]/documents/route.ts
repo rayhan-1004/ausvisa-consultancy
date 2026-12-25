@@ -6,6 +6,7 @@ import {
   saveDocument,
   validateUploadedFile,
 } from "@/lib/document-storage";
+import { notifyUser, notifyUsersByRoles } from "@/lib/notifications";
 
 export async function POST(
   request: Request,
@@ -32,6 +33,9 @@ export async function POST(
       select: {
         id: true,
         customerId: true,
+        assignedConsultantId: true,
+        applicationCode: true,
+        referenceCode: true,
         visaTypeId: true,
         status: true,
       },
@@ -190,6 +194,32 @@ export async function POST(
     if (existingDoc?.storedName && existingDoc.storedName !== storedName) {
       await deleteDocument(existingDoc.storedName).catch((err) => {
         console.error("Failed to remove replaced document file:", err);
+      });
+    }
+
+    const appCode = application.applicationCode || application.referenceCode;
+    const notifPayload = {
+      type: "DOCUMENT_REQUEST" as const,
+      title: existingDoc
+        ? `Document re-uploaded (${appCode})`
+        : `Document uploaded (${appCode})`,
+      titleBn: existingDoc
+        ? `ডকুমেন্ট পুনরায় আপলোড হয়েছে (${appCode})`
+        : `নতুন ডকুমেন্ট আপলোড হয়েছে (${appCode})`,
+      message: `${session.fullName} uploaded "${requirement.name}" for ${appCode}.`,
+      messageBn: `${session.fullName} আবেদন ${appCode}-এর জন্য "${requirement.name}" আপলোড করেছেন।`,
+      linkUrl: `/admin/applications/${application.id}`,
+    };
+
+    if (application.assignedConsultantId) {
+      await notifyUser({
+        userId: application.assignedConsultantId,
+        ...notifPayload,
+      });
+    } else {
+      await notifyUsersByRoles({
+        roles: ["SUPER_ADMIN"],
+        ...notifPayload,
       });
     }
 

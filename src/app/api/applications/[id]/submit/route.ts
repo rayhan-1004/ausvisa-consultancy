@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSession } from "@/lib/auth";
 import { fullSubmissionSchema } from "@/lib/application-schema";
+import { notifyUsersByRoles } from "@/lib/notifications";
 
 function generateApplicationCode(): string {
   const now = new Date();
@@ -99,6 +100,16 @@ export async function POST(
       });
 
       return app;
+    });
+
+    await notifyUsersByRoles({
+      roles: ["SUPER_ADMIN"],
+      type: "APPLICATION_UPDATE",
+      title: `New application submitted (${applicationCode})`,
+      titleBn: `নতুন আবেদন জমা হয়েছে (${applicationCode})`,
+      message: `${session.fullName} submitted a ${existing.visaType.title} application (${applicationCode}).`,
+      messageBn: `${session.fullName} ${existing.visaType.title} ভিসার আবেদন (${applicationCode}) জমা দিয়েছেন।`,
+      linkUrl: `/admin/applications/${id}`,
     });
 
     return NextResponse.json({ ok: true, application: updated }, { status: 200 });

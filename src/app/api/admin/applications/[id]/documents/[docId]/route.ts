@@ -5,6 +5,7 @@ import {
   canConsultantOrAdminAccessApplication,
   requireApiRoles,
 } from "@/lib/admin-auth";
+import { notifyUser } from "@/lib/notifications";
 
 const reviewSchema = z.object({
   action: z.enum(["APPROVE", "REJECT"]),
@@ -25,8 +26,14 @@ export async function PATCH(
       select: {
         id: true,
         applicationId: true,
+        documentName: true,
         application: {
-          select: { assignedConsultantId: true },
+          select: {
+            customerId: true,
+            assignedConsultantId: true,
+            applicationCode: true,
+            referenceCode: true,
+          },
         },
       },
     });
@@ -83,6 +90,28 @@ export async function PATCH(
         rejectionReason: true,
         reviewedAt: true,
       },
+    });
+
+    const isApproved = parsed.data.action === "APPROVE";
+    const appCode =
+      doc.application.applicationCode || doc.application.referenceCode;
+
+    await notifyUser({
+      userId: doc.application.customerId,
+      type: "DOCUMENT_REQUEST",
+      title: isApproved
+        ? `Document approved: ${doc.documentName}`
+        : `Document rejected: ${doc.documentName}`,
+      titleBn: isApproved
+        ? `ডকুমেন্ট অনুমোদিত: ${doc.documentName}`
+        : `ডকুমেন্ট প্রত্যাখ্যাত: ${doc.documentName}`,
+      message: isApproved
+        ? `Your document "${doc.documentName}" for ${appCode} has been approved.`
+        : `Your document "${doc.documentName}" for ${appCode} was rejected. Reason: ${parsed.data.rejectionReason}`,
+      messageBn: isApproved
+        ? `আবেদন ${appCode}-এর জন্য "${doc.documentName}" অনুমোদিত হয়েছে।`
+        : `আবেদন ${appCode}-এর "${doc.documentName}" প্রত্যাখ্যাত হয়েছে। কারণ: ${parsed.data.rejectionReason}`,
+      linkUrl: `/dashboard/applications/${applicationId}`,
     });
 
     return NextResponse.json({ ok: true, document: updated });

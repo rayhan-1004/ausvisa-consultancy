@@ -20,6 +20,10 @@ import {
   ApplicationDocumentsSection,
   type UploadedDocumentItem,
 } from "@/components/dashboard/ApplicationDocumentsSection";
+import {
+  ApplicationPaymentsSection,
+  type AppPaymentItem,
+} from "@/components/dashboard/ApplicationPaymentsSection";
 
 interface ApplicationDetailViewProps {
   application: {
@@ -50,6 +54,9 @@ interface ApplicationDetailViewProps {
       createdAt: string;
     }[];
     documents: UploadedDocumentItem[];
+    totalPayable: number;
+    paymentNote: string | null;
+    payments: AppPaymentItem[];
   };
 }
 
@@ -252,6 +259,15 @@ export function ApplicationDetailClient({
         applicationStatus={application.status}
         requirements={application.visaType.documentRequirements}
         initialDocuments={application.documents}
+      />
+
+      {/* Agency Service Charge Payments Section */}
+      <ApplicationPaymentsSection
+        applicationId={application.id}
+        applicationStatus={application.status}
+        totalPayable={application.totalPayable}
+        paymentNote={application.paymentNote}
+        initialPayments={application.payments}
       />
     </div>
   );

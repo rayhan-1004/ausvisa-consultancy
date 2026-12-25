@@ -33,6 +33,9 @@ export default async function AdminSettingsPage() {
         linkedinUrl: live.linkedinUrl ?? "",
         youtubeUrl: live.youtubeUrl ?? "",
         instagramUrl: live.instagramUrl ?? "",
+        bkashNumber: live.bkashNumber,
+        nagadNumber: live.nagadNumber,
+        bankDetails: live.bankDetails,
       }}
     />
   );

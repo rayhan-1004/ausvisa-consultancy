@@ -7,6 +7,7 @@ import {
   isValidBangladeshMobile,
 } from "@/lib/points-calculator";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { notifyUsersByRoles } from "@/lib/notifications";
 
 const eligibilitySchema = z.object({
   visaInterest: z.enum([
@@ -17,7 +18,11 @@ const eligibilitySchema = z.object({
     "PARTNER",
     "NOT_SURE",
   ]),
-  age: z.coerce.number().int().min(16, "Age must be at least 16.").max(80, "Please enter a valid age."),
+  age: z.coerce
+    .number()
+    .int()
+    .min(16, "Age must be at least 16.")
+    .max(80, "Please enter a valid age."),
   maritalStatus: z.enum(["SINGLE", "MARRIED_OR_DE_FACTO"]),
   education: z.enum([
     "DOCTORATE",
@@ -74,7 +79,6 @@ export async function POST(request: Request) {
     }
 
     const data = parsed.data;
-
     const effectiveEnglishBand =
       data.englishTestType === "NONE" ? "NONE" : data.englishBand;
     const effectivePartnerOption =
@@ -101,7 +105,6 @@ export async function POST(request: Request) {
       stateNominationInterest: data.stateNominationInterest,
     });
 
-    // Silent drop for bots that filled honeypot
     if (data.companyWebsite && data.companyWebsite.trim() !== "") {
       return NextResponse.json({
         ok: true,
@@ -159,6 +162,16 @@ export async function POST(request: Request) {
         source: true,
         pointsScore: true,
       },
+    });
+
+    await notifyUsersByRoles({
+      roles: ["SUPER_ADMIN", "STAFF"],
+      type: "INFO",
+      title: `New eligibility check (${points.baseScore} pts)`,
+      titleBn: `নতুন যোগ্যতা যাচাই (${points.baseScore} পয়েন্ট)`,
+      message: `${data.fullName} (${data.phone}) completed an eligibility check for ${data.visaInterest}.`,
+      messageBn: `${data.fullName} (${data.phone}) যোগ্যতা যাচাই সম্পন্ন করেছেন।`,
+      linkUrl: "/admin/leads",
     });
 
     return NextResponse.json(

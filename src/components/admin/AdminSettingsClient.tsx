@@ -25,6 +25,9 @@ interface SettingsInitial {
   linkedinUrl: string;
   youtubeUrl: string;
   instagramUrl: string;
+  bkashNumber: string;
+  nagadNumber: string;
+  bankDetails: string;
 }
 
 export function AdminSettingsClient({ initial }: { initial: SettingsInitial }) {
@@ -160,6 +163,35 @@ export function AdminSettingsClient({ initial }: { initial: SettingsInitial }) {
               value={form.instagramUrl}
               onChange={(e) =>
                 setForm({ ...form, instagramUrl: e.target.value })
+              }
+            />
+          </div>
+
+          <div className="space-y-4 border-t border-border-subtle pt-4">
+            <h3 className="font-serif text-base font-semibold text-navy-900">
+              Manual Payment Accounts (Displayed to Clients)
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label="bKash Number (mark DEMO if sample)"
+                value={form.bkashNumber}
+                onChange={(e) =>
+                  setForm({ ...form, bkashNumber: e.target.value })
+                }
+              />
+              <Input
+                label="Nagad Number (mark DEMO if sample)"
+                value={form.nagadNumber}
+                onChange={(e) =>
+                  setForm({ ...form, nagadNumber: e.target.value })
+                }
+              />
+            </div>
+            <Input
+              label="Bank Account Details"
+              value={form.bankDetails}
+              onChange={(e) =>
+                setForm({ ...form, bankDetails: e.target.value })
               }
             />
           </div>

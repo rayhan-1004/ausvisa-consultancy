@@ -10,6 +10,7 @@ import {
 import { isValidBangladeshMobile } from "@/lib/points-calculator";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { getCurrentSession } from "@/lib/auth";
+import { notifyUsersByRoles } from "@/lib/notifications";
 
 const bookingSchema = z.object({
   type: z.enum(["OFFICE_VISIT", "ONLINE_CALL"]),
@@ -94,7 +95,6 @@ export async function POST(request: Request) {
 
     const data = parsed.data;
 
-    // Silent drop for honeypot bots
     if (data.companyWebsite && data.companyWebsite.trim() !== "") {
       return NextResponse.json({ ok: true }, { status: 200 });
     }
@@ -194,6 +194,16 @@ export async function POST(request: Request) {
         { status: 409 }
       );
     }
+
+    await notifyUsersByRoles({
+      roles: ["SUPER_ADMIN", "STAFF"],
+      type: "APPOINTMENT",
+      title: `New consultation booked (${result.appointment.bookingCode})`,
+      titleBn: `নতুন পরামর্শ বুকিং (${result.appointment.bookingCode})`,
+      message: `${data.fullName} booked ${data.type} on ${data.bookingDate} at ${data.timeSlot} (BST).`,
+      messageBn: `${data.fullName} ${data.bookingDate} তারিখ ${data.timeSlot} টায় পরামর্শ বুক করেছেন।`,
+      linkUrl: "/admin/appointments",
+    });
 
     return NextResponse.json(
       {

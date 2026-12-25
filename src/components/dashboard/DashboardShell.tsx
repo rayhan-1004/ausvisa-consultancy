@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Calendar,
+  CreditCard,
   FilePlus2,
   FileText,
   LayoutDashboard,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 
 interface DashboardShellProps {
   userName: string;
@@ -56,6 +58,12 @@ export function DashboardShell({
       active: false,
     },
     {
+      href: "/dashboard/payments",
+      label: lang === "bn" ? "আমার পেমেন্ট" : "My Payments",
+      icon: CreditCard,
+      active: pathname.startsWith("/dashboard/payments"),
+    },
+    {
       href: "/dashboard/profile",
       label: lang === "bn" ? "প্রোফাইল" : "Profile",
       icon: User,
@@ -74,20 +82,23 @@ export function DashboardShell({
             </p>
             <p className="truncate text-xs text-ink-600">{userEmail}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((prev) => !prev)}
-            aria-expanded={drawerOpen}
-            aria-label="Toggle dashboard menu"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border-subtle px-3 text-xs font-semibold text-navy-900 hover:bg-ivory-100 cursor-pointer"
-          >
-            {drawerOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>{lang === "bn" ? "মেনু" : "Menu"}</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <NotificationBell />
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((prev) => !prev)}
+              aria-expanded={drawerOpen}
+              aria-label="Toggle dashboard menu"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border-subtle px-3 text-xs font-semibold text-navy-900 hover:bg-ivory-100 cursor-pointer"
+            >
+              {drawerOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>{lang === "bn" ? "মেনু" : "Menu"}</span>
+            </button>
+          </div>
         </div>
 
         {drawerOpen ? (
@@ -125,14 +136,17 @@ export function DashboardShell({
         {/* Desktop Sidebar */}
         <aside className="hidden lg:col-span-3 lg:block">
           <div className="sticky top-24 rounded-lg border border-border-subtle bg-white p-5 shadow-xs">
-            <div className="border-b border-border-subtle pb-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
-                {lang === "bn" ? "ক্লায়েন্ট পোর্টাল" : "Client Portal"}
-              </p>
-              <p className="mt-1 truncate font-serif text-lg font-semibold text-navy-900">
-                {userName}
-              </p>
-              <p className="truncate text-xs text-ink-600">{userEmail}</p>
+            <div className="flex items-start justify-between gap-2 border-b border-border-subtle pb-4">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+                  {lang === "bn" ? "ক্লায়েন্ট পোর্টাল" : "Client Portal"}
+                </p>
+                <p className="mt-1 truncate font-serif text-lg font-semibold text-navy-900">
+                  {userName}
+                </p>
+                <p className="truncate text-xs text-ink-600">{userEmail}</p>
+              </div>
+              <NotificationBell />
             </div>
 
             <nav aria-label="Dashboard Navigation" className="mt-4 space-y-1">

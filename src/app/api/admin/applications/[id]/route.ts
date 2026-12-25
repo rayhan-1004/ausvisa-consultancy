@@ -5,6 +5,8 @@ import {
   canConsultantOrAdminAccessApplication,
   requireApiRoles,
 } from "@/lib/admin-auth";
+import { notifyUser } from "@/lib/notifications";
+import { sendStatusChangedEmail } from "@/lib/mailer";
 
 const ALLOWED_ADMIN_STATUSES = [
   "NEW",
@@ -21,6 +23,8 @@ const patchSchema = z.object({
   statusNote: z.string().trim().max(1000).optional(),
   assignedConsultantId: z.string().trim().nullable().optional(),
   internalNote: z.string().trim().min(1).max(2000).optional(),
+  totalPayable: z.coerce.number().min(0).max(5000000).nullable().optional(),
+  paymentNote: z.string().trim().max(500).nullable().optional(),
 });
 
 interface RouteContext {
@@ -101,7 +105,15 @@ export async function PATCH(request: Request, context: RouteContext) {
     const { id } = await context.params;
     const existing = await prisma.application.findUnique({
       where: { id },
-      select: { id: true, status: true, assignedConsultantId: true },
+      select: {
+        id: true,
+        applicationCode: true,
+        referenceCode: true,
+        status: true,
+        assignedConsultantId: true,
+        customerId: true,
+        customer: { select: { fullName: true, email: true } },
+      },
     });
 
     if (!existing) {
@@ -156,6 +168,17 @@ export async function PATCH(request: Request, context: RouteContext) {
       }
     }
 
+    // Only SUPER_ADMIN can set/override totalPayable
+    if (
+      (data.totalPayable !== undefined || data.paymentNote !== undefined) &&
+      auth.session.role !== "SUPER_ADMIN"
+    ) {
+      return NextResponse.json(
+        { error: "Forbidden: only Super Admin can set payable amounts." },
+        { status: 403 }
+      );
+    }
+
     const updated = await prisma.$transaction(async (tx) => {
       const app = await tx.application.update({
         where: { id },
@@ -164,11 +187,18 @@ export async function PATCH(request: Request, context: RouteContext) {
           ...(data.assignedConsultantId !== undefined
             ? { assignedConsultantId: data.assignedConsultantId || null }
             : {}),
+          ...(data.totalPayable !== undefined
+            ? { totalPayable: data.totalPayable }
+            : {}),
+          ...(data.paymentNote !== undefined
+            ? { paymentNote: data.paymentNote }
+            : {}),
         },
         select: {
           id: true,
           status: true,
           assignedConsultantId: true,
+          totalPayable: true,
           updatedAt: true,
         },
       });
@@ -201,6 +231,49 @@ export async function PATCH(request: Request, context: RouteContext) {
 
       return { app, createdNote };
     });
+
+    const appCode = existing.applicationCode || existing.referenceCode;
+
+    // Trigger notification + optional email on status change
+    if (data.status && data.status !== existing.status) {
+      await notifyUser({
+        userId: existing.customerId,
+        type: "APPLICATION_UPDATE",
+        title: `Application status updated: ${data.status}`,
+        titleBn: `আবেদনের স্ট্যাটাস হালনাগাদ: ${data.status}`,
+        message: `Application ${appCode} is now ${data.status}.${
+          data.statusNote ? ` Note: ${data.statusNote}` : ""
+        }`,
+        messageBn: `আবেদন ${appCode}-এর স্ট্যাটাস এখন ${data.status}।${
+          data.statusNote ? ` নোট: ${data.statusNote}` : ""
+        }`,
+        linkUrl: `/dashboard/applications/${id}`,
+      });
+
+      await sendStatusChangedEmail({
+        to: existing.customer.email,
+        customerName: existing.customer.fullName,
+        applicationCode: appCode,
+        newStatus: data.status,
+        note: data.statusNote,
+      });
+    }
+
+    // Trigger notification when consultant is newly assigned
+    if (
+      data.assignedConsultantId &&
+      data.assignedConsultantId !== existing.assignedConsultantId
+    ) {
+      await notifyUser({
+        userId: data.assignedConsultantId,
+        type: "APPLICATION_UPDATE",
+        title: `New application assigned (${appCode})`,
+        titleBn: `নতুন আবেদন অ্যাসাইন হয়েছে (${appCode})`,
+        message: `You have been assigned to review ${existing.customer.fullName}'s application (${appCode}).`,
+        messageBn: `${existing.customer.fullName}-এর আবেদন (${appCode}) পর্যালোচনার জন্য আপনাকে অ্যাসাইন করা হয়েছে।`,
+        linkUrl: `/admin/applications/${id}`,
+      });
+    }
 
     return NextResponse.json({
       ok: true,

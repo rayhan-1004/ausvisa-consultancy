@@ -35,6 +35,8 @@ interface AdminAppDetailProps {
     code: string;
     status: string;
     assignedConsultantId: string | null;
+    totalPayable: number;
+    paymentNote: string | null;
     submittedAt: string | null;
     createdAt: string;
     formData: Partial<ApplicationFormData>;
@@ -105,6 +107,12 @@ export function AdminApplicationDetailClient({
   const [assignedId, setAssignedId] = React.useState(
     application.assignedConsultantId ?? ""
   );
+  const [totalPayableInput, setTotalPayableInput] = React.useState(
+    String(application.totalPayable)
+  );
+  const [paymentNoteInput, setPaymentNoteInput] = React.useState(
+    application.paymentNote ?? ""
+  );
   const [internalNote, setInternalNote] = React.useState("");
   const [rejectingDocId, setRejectingDocId] = React.useState<string | null>(
     null
@@ -168,6 +176,21 @@ export function AdminApplicationDetailClient({
     await runPatch(
       { assignedConsultantId: assignedId || null },
       "Consultant assignment saved."
+    );
+  }
+
+  async function handlePayableSave() {
+    const val = Number(totalPayableInput);
+    if (Number.isNaN(val) || val < 0) {
+      setError("Enter a valid BDT payable amount (0 or more).");
+      return;
+    }
+    await runPatch(
+      {
+        totalPayable: val,
+        paymentNote: paymentNoteInput.trim() || null,
+      },
+      `Total payable updated to ৳${Math.round(val).toLocaleString("en-US")}.`
     );
   }
 
@@ -339,6 +362,47 @@ export function AdminApplicationDetailClient({
                 onClick={handleAssignSave}
               >
                 Save Assignment
+              </Button>
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {/* Set / Override Service Charge Payable (SUPER_ADMIN only) */}
+        {isSuperAdmin ? (
+          <Card className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="text-base">
+                Service Charge Payable Override (BDT ৳)
+              </CardTitle>
+              <CardDescription>
+                Override the agency service charge for this application (e.g.
+                discount or installment plan). Reflected immediately in the
+                customer&apos;s due balance.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-3 sm:grid-cols-3">
+              <input
+                type="number"
+                min={0}
+                value={totalPayableInput}
+                onChange={(e) => setTotalPayableInput(e.target.value)}
+                placeholder="Total payable (BDT)"
+                className="h-10 rounded-md border border-border-subtle bg-white px-3 text-sm"
+              />
+              <input
+                type="text"
+                value={paymentNoteInput}
+                onChange={(e) => setPaymentNoteInput(e.target.value)}
+                placeholder="Optional note (e.g. 2 installments)..."
+                className="h-10 rounded-md border border-border-subtle bg-white px-3 text-sm"
+              />
+              <Button
+                variant="primary"
+                size="sm"
+                disabled={busy}
+                onClick={handlePayableSave}
+              >
+                <Save className="h-3.5 w-3.5" /> Save Payable Total
               </Button>
             </CardContent>
           </Card>

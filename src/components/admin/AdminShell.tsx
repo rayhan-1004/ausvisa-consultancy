@@ -8,6 +8,7 @@ import {
   BookOpen,
   Calendar,
   ClipboardList,
+  CreditCard,
   LayoutDashboard,
   Menu,
   Settings,
@@ -18,6 +19,7 @@ import {
 import type { UserRole } from "@/lib/auth";
 import { Badge } from "@/components/ui/Badge";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 
 interface AdminShellProps {
   userName: string;
@@ -47,6 +49,13 @@ export function AdminShell({
       href: "/admin/applications",
       label: "Applications",
       icon: ClipboardList,
+      roles: ["SUPER_ADMIN", "CONSULTANT"],
+      exact: false,
+    },
+    {
+      href: "/admin/payments",
+      label: "Payments",
+      icon: CreditCard,
       roles: ["SUPER_ADMIN", "CONSULTANT"],
       exact: false,
     },
@@ -105,30 +114,31 @@ export function AdminShell({
     <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:py-8">
       {/* Mobile top bar + drawer */}
       <div className="mb-5 rounded-lg border border-border-subtle bg-navy-950 p-3.5 text-white lg:hidden">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <Badge variant="gold" className="text-[10px]">
-                {role}
-              </Badge>
-              <p className="truncate text-sm font-semibold">{userName}</p>
-            </div>
-            <p className="mt-0.5 truncate text-xs text-slate-300">{userEmail}</p>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <Badge variant="gold" className="text-[10px]">
+              {role}
+            </Badge>
+            <p className="mt-1 truncate text-sm font-semibold">{userName}</p>
+            <p className="truncate text-xs text-slate-300">{userEmail}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((prev) => !prev)}
-            aria-expanded={drawerOpen}
-            aria-label="Toggle admin menu"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/25 px-3 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer"
-          >
-            {drawerOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
-            <span>Admin Menu</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <NotificationBell dark />
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((prev) => !prev)}
+              aria-expanded={drawerOpen}
+              aria-label="Toggle admin menu"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-white/25 px-2.5 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer"
+            >
+              {drawerOpen ? (
+                <X className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Menu className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>Menu</span>
+            </button>
+          </div>
         </div>
 
         {drawerOpen ? (
@@ -167,12 +177,15 @@ export function AdminShell({
         {/* Desktop Sidebar */}
         <aside className="hidden lg:col-span-3 lg:block">
           <div className="sticky top-24 rounded-lg border border-navy-800 bg-navy-950 p-5 text-white shadow-sm">
-            <div className="border-b border-white/10 pb-4">
-              <Badge variant="gold">{role}</Badge>
-              <p className="mt-2 truncate font-serif text-lg font-semibold text-white">
-                {userName}
-              </p>
-              <p className="truncate text-xs text-slate-300">{userEmail}</p>
+            <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-4">
+              <div className="min-w-0">
+                <Badge variant="gold">{role}</Badge>
+                <p className="mt-2 truncate font-serif text-lg font-semibold text-white">
+                  {userName}
+                </p>
+                <p className="truncate text-xs text-slate-300">{userEmail}</p>
+              </div>
+              <NotificationBell dark />
             </div>
 
             <nav aria-label="Admin Navigation" className="mt-4 space-y-1">

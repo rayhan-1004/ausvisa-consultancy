@@ -27,6 +27,10 @@ async function main() {
       officeHours: siteSettings.officeHours,
       disclaimerEn: siteSettings.disclaimerEn,
       disclaimerBn: siteSettings.disclaimerBn,
+      bkashNumber: "01700-000001 (DEMO Merchant)",
+      nagadNumber: "01700-000002 (DEMO Merchant)",
+      bankDetails:
+        "DEMO Bank PLC | A/C Name: AusVisa Consultancy | A/C No: 0000-0000-0000 | Branch: Gulshan, Dhaka",
     },
     create: {
       id: "default",
@@ -39,6 +43,10 @@ async function main() {
       officeHours: siteSettings.officeHours,
       disclaimerEn: siteSettings.disclaimerEn,
       disclaimerBn: siteSettings.disclaimerBn,
+      bkashNumber: "01700-000001 (DEMO Merchant)",
+      nagadNumber: "01700-000002 (DEMO Merchant)",
+      bankDetails:
+        "DEMO Bank PLC | A/C Name: AusVisa Consultancy | A/C No: 0000-0000-0000 | Branch: Gulshan, Dhaka",
     },
   });
 

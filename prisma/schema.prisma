@@ -74,7 +74,10 @@ enum AppointmentStatus {
 
 enum PaymentStatus {
   PENDING
+  PENDING_VERIFICATION
+  VERIFIED
   PAID
+  REJECTED
   FAILED
   REFUNDED
 }
@@ -214,6 +217,8 @@ model Application {
   status               ApplicationStatus @default(DRAFT)
   currentStep          Int               @default(1)
   formData             Json?
+  totalPayable         Decimal?          @db.Decimal(12, 2)
+  paymentNote          String?
   targetIntakeOrDate   String?
   applicantNotes       String?
   internalNotes        String?
@@ -352,20 +357,26 @@ model Appointment {
 }
 
 model Payment {
-  id            String        @id @default(cuid())
-  applicationId String?
-  application   Application?  @relation(fields: [applicationId], references: [id], onDelete: SetNull)
-  userId        String
-  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  amount        Decimal       @db.Decimal(10, 2)
-  currency      String        @default("AUD")
-  description   String
-  status        PaymentStatus @default(PENDING)
-  paymentMethod String?
-  transactionId String?       @unique
-  paidAt        DateTime?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id              String        @id @default(cuid())
+  invoiceNo       String?       @unique
+  applicationId   String?
+  application     Application?  @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount          Decimal       @db.Decimal(12, 2)
+  currency        String        @default("BDT")
+  method          String        @default("BKASH") // BKASH | NAGAD | BANK | CASH | GATEWAY
+  description     String
+  status          PaymentStatus @default(PENDING_VERIFICATION)
+  paymentMethod   String?
+  transactionId   String?       @unique
+  rejectionReason String?
+  note            String?
+  verifiedById    String?
+  verifiedAt      DateTime?
+  paidAt          DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
   @@index([userId])
   @@index([applicationId])
@@ -377,7 +388,9 @@ model Notification {
   userId    String
   user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   title     String
+  titleBn   String?
   message   String
+  messageBn String?
   type      NotificationType @default(INFO)
   linkUrl   String?
   isRead    Boolean          @default(false)
@@ -474,6 +487,9 @@ model SiteSetting {
   linkedinUrl        String?
   youtubeUrl         String?
   instagramUrl       String?
+  bkashNumber        String?
+  nagadNumber        String?
+  bankDetails        String?
   defaultLanguage    String   @default("en")
   updatedAt          DateTime @updatedAt
 }

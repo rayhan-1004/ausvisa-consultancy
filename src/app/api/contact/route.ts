@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { notifyUsersByRoles } from "@/lib/notifications";
 
 const contactSchema = z.object({
   fullName: z.string().trim().min(2, "Please enter your full name.").max(120),
@@ -88,6 +89,16 @@ export async function POST(request: Request) {
         source: true,
         createdAt: true,
       },
+    });
+
+    await notifyUsersByRoles({
+      roles: ["SUPER_ADMIN", "STAFF"],
+      type: "INFO",
+      title: `New contact inquiry from ${parsed.data.fullName}`,
+      titleBn: `${parsed.data.fullName} থেকে নতুন যোগাযোগ বার্তা`,
+      message: `${parsed.data.fullName} (${parsed.data.phone}) submitted a contact inquiry.`,
+      messageBn: `${parsed.data.fullName} (${parsed.data.phone}) একটি যোগাযোগ ফর্ম জমা দিয়েছেন।`,
+      linkUrl: "/admin/leads",
     });
 
     return NextResponse.json({ ok: true, leadId: lead.id }, { status: 201 });

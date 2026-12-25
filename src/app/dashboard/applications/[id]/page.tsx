@@ -4,6 +4,7 @@ import { siteSettings } from "@/config/site-settings";
 import { getCurrentSession, isAdminRole } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import type { ApplicationFormData } from "@/lib/application-schema";
+import { resolveTotalPayableBdt } from "@/lib/payment-provider";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { ApplicationDetailClient } from "@/components/dashboard/ApplicationDetailClient";
 
@@ -60,6 +61,9 @@ export default async function ApplicationDetailPage({
           uploadedAt: true,
         },
       },
+      payments: {
+        orderBy: { createdAt: "desc" },
+      },
     },
   });
 
@@ -106,6 +110,23 @@ export default async function ApplicationDetailPage({
             status: d.status,
             rejectionReason: d.rejectionReason,
             uploadedAt: d.uploadedAt ? d.uploadedAt.toISOString() : null,
+          })),
+          totalPayable: resolveTotalPayableBdt(
+            application.totalPayable,
+            application.visaType.serviceChargeAmount
+          ),
+          paymentNote: application.paymentNote,
+          payments: application.payments.map((pay) => ({
+            id: pay.id,
+            invoiceNo: pay.invoiceNo,
+            amount: Number(pay.amount.toString()),
+            method: pay.method,
+            transactionId: pay.transactionId,
+            status: pay.status,
+            rejectionReason: pay.rejectionReason,
+            note: pay.note,
+            paidAt: pay.paidAt ? pay.paidAt.toISOString() : null,
+            createdAt: pay.createdAt.toISOString(),
           })),
         }}
       />

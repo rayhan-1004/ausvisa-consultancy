@@ -17,6 +17,9 @@ const settingsPatchSchema = z.object({
   linkedinUrl: z.string().trim().max(300).nullable().optional(),
   youtubeUrl: z.string().trim().max(300).nullable().optional(),
   instagramUrl: z.string().trim().max(300).nullable().optional(),
+  bkashNumber: z.string().trim().max(120).nullable().optional(),
+  nagadNumber: z.string().trim().max(120).nullable().optional(),
+  bankDetails: z.string().trim().max(600).nullable().optional(),
 });
 
 export async function GET() {
@@ -59,6 +62,9 @@ export async function PATCH(request: Request) {
         linkedinUrl: d.linkedinUrl || null,
         youtubeUrl: d.youtubeUrl || null,
         instagramUrl: d.instagramUrl || null,
+        bkashNumber: d.bkashNumber || null,
+        nagadNumber: d.nagadNumber || null,
+        bankDetails: d.bankDetails || null,
       },
       create: {
         id: "default",
@@ -75,6 +81,9 @@ export async function PATCH(request: Request) {
         linkedinUrl: d.linkedinUrl || null,
         youtubeUrl: d.youtubeUrl || null,
         instagramUrl: d.instagramUrl || null,
+        bkashNumber: d.bkashNumber || null,
+        nagadNumber: d.nagadNumber || null,
+        bankDetails: d.bankDetails || null,
       },
     });
 

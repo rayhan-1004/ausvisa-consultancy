@@ -7,6 +7,7 @@ import {
   isValidConsultationDate,
   isValidTimeSlot,
 } from "@/lib/consultation-slots";
+import { notifyUser } from "@/lib/notifications";
 
 const apptPatchSchema = z.object({
   action: z.enum(["CONFIRM", "CANCEL", "RESCHEDULE"]),
@@ -46,6 +47,17 @@ export async function PATCH(
         where: { id },
         data: { status: "CONFIRMED" },
       });
+      if (existing.customerId) {
+        await notifyUser({
+          userId: existing.customerId,
+          type: "APPOINTMENT",
+          title: `Consultation confirmed (${existing.bookingCode || "Booking"})`,
+          titleBn: `পরামর্শ নিশ্চিত হয়েছে (${existing.bookingCode || "বুকিং"})`,
+          message: `Your consultation on ${existing.bookingDate || ""} at ${existing.timeSlot || ""} has been confirmed.`,
+          messageBn: `${existing.bookingDate || ""} তারিখ ${existing.timeSlot || ""} টার পরামর্শ নিশ্চিত করা হয়েছে।`,
+          linkUrl: "/dashboard#appointments",
+        });
+      }
       return NextResponse.json({ ok: true, appointment: updated });
     }
 
@@ -54,6 +66,17 @@ export async function PATCH(
         where: { id },
         data: { status: "CANCELLED" },
       });
+      if (existing.customerId) {
+        await notifyUser({
+          userId: existing.customerId,
+          type: "APPOINTMENT",
+          title: `Consultation cancelled (${existing.bookingCode || "Booking"})`,
+          titleBn: `পরামর্শ বাতিল হয়েছে (${existing.bookingCode || "বুকিং"})`,
+          message: `Your consultation on ${existing.bookingDate || ""} at ${existing.timeSlot || ""} has been cancelled.`,
+          messageBn: `${existing.bookingDate || ""} তারিখ ${existing.timeSlot || ""} টার পরামর্শ বাতিল করা হয়েছে।`,
+          linkUrl: "/dashboard#appointments",
+        });
+      }
       return NextResponse.json({ ok: true, appointment: updated });
     }
 
@@ -111,6 +134,18 @@ export async function PATCH(
         },
         { status: 409 }
       );
+    }
+
+    if (existing.customerId) {
+      await notifyUser({
+        userId: existing.customerId,
+        type: "APPOINTMENT",
+        title: `Consultation rescheduled (${existing.bookingCode || "Booking"})`,
+        titleBn: `পরামর্শের সময় পরিবর্তিত হয়েছে (${existing.bookingCode || "বুকিং"})`,
+        message: `Your consultation has been rescheduled to ${newDate} at ${newSlot} (BST).`,
+        messageBn: `আপনার পরামর্শ ${newDate} তারিখ ${newSlot} টায় পুনর্নির্ধারণ করা হয়েছে।`,
+        linkUrl: "/dashboard#appointments",
+      });
     }
 
     return NextResponse.json({ ok: true, appointment: result.appointment });
