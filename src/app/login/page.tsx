@@ -25,7 +25,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-12 sm:py-16">
+    <section className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 pt-10 pb-24 sm:py-16">
       <div className="mb-6 text-center">
         <Badge variant="gold" className="mb-3">
           Secure Portal Access

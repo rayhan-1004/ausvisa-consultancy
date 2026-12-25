@@ -252,7 +252,7 @@ const copy = {
   },
 };
 
-export function HomeClient({ visas, faqs }: HomeClientProps) {
+export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
   const { lang } = useLanguage();
   const t = copy[lang];
 
@@ -383,6 +383,7 @@ export function HomeClient({ visas, faqs }: HomeClientProps) {
       ====================================================================== */}
       <section
         id="visas"
+        data-source={fromDatabase ? "database" : "fallback"}
         className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
         <div className="max-w-3xl">
