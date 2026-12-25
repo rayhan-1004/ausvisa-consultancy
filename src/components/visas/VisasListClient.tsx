@@ -223,7 +223,7 @@ export function VisasListClient({ visas }: { visas: VisaDetailRecord[] }) {
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                     <Link
-                      href="/contact"
+                      href="/book-consultation"
                       className={buttonClasses({ variant: "secondary", size: "sm" })}
                     >
                       {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}

@@ -173,7 +173,7 @@ export function SuccessStoriesClient({
               </p>
             </div>
             <Link
-              href="/contact"
+              href="/book-consultation"
               className={buttonClasses({ variant: "gold", size: "lg" })}
             >
               {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}

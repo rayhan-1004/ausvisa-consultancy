@@ -241,7 +241,7 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
-              href="/contact"
+              href="/book-consultation"
               className={buttonClasses({ variant: "gold", size: "lg" })}
             >
               {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}

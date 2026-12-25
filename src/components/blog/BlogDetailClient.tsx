@@ -147,7 +147,7 @@ export function BlogDetailClient({
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/contact"
+              href="/book-consultation"
               className={buttonClasses({ variant: "gold", size: "md" })}
             >
               {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}

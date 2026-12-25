@@ -93,7 +93,7 @@ export function VisaDetailClient({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/contact"
+              href="/book-consultation"
               className={buttonClasses({
                 variant: "outlineDark",
                 size: "lg",
@@ -390,7 +390,7 @@ export function VisaDetailClient({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/book-consultation"
                   className={buttonClasses({
                     variant: "outlineDark",
                     size: "lg",
@@ -436,7 +436,7 @@ export function VisaDetailClient({
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-white/95 px-3 py-2.5 shadow-lg backdrop-blur-sm sm:hidden">
         <div className="grid grid-cols-2 gap-2">
           <Link
-            href="/contact"
+            href="/book-consultation"
             className={buttonClasses({
               variant: "secondary",
               size: "sm",

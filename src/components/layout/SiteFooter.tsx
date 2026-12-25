@@ -81,6 +81,16 @@ export function SiteFooter() {
             </h2>
             <ul className="space-y-2 text-sm">
               <li>
+                <Link href="/eligibility" className="hover:text-white transition-colors">
+                  {lang === "bn" ? "যোগ্যতা যাচাই" : "Check Eligibility"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/book-consultation" className="hover:text-white transition-colors">
+                  {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-white transition-colors">
                   {lang === "bn" ? "আমাদের সম্পর্কে" : "About Us"}
                 </Link>
@@ -103,11 +113,6 @@ export function SiteFooter() {
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
                   {lang === "bn" ? "যোগাযোগ" : "Contact"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/login" className="hover:text-white transition-colors">
-                  {lang === "bn" ? "ক্লায়েন্ট পোর্টাল" : "Client Portal"}
                 </Link>
               </li>
             </ul>

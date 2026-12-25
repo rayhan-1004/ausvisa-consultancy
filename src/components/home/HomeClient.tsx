@@ -302,7 +302,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
 
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                 <Link
-                  href="/contact"
+                  href="/eligibility"
                   className={buttonClasses({
                     variant: "gold",
                     size: "lg",
@@ -774,7 +774,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
               </p>
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <Link
-                  href="/contact"
+                  href="/book-consultation"
                   className={buttonClasses({
                     variant: "gold",
                     size: "lg",
@@ -785,14 +785,14 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/register"
+                  href="/eligibility"
                   className={buttonClasses({
                     variant: "outlineDark",
                     size: "lg",
                     className: "w-full sm:w-auto",
                   })}
                 >
-                  {t.ctaButtonPrimary}
+                  {t.ctaEligibility}
                 </Link>
                 <a
                   href={getWhatsAppUrl()}
