@@ -8,15 +8,15 @@ import {
 } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = token ? await verifySessionToken(token) : null;
 
-  // Protected customer dashboard
-  if (pathname.startsWith("/dashboard")) {
+  // Protected customer dashboard & online application form
+  if (pathname.startsWith("/dashboard") || pathname.startsWith("/apply")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("next", pathname);
+      loginUrl.searchParams.set("next", `${pathname}${search}`);
       return NextResponse.redirect(loginUrl);
     }
     if (isAdminRole(session.role)) {
@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/admin")) {
     if (!session) {
       const loginUrl = new URL("/login", request.url);
-      loginUrl.searchParams.set("next", pathname);
+      loginUrl.searchParams.set("next", `${pathname}${search}`);
       return NextResponse.redirect(loginUrl);
     }
     if (!isAdminRole(session.role)) {
@@ -51,5 +51,12 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/admin/:path*", "/login", "/register"],
+  matcher: [
+    "/dashboard/:path*",
+    "/apply/:path*",
+    "/apply",
+    "/admin/:path*",
+    "/login",
+    "/register",
+  ],
 };

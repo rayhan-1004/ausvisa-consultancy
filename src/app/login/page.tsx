@@ -1,3 +1,4 @@
+import * as React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -50,7 +51,9 @@ export default async function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <LoginForm />
+          <React.Suspense fallback={<div className="h-48 animate-pulse rounded bg-ivory-100" />}>
+            <LoginForm />
+          </React.Suspense>
         </CardContent>
       </Card>
 

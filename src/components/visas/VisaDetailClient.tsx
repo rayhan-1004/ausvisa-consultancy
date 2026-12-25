@@ -82,7 +82,7 @@ export function VisaDetailClient({
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/register"
+              href={`/apply?visa=${visa.slug}`}
               className={buttonClasses({
                 variant: "gold",
                 size: "lg",
@@ -379,7 +379,7 @@ export function VisaDetailClient({
               </div>
               <div className="space-y-3 px-5 sm:px-6 pb-5 sm:pb-6">
                 <Link
-                  href="/register"
+                  href={`/apply?visa=${visa.slug}`}
                   className={buttonClasses({
                     variant: "gold",
                     size: "lg",
@@ -446,7 +446,7 @@ export function VisaDetailClient({
             {lang === "bn" ? "পরামর্শ বুক" : "Book Consultation"}
           </Link>
           <Link
-            href="/register"
+            href={`/apply?visa=${visa.slug}`}
             className={buttonClasses({
               variant: "primary",
               size: "sm",

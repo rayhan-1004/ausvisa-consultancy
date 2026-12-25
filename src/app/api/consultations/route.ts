@@ -9,6 +9,7 @@ import {
 } from "@/lib/consultation-slots";
 import { isValidBangladeshMobile } from "@/lib/points-calculator";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { getCurrentSession } from "@/lib/auth";
 
 const bookingSchema = z.object({
   type: z.enum(["OFFICE_VISIT", "ONLINE_CALL"]),
@@ -122,6 +123,8 @@ export async function POST(request: Request) {
       validVisaTypeId = found?.id ?? null;
     }
 
+    const session = await getCurrentSession();
+
     const result = await prisma.$transaction(async (tx) => {
       const existing = await tx.appointment.findFirst({
         where: {
@@ -142,6 +145,7 @@ export async function POST(request: Request) {
       const appointment = await tx.appointment.create({
         data: {
           bookingCode,
+          customerId: session?.sub ?? null,
           visaTypeId: validVisaTypeId,
           guestName: data.fullName,
           guestEmail: data.email.toLowerCase(),

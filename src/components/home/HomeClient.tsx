@@ -313,7 +313,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/register"
+                  href="/apply"
                   className={buttonClasses({
                     variant: "outlineDark",
                     size: "lg",
@@ -583,7 +583,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                       />
                     </button>
                     <Link
-                      href="/register"
+                      href={`/apply?visa=${visa.slug}`}
                       className={buttonClasses({ variant: "secondary", size: "sm" })}
                     >
                       {t.ctaApply}

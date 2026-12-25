@@ -2,13 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
 export function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
@@ -33,7 +34,18 @@ export function LoginForm() {
         return;
       }
 
-      router.push(data.redirectTo || "/dashboard");
+      const nextParam = searchParams.get("next");
+      const safeNext =
+        nextParam &&
+        nextParam.startsWith("/") &&
+        !nextParam.startsWith("//") &&
+        (data.user?.role === "CUSTOMER"
+          ? !nextParam.startsWith("/admin")
+          : true)
+          ? nextParam
+          : null;
+
+      router.push(safeNext || data.redirectTo || "/dashboard");
       router.refresh();
     } catch {
       setError("Network error while signing in. Please try again.");

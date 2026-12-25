@@ -29,12 +29,16 @@ enum VisaCategory {
 
 enum ApplicationStatus {
   DRAFT
-  SUBMITTED
+  NEW
+  DOCUMENT_PENDING
   UNDER_REVIEW
+  SUBMITTED
+  BIOMETRICS_MEDICAL
   DOCUMENTS_REQUIRED
   LODGED
   ADDITIONAL_INFO_REQUESTED
   APPROVED
+  REJECTED
   REFUSED
   WITHDRAWN
 }
@@ -193,6 +197,7 @@ model VisaDocumentRequirement {
 model Application {
   id                   String            @id @default(cuid())
   referenceCode        String            @unique
+  applicationCode      String?           @unique
   customerId           String
   customer             User              @relation("CustomerApplications", fields: [customerId], references: [id], onDelete: Cascade)
   assignedConsultantId String?
@@ -200,6 +205,8 @@ model Application {
   visaTypeId           String
   visaType             VisaType          @relation(fields: [visaTypeId], references: [id])
   status               ApplicationStatus @default(DRAFT)
+  currentStep          Int               @default(1)
+  formData             Json?
   targetIntakeOrDate   String?
   applicantNotes       String?
   internalNotes        String?
