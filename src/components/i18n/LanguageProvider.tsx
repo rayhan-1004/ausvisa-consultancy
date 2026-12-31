@@ -48,6 +48,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     getServerSnapshot
   );
 
+  // Keeps <html lang> honest for screen readers and for the Bangla type rules.
+  React.useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = React.useCallback((next: Language) => {
     try {
       window.localStorage.setItem(STORAGE_KEY, next);

@@ -22,7 +22,7 @@ export default function GlobalError({
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy-950 text-gold-400">
           <AlertTriangle className="h-7 w-7" aria-hidden="true" />
         </div>
-        <p className="mt-5 font-mono text-xs font-bold uppercase tracking-widest text-gold-600">
+        <p className="mt-5 font-mono text-xs font-bold text-gold-600">
           Unexpected Error
         </p>
         <h1 className="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">

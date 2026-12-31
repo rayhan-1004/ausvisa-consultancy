@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 export default function RefundPolicyPage() {
   return (
     <PolicyPageLayout
-      eyebrowEn="Billing & Refunds"
-      eyebrowBn="ফি ও রিফান্ড নীতি"
       titleEn="Refund Policy"
       titleBn="রিফান্ড নীতি"
       updatedLabel="Effective: 2026"

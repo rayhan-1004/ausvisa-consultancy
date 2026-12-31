@@ -274,7 +274,7 @@ export function AdminContentClient({
                         ],
                       })
                     }
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-gold-600 hover:text-navy-900 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-ink-600 hover:text-navy-900 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add Requirement
                   </button>

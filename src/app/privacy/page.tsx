@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <PolicyPageLayout
-      eyebrowEn="Legal & Privacy"
-      eyebrowBn="আইনি ও গোপনীয়তা নীতি"
       titleEn="Privacy Policy"
       titleBn="গোপনীয়তা নীতি"
       updatedLabel="Effective: 2026"

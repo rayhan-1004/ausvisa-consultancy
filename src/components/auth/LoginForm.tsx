@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
@@ -89,7 +88,7 @@ export function LoginForm() {
       <div className="flex justify-end">
         <Link
           href="/forgot-password"
-          className="text-xs font-semibold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-600"
+          className="text-sm font-medium text-navy-900 underline underline-offset-4"
         >
           Forgot password?
         </Link>
@@ -102,16 +101,14 @@ export function LoginForm() {
         className="w-full"
         disabled={isLoading}
       >
-        <Lock className="h-4 w-4" aria-hidden="true" />
         {isLoading ? "Signing in..." : "Sign In"}
-        {!isLoading ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
       </Button>
 
       <p className="pt-2 text-center text-sm text-ink-600">
         New client?{" "}
         <Link
           href="/register"
-          className="font-semibold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-600"
+          className="font-semibold text-navy-900 underline underline-offset-4"
         >
           Create a client account
         </Link>

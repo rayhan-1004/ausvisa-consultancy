@@ -181,7 +181,7 @@ export function AdminUsersClient({ users }: { users: AdminUserRow[] }) {
                 onChange={(e) =>
                   setRole(e.target.value as "CONSULTANT" | "STAFF")
                 }
-                className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm"
+                className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base"
               >
                 <option value="CONSULTANT">CONSULTANT</option>
                 <option value="STAFF">STAFF</option>

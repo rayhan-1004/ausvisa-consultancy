@@ -1,16 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  FileCheck2,
-  HeartHandshake,
-  Scale,
-  ShieldCheck,
-  UserCheck,
-} from "lucide-react";
 import { siteSettings } from "@/config/site-settings";
+import { photos } from "@/config/photos";
+import { PageHero } from "@/components/ui/PageHero";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
@@ -55,40 +48,26 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
   return (
     <div className="w-full overflow-x-clip">
       {/* Header with Melbourne Australia backdrop */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        <div aria-hidden="true" className="absolute inset-0">
-          <Image
-            src="/images/melbourne-city.jpg"
-            alt="Melbourne city skyline in Australia"
-            fill
-            sizes="100vw"
-            className="object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-950/80 to-navy-950/55" />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <p className="animate-hero-up text-xs font-semibold uppercase tracking-widest text-gold-400">
-            {lang === "bn" ? "আমাদের সম্পর্কে" : "About Our Practice"}
-          </p>
-          <h1 className="animate-hero-up animate-hero-delay-1 mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            {lang === "bn"
-              ? `${siteSettings.agencyNameBn}, স্বচ্ছ ও সুসংগঠিত ভিসা পরামর্শ`
-              : `${siteSettings.agencyName}, Disciplined, Private Australian Visa Advisory`}
-          </h1>
-          <p className="animate-hero-up animate-hero-delay-2 mt-3 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
-            {lang === "bn"
-              ? "আমরা একটি স্বাধীন বেসরকারি পরামর্শ প্রতিষ্ঠান, যারা প্রতিটি আবেদনকারীর ফাইল নিখুঁতভাবে যাচাই ও প্রস্তুত করতে প্রতিশ্রুতিবদ্ধ।"
-              : "We are an independent private consultancy focused on clear eligibility assessments, accurate document preparation, and honest communication at every stage."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        photo={photos.flindersTram}
+        title={
+          lang === "bn"
+            ? "স্বচ্ছ ও সুসংগঠিত ভিসা পরামর্শ"
+            : "Honest advice, carefully prepared files"
+        }
+        intro={
+          lang === "bn"
+            ? `${siteSettings.agencyNameBn} একটি স্বাধীন বেসরকারি পরামর্শ প্রতিষ্ঠান, যারা প্রতিটি আবেদনকারীর ফাইল নিখুঁতভাবে যাচাই ও প্রস্তুত করতে প্রতিশ্রুতিবদ্ধ।`
+            : `${siteSettings.agencyName} is an independent private consultancy. We assess eligibility, prepare documents and keep you informed at every stage.`
+        }
+      />
 
       {/* Story + Practice Stats */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
-              {lang === "bn" ? "আমাদের লক্ষ্য ও দৃষ্টিভঙ্গি" : "Our Story & Advisory Philosophy"}
+              {lang === "bn" ? "আমাদের লক্ষ্য ও দৃষ্টিভঙ্গি" : "Why we started"}
             </h2>
             <p className="text-sm leading-relaxed text-ink-700 sm:text-base">
               {lang === "bn"
@@ -102,38 +81,31 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-            <Card className="p-5">
-              <p className="font-serif text-3xl font-semibold text-navy-900">
-                {visaCount}
-              </p>
-              <p className="mt-1 text-xs text-ink-600">
-                {lang === "bn" ? "প্রধান অস্ট্রেলিয়ান ভিসা পথ" : "Core Australian Visa Pathways"}
-              </p>
-            </Card>
-            <Card className="p-5">
-              <p className="font-serif text-3xl font-semibold text-navy-900">4</p>
-              <p className="mt-1 text-xs text-ink-600">
-                {lang === "bn" ? "ধাপের ফাইল অডিট প্রক্রিয়া" : "Stage Document Audit Workflow"}
-              </p>
-            </Card>
-            <Card className="p-5">
-              <p className="font-serif text-3xl font-semibold text-navy-900">
-                EN / BN
-              </p>
-              <p className="mt-1 text-xs text-ink-600">
-                {lang === "bn" ? "দ্বিভাষিক ক্লায়েন্ট সাপোর্ট" : "Bilingual Client Advisory"}
-              </p>
-            </Card>
-            <Card className="p-5">
-              <p className="font-serif text-3xl font-semibold text-gold-600">
-                100%
-              </p>
-              <p className="mt-1 text-xs text-ink-600">
-                {lang === "bn" ? "স্বাধীন ও স্বচ্ছ ফি নীতি" : "Independent Private Fee Clarity"}
-              </p>
-            </Card>
-          </div>
+          <dl className="divide-y divide-border-subtle self-start border-y border-border-subtle lg:col-span-5">
+            {[
+              {
+                term: lang === "bn" ? "ভিসা ক্যাটাগরি" : "Visas we prepare",
+                value: lang === "bn" ? visaCount.toLocaleString("bn-BD") : String(visaCount),
+              },
+              {
+                term: lang === "bn" ? "ফাইল যাচাইয়ের ধাপ" : "Checks on every file",
+                value: lang === "bn" ? "৪" : "4",
+              },
+              {
+                term: lang === "bn" ? "পরামর্শের ভাষা" : "Languages",
+                value: lang === "bn" ? "বাংলা, ইংরেজি" : "Bangla, English",
+              },
+              {
+                term: lang === "bn" ? "সরকারি ও আমাদের ফি" : "Government and our fees",
+                value: lang === "bn" ? "সবসময় আলাদা" : "Always separate",
+              },
+            ].map((row) => (
+              <div key={row.term} className="flex items-baseline justify-between gap-4 py-4">
+                <dt className="text-ink-600">{row.term}</dt>
+                <dd className="text-right text-xl font-semibold text-navy-950">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -141,58 +113,44 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
       <section className="border-y border-border-subtle bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
-            {lang === "bn" ? "কেন আমাদের বেছে নেবেন" : "Why Clients Choose Us"}
+            {lang === "bn" ? "কেন আমাদের বেছে নেবেন" : "What you can expect"}
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                icon: FileCheck2,
-                title: lang === "bn" ? "নিখুঁত ডকুমেন্ট অডিট" : "Pre-Lodgement Audits",
+                title: lang === "bn" ? "নিখুঁত ডকুমেন্ট অডিট" : "Every document checked",
                 desc:
                   lang === "bn"
                     ? "প্রতিটি সনদ, চাকরির প্রমাণ ও ব্যাংক স্টেটমেন্ট জমা দেওয়ার আগে যাচাই করা হয়।"
                     : "Every transcript, reference letter, and bank record is cross-checked for consistency.",
               },
               {
-                icon: Scale,
-                title: lang === "bn" ? "সৎ ও বাস্তব পরামর্শ" : "No False Guarantees",
+                title: lang === "bn" ? "সৎ ও বাস্তব পরামর্শ" : "No false guarantees",
                 desc:
                   lang === "bn"
                     ? "ভিসার ঝুঁকি ও সম্ভাবনা স্পষ্টভাবে ব্যাখ্যা করা হয়।"
                     : "Plain-spoken risk assessments grounded in current Australian criteria.",
               },
               {
-                icon: ShieldCheck,
-                title: lang === "bn" ? "স্বচ্ছ ফি কাঠামো" : "Separated Fees",
+                title: lang === "bn" ? "স্বচ্ছ ফি কাঠামো" : "Separate fees",
                 desc:
                   lang === "bn"
                     ? "সরকারি ফি ও কনসালট্যান্সি চার্জ সম্পূর্ণ আলাদাভাবে উল্লেখ থাকে।"
                     : "Official Home Affairs fees are never hidden inside bundled charges.",
               },
               {
-                icon: HeartHandshake,
-                title: lang === "bn" ? "দ্বিভাষিক সহায়তা" : "Bilingual Guidance",
+                title: lang === "bn" ? "দ্বিভাষিক সহায়তা" : "Bangla and English",
                 desc:
                   lang === "bn"
                     ? "ইংরেজি ও বাংলা, উভয় ভাষায় সহজ যোগাযোগ।"
                     : "Consult comfortably in English or Bangla from first inquiry to lodgement.",
               },
             ].map((item) => {
-              const Icon = item.icon;
               return (
-                <Card key={item.title} className="bg-ivory-50">
-                  <CardHeader className="pb-2">
-                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-md bg-navy-900 text-gold-400">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <CardTitle className="text-base">{item.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-xs leading-relaxed text-ink-600 sm:text-sm">
-                      {item.desc}
-                    </p>
-                  </CardContent>
-                </Card>
+                <div key={item.title}>
+                  <h3 className="text-xl font-semibold leading-snug text-navy-950">{item.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-600">{item.desc}</p>
+                </div>
               );
             })}
           </div>
@@ -204,7 +162,7 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
-              {lang === "bn" ? "আমাদের পরামর্শদাতা দল" : "Advisory Team"}
+              {lang === "bn" ? "আমাদের পরামর্শদাতা দল" : "Your consultants"}
             </h2>
             <p className="mt-1 text-sm text-ink-600">
               {lang === "bn"
@@ -219,11 +177,20 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
           {teamPlaceholders.map((member) => (
             <Card key={member.name}>
               <CardHeader>
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-navy-900 text-gold-400">
-                  <UserCheck className="h-5 w-5" aria-hidden="true" />
-                </div>
+                <span
+                  aria-hidden="true"
+                  className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-navy-900 text-xl font-semibold text-white"
+                >
+                  {member.name
+                    .replace(/\(.*\)/, "")
+                    .trim()
+                    .split(/\s+/)
+                    .map((part) => part[0])
+                    .slice(0, 2)
+                    .join("")}
+                </span>
                 <CardTitle className="text-lg">{member.name}</CardTitle>
-                <CardDescription className="font-medium text-gold-600">
+                <CardDescription className="font-medium text-navy-800">
                   {member.role}
                 </CardDescription>
               </CardHeader>
@@ -237,12 +204,12 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
 
       {/* CTA */}
       <section className="bg-navy-900 py-12 text-white sm:py-16">
-        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <h2 className="font-serif text-2xl font-semibold sm:text-3xl">
               {lang === "bn"
                 ? "আপনার অস্ট্রেলিয়ান ভিসা পরিকল্পনা নিয়ে আলোচনা করুন"
-                : "Discuss Your Australian Visa Plan"}
+                : "Talk through your visa plan"}
             </h2>
             <p className="mt-2 text-sm text-slate-300">
               {lang === "bn"
@@ -255,14 +222,13 @@ export function AboutClient({ visaCount }: { visaCount: number }) {
               href="/book-consultation"
               className={buttonClasses({ variant: "gold", size: "lg" })}
             >
-              {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {lang === "bn" ? "পরামর্শ বুক করুন" : "Book a consultation"}
             </Link>
             <Link
               href="/visas"
               className={buttonClasses({ variant: "outlineDark", size: "lg" })}
             >
-              {lang === "bn" ? "ভিসা ক্যাটাগরি দেখুন" : "Explore Visas"}
+              {lang === "bn" ? "ভিসা ক্যাটাগরি দেখুন" : "See all visas"}
             </Link>
           </div>
         </div>

@@ -258,7 +258,7 @@ export default async function AdminDashboardPage() {
                     <Link
                       key={a.id}
                       href={`/admin/applications/${a.id}`}
-                      className="block rounded-md border border-border-subtle bg-ivory-50 p-3 hover:border-gold-500 transition-colors"
+                      className="block rounded-md border border-border-subtle bg-ivory-50 p-3 hover:border-navy-900/50 transition-colors"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-semibold text-navy-900">

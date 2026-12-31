@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 export default function DisclaimerPage() {
   return (
     <PolicyPageLayout
-      eyebrowEn="Official Notice"
-      eyebrowBn="আইনি ডিসক্লেইমার"
       titleEn="Legal Disclaimer"
       titleBn="আইনি ডিসক্লেইমার"
       updatedLabel="Effective: 2026"

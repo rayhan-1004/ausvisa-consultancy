@@ -10,10 +10,10 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-navy-900 text-white hover:bg-navy-800 focus-visible:ring-navy-900 border border-navy-900 shadow-xs",
-  gold: "bg-gold-500 text-navy-950 font-semibold hover:bg-gold-400 focus-visible:ring-gold-500 border border-gold-500 shadow-xs",
+    "bg-navy-900 text-white hover:bg-navy-800 focus-visible:ring-navy-900 border border-navy-900",
+  gold: "bg-gold-500 text-navy-950 font-semibold hover:bg-gold-400 focus-visible:ring-gold-500 border border-gold-500",
   secondary:
-    "bg-white text-navy-900 hover:bg-ivory-100 focus-visible:ring-navy-900 border border-border-subtle shadow-xs",
+    "bg-white text-navy-900 hover:border-navy-900/50 focus-visible:ring-navy-900 border border-navy-900/20",
   outlineDark:
     "bg-transparent text-white hover:bg-white/10 focus-visible:ring-gold-400 border border-white/30",
   ghost:
@@ -21,9 +21,9 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-sm rounded-md gap-1.5",
-  md: "h-11 px-5 text-sm rounded-md gap-2",
-  lg: "h-12 px-6 text-base rounded-md gap-2",
+  sm: "h-10 px-3.5 text-[0.95rem] rounded-lg gap-1.5",
+  md: "h-11 px-5 text-base rounded-lg gap-2",
+  lg: "h-13 px-7 text-lg rounded-lg gap-2",
 };
 
 export function buttonClasses({

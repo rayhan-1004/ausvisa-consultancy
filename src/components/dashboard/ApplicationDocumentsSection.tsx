@@ -275,7 +275,7 @@ export function ApplicationDocumentsSection({
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
-            <FileText className="h-5 w-5 text-gold-600" aria-hidden="true" />
+            <FileText className="h-5 w-5 text-navy-700" aria-hidden="true" />
             {lang === "bn" ? "আবেদনের ডকুমেন্ট আপলোড" : "Application Documents"}
           </CardTitle>
           <span className="text-xs font-semibold text-navy-900">
@@ -349,7 +349,7 @@ export function ApplicationDocumentsSection({
                       </h3>
                       <Badge
                         variant={req.isMandatory ? "outline" : "neutral"}
-                        className="text-[10px]"
+                        className="text-xs"
                       >
                         {req.isMandatory
                           ? lang === "bn"
