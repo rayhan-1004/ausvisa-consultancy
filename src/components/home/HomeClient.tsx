@@ -12,6 +12,7 @@ import { formatDocumentStatus } from "@/lib/status-labels";
 import { VISA_PURPOSES, visaDisplayTitle } from "@/lib/visa-purposes";
 import { buttonClasses } from "@/components/ui/Button";
 import { FaqList } from "@/components/faq/FaqList";
+import { Reveal } from "@/components/ui/Reveal";
 import { VisaCode } from "@/components/ui/VisaCode";
 import { VisaRow } from "@/components/visas/VisaRow";
 
@@ -206,15 +207,22 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl pt-10 sm:pt-12">
             <h1
-              className={`text-[2.75rem] font-semibold leading-[0.98] tracking-tight text-navy-950 ${lang === "bn" ? "sm:text-[3.5rem]" : "sm:text-6xl lg:text-7xl"}`}
+              className={`animate-fade-up text-[2.75rem] font-semibold leading-[0.98] tracking-tight text-navy-950 ${lang === "bn" ? "sm:text-[3.5rem]" : "sm:text-6xl lg:text-7xl"}`}
             >
               {t.heroTitle}
             </h1>
-            <p className="mt-4 max-w-xl text-lg leading-snug text-navy-950 sm:text-xl">
+            <p className="animate-fade-up anim-delay-1 mt-4 max-w-xl text-lg leading-snug text-navy-950 sm:text-xl">
               {t.heroSubtitle}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/eligibility" className={buttonClasses({ variant: "gold", size: "lg" })}>
+            <div className="animate-fade-up anim-delay-2 mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/eligibility"
+                className={buttonClasses({
+                  variant: "gold",
+                  size: "lg",
+                  className: "animate-wattle-pulse",
+                })}
+              >
                 {t.ctaEligibility}
               </Link>
               <Link
@@ -227,8 +235,8 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
           </div>
 
           {/* Visa finder */}
-          <div className="pb-8 pt-64 sm:pt-72">
-            <div className="rounded-xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(6,38,47,0.55)] sm:p-6">
+          <div className="animate-fade-up anim-delay-3 pb-8 pt-64 sm:pt-72">
+            <div className="hover-lift rounded-xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(6,38,47,0.55)] sm:p-6">
               <div
                 role="group"
                 aria-label={lang === "bn" ? "আপনার লক্ষ্য" : "What you want to do"}
@@ -246,10 +254,10 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                       aria-pressed={active}
                       onClick={() => setPurposeKey(p.key)}
                       className={[
-                        "h-11 cursor-pointer rounded-full px-4 text-base font-medium transition-colors",
+                        "h-11 cursor-pointer rounded-full px-4 text-base font-medium transition-all duration-200 active:scale-[0.97]",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900",
                         active
-                          ? "bg-navy-900 text-white"
+                          ? "bg-navy-900 text-white shadow-sm"
                           : "bg-ivory-100 text-navy-900 hover:bg-navy-900/15",
                       ].join(" ")}
                     >
@@ -259,12 +267,15 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 })}
               </div>
 
-              <ul className="mt-4 grid gap-x-6 border-t border-border-subtle pt-2 sm:grid-cols-2 lg:grid-cols-4 lg:pt-4">
+              <ul
+                key={purpose.key}
+                className="animate-tab-in mt-4 grid gap-x-6 border-t border-border-subtle pt-2 sm:grid-cols-2 lg:grid-cols-4 lg:pt-4"
+              >
                 {matches.map((visa) => (
                   <li key={visa.id}>
                     <Link
                       href={`/visas/${visa.slug}`}
-                      className="group flex h-full min-h-16 items-center gap-3 rounded-md py-2 text-navy-900 focus-visible:outline-2 focus-visible:outline-navy-900"
+                      className="group flex h-full min-h-16 items-center gap-3 rounded-md py-2 text-navy-900 transition-transform duration-200 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-navy-900"
                     >
                       <VisaCode subclass={visa.subclass} />
                       <span className="text-base font-medium leading-tight group-hover:underline">
@@ -276,7 +287,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 <li>
                   <Link
                     href="/eligibility"
-                    className="group flex h-full min-h-16 items-center justify-between gap-2 rounded-md py-2 focus-visible:outline-2 focus-visible:outline-navy-900"
+                    className="group flex h-full min-h-16 items-center justify-between gap-2 rounded-md py-2 transition-transform duration-200 hover:translate-x-1 focus-visible:outline-2 focus-visible:outline-navy-900"
                   >
                     <span className="leading-tight">
                       <span className="block font-medium text-navy-900 group-hover:underline">
@@ -284,7 +295,10 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                       </span>
                       <span className="text-sm text-ink-600">{t.finderUnsureDesc}</span>
                     </span>
-                    <ChevronRight className="h-5 w-5 shrink-0 text-navy-700" aria-hidden="true" />
+                    <ChevronRight
+                      className="h-5 w-5 shrink-0 text-navy-700 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </li>
               </ul>
@@ -321,31 +335,33 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
             const groupVisas = visas.filter((v) => group.categories.includes(v.category));
             if (groupVisas.length === 0) return null;
             return (
-              <div key={group.key} className="grid gap-x-12 gap-y-4 lg:grid-cols-12">
-                <div className="lg:col-span-4">
-                  <div className="lg:sticky lg:top-24">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-sky lg:aspect-[4/3]">
-                      <Image
-                        src={group.photo.src}
-                        alt={group.photo.alt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 400px"
-                        className="object-cover"
-                        style={{ objectPosition: group.photo.position }}
-                      />
+              <Reveal key={group.key}>
+                <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12">
+                  <div className="lg:col-span-4">
+                    <div className="lg:sticky lg:top-24">
+                      <div className="group relative aspect-[16/9] overflow-hidden rounded-xl bg-sky lg:aspect-[4/3]">
+                        <Image
+                          src={group.photo.src}
+                          alt={group.photo.alt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 400px"
+                          className="img-zoom object-cover"
+                          style={{ objectPosition: group.photo.position }}
+                        />
+                      </div>
+                      <h3 className="mt-4 text-2xl font-semibold leading-tight text-navy-950">
+                        {group.heading[lang]}
+                      </h3>
+                      <p className="mt-1 text-ink-600">{group.note[lang]}</p>
                     </div>
-                    <h3 className="mt-4 text-2xl font-semibold leading-tight text-navy-950">
-                      {group.heading[lang]}
-                    </h3>
-                    <p className="mt-1 text-ink-600">{group.note[lang]}</p>
                   </div>
+                  <ul className="lg:col-span-8 lg:-mt-6">
+                    {groupVisas.map((visa) => (
+                      <VisaRow key={visa.id} visa={visa} />
+                    ))}
+                  </ul>
                 </div>
-                <ul className="lg:col-span-8 lg:-mt-6">
-                  {groupVisas.map((visa) => (
-                    <VisaRow key={visa.id} visa={visa} />
-                  ))}
-                </ul>
-              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -361,33 +377,33 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
             </p>
             <ol className="mt-10">
               {t.processSteps.map((step, idx) => (
-                <li
-                  key={step.title}
-                  className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0"
-                >
-                  {idx < t.processSteps.length - 1 ? (
+                <Reveal key={step.title} delayMs={idx * 90}>
+                  <li className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0">
+                    {idx < t.processSteps.length - 1 ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-[1.3125rem] top-11 w-0.5 bg-white/20"
+                      />
+                    ) : null}
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-[1.3125rem] top-11 w-0.5 bg-white/20"
-                    />
-                  ) : null}
-                  <span
-                    aria-hidden="true"
-                    className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-500 text-xl font-bold text-navy-950"
-                  >
-                    {(idx + 1).toLocaleString(lang === "bn" ? "bn-BD" : "en")}
-                  </span>
-                  <div className="pt-1.5">
-                    <h3 className="text-xl font-semibold leading-snug">{step.title}</h3>
-                    <p className="mt-1 max-w-md leading-relaxed text-slate-200">{step.desc}</p>
-                  </div>
-                </li>
+                      className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-500 text-xl font-bold text-navy-950 shadow-md transition-transform duration-300 hover:scale-110"
+                    >
+                      {(idx + 1).toLocaleString(lang === "bn" ? "bn-BD" : "en")}
+                    </span>
+                    <div className="pt-1.5">
+                      <h3 className="text-xl font-semibold leading-snug">{step.title}</h3>
+                      <p className="mt-1 max-w-md leading-relaxed text-slate-200">{step.desc}</p>
+                    </div>
+                  </li>
+                </Reveal>
               ))}
             </ol>
           </div>
 
-          <figure className="self-center lg:col-span-6 lg:pl-6">
-            <div className="rounded-xl bg-white p-5 text-ink-900 sm:p-7">
+          <Reveal direction="scale" delayMs={160} className="self-center lg:col-span-6 lg:pl-6">
+            <figure>
+              <div className="hover-lift rounded-xl bg-white p-5 text-ink-900 shadow-2xl sm:p-7 lg:animate-float-subtle">
               <p className="text-xl font-semibold text-navy-950">{t.fileTitle}</p>
               <ul className="mt-3 divide-y divide-border-subtle">
                 {studentVisa?.documents.slice(0, SAMPLE_STATUSES.length).map((doc, idx) => {
@@ -413,8 +429,9 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 })}
               </ul>
             </div>
-            <figcaption className="mt-3 text-sm text-slate-200">{t.fileCaption}</figcaption>
-          </figure>
+              <figcaption className="mt-3 text-sm text-slate-200">{t.fileCaption}</figcaption>
+            </figure>
+          </Reveal>
         </div>
       </section>
 
@@ -469,24 +486,28 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
               </tbody>
             </table>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sky lg:col-span-5 lg:aspect-[4/5]">
-            <Image
-              src={photos.consultation.src}
-              alt={photos.consultation.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 500px"
-              className="object-cover"
-              style={{ objectPosition: photos.consultation.position }}
-            />
-          </div>
+          <Reveal direction="scale" delayMs={120} className="lg:col-span-5">
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sky lg:aspect-[4/5]">
+              <Image
+                src={photos.consultation.src}
+                alt={photos.consultation.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 500px"
+                className="img-zoom object-cover"
+                style={{ objectPosition: photos.consultation.position }}
+              />
+            </div>
+          </Reveal>
         </div>
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:gap-14">
-          {t.whyItems.map((item) => (
-            <div key={item.title}>
-              <h3 className="text-2xl font-semibold leading-tight text-navy-950">{item.title}</h3>
-              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">{item.desc}</p>
-            </div>
+          {t.whyItems.map((item, idx) => (
+            <Reveal key={item.title} delayMs={idx * 100}>
+              <div>
+                <h3 className="text-2xl font-semibold leading-tight text-navy-950">{item.title}</h3>
+                <p className="mt-2 max-w-prose leading-relaxed text-ink-600">{item.desc}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -518,7 +539,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover"
+          className="hero-photo object-cover"
           style={{ objectPosition: photos.operaDusk.position }}
         />
         <div
@@ -526,6 +547,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
           className="absolute inset-0 bg-navy-950/70 lg:bg-transparent lg:bg-linear-to-r lg:from-navy-950/85 lg:from-30% lg:to-navy-950/10"
         />
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <Reveal>
           <div className="max-w-xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">{t.ctaTitle}</h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-100">{t.ctaSubtitle}</p>
@@ -565,6 +587,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
               </li>
             </ul>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

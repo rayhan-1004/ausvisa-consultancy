@@ -20,14 +20,14 @@ export function PageHero({
   return (
     <section className="relative bg-sky">
       {photo ? (
-        <div className="relative h-48 sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%]">
+        <div className="relative h-48 overflow-hidden sm:h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[42%]">
           <Image
             src={photo.src}
             alt={photo.alt}
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 42vw"
-            className="object-cover"
+            className="hero-photo object-cover"
             style={{ objectPosition: photo.position }}
           />
         </div>
@@ -42,11 +42,11 @@ export function PageHero({
           ].join(" ")}
         >
           {before ? <div className="mb-5">{before}</div> : null}
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-navy-950 sm:text-5xl">
+          <h1 className="animate-fade-up text-4xl font-semibold leading-[1.05] tracking-tight text-navy-950 sm:text-5xl">
             {title}
           </h1>
           {intro ? (
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg">
+            <p className="animate-fade-up anim-delay-1 mt-4 max-w-xl text-base leading-relaxed text-ink-700 sm:text-lg">
               {intro}
             </p>
           ) : null}
