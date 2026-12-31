@@ -67,8 +67,8 @@ export function VisaRow({ visa }: { visa: VisaRowItem }) {
       : visa.shortDescription;
 
   return (
-    <li className="@container border-t border-border-subtle transition-colors duration-200 hover:bg-white/70 first:border-t-0">
-      <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-6 @2xl:gap-x-6 @2xl:grid-cols-[9rem_minmax(0,1fr)_auto]">
+    <li className="group/row @container border-t border-border-subtle transition-all duration-300 hover:bg-white/80 first:border-t-0">
+      <div className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 gap-y-3 py-6 transition-transform duration-300 group-hover/row:translate-x-1 @2xl:gap-x-6 @2xl:grid-cols-[9rem_minmax(0,1fr)_auto]">
         <VisaCode subclass={visa.subclass} size="row" className="self-start pt-0.5 text-navy-900" />
 
         <div className="min-w-0">

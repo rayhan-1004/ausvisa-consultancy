@@ -48,13 +48,13 @@ export function Reveal({
 
   const hiddenClass =
     direction === "up"
-      ? "translate-y-7"
+      ? "translate-y-10 scale-[0.985]"
       : direction === "left"
-        ? "-translate-x-6"
+        ? "-translate-x-8"
         : direction === "right"
-          ? "translate-x-6"
+          ? "translate-x-8"
           : direction === "scale"
-            ? "scale-[0.97]"
+            ? "scale-[0.94] translate-y-4"
             : "";
 
   return (
@@ -62,7 +62,7 @@ export function Reveal({
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
       className={[
-        "transition-all duration-700 ease-out will-change-transform",
+        "transition-all duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] will-change-transform",
         visible
           ? "opacity-100 translate-y-0 translate-x-0 scale-100"
           : `opacity-0 ${hiddenClass}`,

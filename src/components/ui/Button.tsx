@@ -36,7 +36,7 @@ export function buttonClasses({
   className?: string;
 } = {}): string {
   return [
-    "inline-flex items-center justify-center font-medium transition-colors duration-150",
+    "inline-flex items-center justify-center font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
     "disabled:opacity-55 disabled:pointer-events-none cursor-pointer whitespace-nowrap",
     variantStyles[variant],

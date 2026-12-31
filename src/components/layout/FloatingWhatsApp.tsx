@@ -32,7 +32,7 @@ export function FloatingWhatsApp() {
         lang === "bn" ? "হোয়াটসঅ্যাপে যোগাযোগ করুন" : "Chat on WhatsApp"
       }
       className={[
-        "fixed right-3 z-30 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-700 px-3.5 text-base font-semibold text-white shadow-lg transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 print:hidden sm:bottom-6 sm:right-6 sm:px-5",
+        "animate-whatsapp-pulse fixed right-3 z-30 inline-flex h-12 items-center gap-2 rounded-full bg-emerald-700 px-3.5 text-base font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-emerald-800 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 print:hidden sm:bottom-6 sm:right-6 sm:px-5",
         isVisaDetailPage ? "bottom-20" : "bottom-4",
       ].join(" ")}
     >

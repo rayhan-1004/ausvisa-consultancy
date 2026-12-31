@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { DemoBanner } from "@/components/layout/DemoBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { MarketingScripts } from "@/components/analytics/MarketingScripts";
 import "./globals.css";
 
@@ -86,6 +87,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-ivory-50 text-ink-900">
         <SiteSettingsProvider settings={liveSettings}>
           <LanguageProvider>
+            <ScrollProgress />
             <DemoBanner />
             <SiteHeader sessionUser={sessionUser} />
             <main className="flex flex-1 flex-col">{children}</main>

@@ -220,7 +220,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 className={buttonClasses({
                   variant: "gold",
                   size: "lg",
-                  className: "animate-wattle-pulse",
+                  className: "animate-wattle-pulse btn-shimmer",
                 })}
               >
                 {t.ctaEligibility}
@@ -316,19 +316,21 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
         data-source={fromDatabase ? "database" : "fallback"}
         className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
       >
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">
-              {t.visasTitle}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
-              {t.visasSubtitle}
-            </p>
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">
+                {t.visasTitle}
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+                {t.visasSubtitle}
+              </p>
+            </div>
+            <Link href="/visas" className={buttonClasses({ variant: "secondary", size: "md" })}>
+              {t.visasAll}
+            </Link>
           </div>
-          <Link href="/visas" className={buttonClasses({ variant: "secondary", size: "md" })}>
-            {t.visasAll}
-          </Link>
-        </div>
+        </Reveal>
 
         <div className="mt-12 space-y-14 sm:mt-16 sm:space-y-20">
           {VISA_PURPOSES.map((group) => {
@@ -438,7 +440,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
       {/* Fees and how we work */}
       <section id="why-us" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-7">
+          <Reveal direction="left" className="lg:col-span-7">
             <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">
               {t.feeTitle}
             </h2>
@@ -485,8 +487,8 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 </tr>
               </tbody>
             </table>
-          </div>
-          <Reveal direction="scale" delayMs={120} className="lg:col-span-5">
+          </Reveal>
+          <Reveal direction="right" delayMs={140} className="lg:col-span-5">
             <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sky lg:aspect-[4/5]">
               <Image
                 src={photos.consultation.src}
@@ -554,7 +556,11 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/book-consultation"
-                className={buttonClasses({ variant: "gold", size: "lg" })}
+                className={buttonClasses({
+                  variant: "gold",
+                  size: "lg",
+                  className: "animate-wattle-pulse btn-shimmer",
+                })}
               >
                 {t.ctaBook}
               </Link>
