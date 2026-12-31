@@ -274,6 +274,19 @@ html:lang(bn) :is(h1, h2) {
   box-shadow: 0 22px 44px -16px rgba(6, 38, 47, 0.25);
 }
 
+/* 3D depth utility for child layers inside Tilt3D */
+.depth-3d-sm {
+  transform: translateZ(16px);
+}
+
+.depth-3d-md {
+  transform: translateZ(28px);
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
 /* Blends the top of the harbour photo into the flat sky colour behind it, so
    the headline always has clear sky no matter how tall it wraps. */
 .hero-sky-mask {

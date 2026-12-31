@@ -13,6 +13,7 @@ import { VISA_PURPOSES, visaDisplayTitle } from "@/lib/visa-purposes";
 import { buttonClasses } from "@/components/ui/Button";
 import { FaqList } from "@/components/faq/FaqList";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 import { VisaCode } from "@/components/ui/VisaCode";
 import { VisaRow } from "@/components/visas/VisaRow";
 
@@ -177,6 +178,18 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
   const t = copy[lang];
 
   const [purposeKey, setPurposeKey] = React.useState(VISA_PURPOSES[0].key);
+  const [heroParallax, setHeroParallax] = React.useState({ x: 0, y: 0 });
+
+  function handleHeroMove(e: React.MouseEvent<HTMLElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setHeroParallax({ x: Math.round(-nx * 18), y: Math.round(-ny * 10) });
+  }
+
+  function handleHeroLeave() {
+    setHeroParallax({ x: 0, y: 0 });
+  }
 
   const purpose = VISA_PURPOSES.find((p) => p.key === purposeKey) ?? VISA_PURPOSES[0];
   const matches = visas.filter((v) => purpose.categories.includes(v.category));
@@ -185,7 +198,11 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
   return (
     <div className="w-full overflow-x-clip">
       {/* Hero: the headline sits in the open sky above Sydney Harbour */}
-      <section className="relative bg-sky">
+      <section
+        onMouseMove={handleHeroMove}
+        onMouseLeave={handleHeroLeave}
+        className="relative bg-sky"
+      >
         <div
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 top-[44rem] bg-(--harbour) sm:hidden"
@@ -194,14 +211,21 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
           aria-hidden="true"
           className="hero-sky-mask absolute inset-x-0 top-[21rem] h-[26rem] overflow-hidden sm:bottom-0 sm:top-[10rem] sm:h-auto lg:top-20"
         >
-          <Image
-            src={photos.harbourFerry.src}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 640px) 624px, 100vw"
-            className="hero-photo object-cover object-[4%_0%] sm:object-top"
-          />
+          <div
+            className="h-full w-full transition-transform duration-300 ease-out will-change-transform"
+            style={{
+              transform: `translate3d(${heroParallax.x}px, ${heroParallax.y}px, 0) scale(1.04)`,
+            }}
+          >
+            <Image
+              src={photos.harbourFerry.src}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 640px) 624px, 100vw"
+              className="hero-photo object-cover object-[4%_0%] sm:object-top"
+            />
+          </div>
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -236,7 +260,8 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
 
           {/* Visa finder */}
           <div className="animate-fade-up anim-delay-3 pb-8 pt-64 sm:pt-72">
-            <div className="hover-lift rounded-xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(6,38,47,0.55)] sm:p-6">
+            <Tilt3D maxTilt={3.5} scale={1.008} className="rounded-xl">
+            <div className="rounded-xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(6,38,47,0.55)] sm:p-6">
               <div
                 role="group"
                 aria-label={lang === "bn" ? "আপনার লক্ষ্য" : "What you want to do"}
@@ -303,6 +328,7 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 </li>
               </ul>
             </div>
+            </Tilt3D>
             <p className="mx-auto mt-4 w-fit rounded-full bg-navy-950/75 px-4 py-1.5 text-center text-sm text-white">
               {t.heroNotice}
             </p>
@@ -341,16 +367,18 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
                 <div className="grid gap-x-12 gap-y-4 lg:grid-cols-12">
                   <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-24">
-                      <div className="group relative aspect-[16/9] overflow-hidden rounded-xl bg-sky lg:aspect-[4/3]">
-                        <Image
-                          src={group.photo.src}
-                          alt={group.photo.alt}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 400px"
-                          className="img-zoom object-cover"
-                          style={{ objectPosition: group.photo.position }}
-                        />
-                      </div>
+                      <Tilt3D maxTilt={8} scale={1.02} className="rounded-xl shadow-lg">
+                        <div className="group relative aspect-[16/9] overflow-hidden rounded-xl bg-sky lg:aspect-[4/3]">
+                          <Image
+                            src={group.photo.src}
+                            alt={group.photo.alt}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 400px"
+                            className="img-zoom object-cover"
+                            style={{ objectPosition: group.photo.position }}
+                          />
+                        </div>
+                      </Tilt3D>
                       <h3 className="mt-4 text-2xl font-semibold leading-tight text-navy-950">
                         {group.heading[lang]}
                       </h3>
@@ -405,32 +433,34 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
 
           <Reveal direction="scale" delayMs={160} className="self-center lg:col-span-6 lg:pl-6">
             <figure>
-              <div className="hover-lift rounded-xl bg-white p-5 text-ink-900 shadow-2xl sm:p-7 lg:animate-float-subtle">
-              <p className="text-xl font-semibold text-navy-950">{t.fileTitle}</p>
-              <ul className="mt-3 divide-y divide-border-subtle">
-                {studentVisa?.documents.slice(0, SAMPLE_STATUSES.length).map((doc, idx) => {
-                  const status = SAMPLE_STATUSES[idx];
-                  return (
-                    <li key={doc.name} className="py-3">
-                      <div className="flex items-start justify-between gap-4">
-                        <span className="font-medium leading-snug text-navy-950">{doc.name}</span>
-                        <span
-                          className={`shrink-0 rounded px-2 py-0.5 text-sm font-medium ${statusStyles[status]}`}
-                        >
-                          {formatDocumentStatus(status, lang)}
-                        </span>
-                      </div>
-                      {status === "REJECTED" ? (
-                        <p className="mt-2 rounded-md bg-ivory-100 px-3 py-2 text-sm leading-relaxed text-ink-700">
-                          <span className="font-semibold text-navy-950">{t.fileNoteFrom}:</span>{" "}
-                          {t.fileNote}
-                        </p>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+              <Tilt3D maxTilt={8} scale={1.02} className="rounded-xl">
+              <div className="preserve-3d rounded-xl bg-white p-5 text-ink-900 shadow-2xl sm:p-7 lg:animate-float-subtle">
+                <p className="depth-3d-sm text-xl font-semibold text-navy-950">{t.fileTitle}</p>
+                <ul className="mt-3 divide-y divide-border-subtle">
+                  {studentVisa?.documents.slice(0, SAMPLE_STATUSES.length).map((doc, idx) => {
+                    const status = SAMPLE_STATUSES[idx];
+                    return (
+                      <li key={doc.name} className="py-3">
+                        <div className="flex items-start justify-between gap-4">
+                          <span className="font-medium leading-snug text-navy-950">{doc.name}</span>
+                          <span
+                            className={`depth-3d-sm shrink-0 rounded px-2 py-0.5 text-sm font-medium shadow-xs ${statusStyles[status]}`}
+                          >
+                            {formatDocumentStatus(status, lang)}
+                          </span>
+                        </div>
+                        {status === "REJECTED" ? (
+                          <p className="depth-3d-md mt-2 rounded-md border border-gold-500/30 bg-ivory-100 px-3 py-2 text-sm leading-relaxed text-ink-700 shadow-md">
+                            <span className="font-semibold text-navy-950">{t.fileNoteFrom}:</span>{" "}
+                            {t.fileNote}
+                          </p>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              </Tilt3D>
               <figcaption className="mt-3 text-sm text-slate-200">{t.fileCaption}</figcaption>
             </figure>
           </Reveal>
@@ -489,16 +519,18 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
             </table>
           </Reveal>
           <Reveal direction="right" delayMs={140} className="lg:col-span-5">
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sky lg:aspect-[4/5]">
-              <Image
-                src={photos.consultation.src}
-                alt={photos.consultation.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 500px"
-                className="img-zoom object-cover"
-                style={{ objectPosition: photos.consultation.position }}
-              />
-            </div>
+            <Tilt3D maxTilt={7} scale={1.02} className="rounded-xl shadow-xl">
+              <div className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-sky lg:aspect-[4/5]">
+                <Image
+                  src={photos.consultation.src}
+                  alt={photos.consultation.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="img-zoom object-cover"
+                  style={{ objectPosition: photos.consultation.position }}
+                />
+              </div>
+            </Tilt3D>
           </Reveal>
         </div>
 
