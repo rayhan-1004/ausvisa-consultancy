@@ -115,7 +115,7 @@ export function NotificationBell({
         {unreadCount > 0 ? (
           <span
             data-testid="unread-badge"
-            className="absolute -right-1.5 -top-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[10px] font-bold leading-none text-navy-950 shadow-sm ring-2 ring-white"
+            className="absolute -right-1.5 -top-1.5 z-10 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-xs font-bold leading-none text-navy-950 shadow-sm ring-2 ring-white"
           >
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
@@ -134,7 +134,7 @@ export function NotificationBell({
                 type="button"
                 disabled={loading}
                 onClick={markAllRead}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-gold-600 hover:text-navy-900 cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-ink-600 hover:text-navy-900 cursor-pointer"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 {lang === "bn" ? "সব পঠিত করুন" : "Mark all read"}
@@ -171,7 +171,7 @@ export function NotificationBell({
                   <p className="mt-0.5 text-xs leading-relaxed text-ink-600">
                     {lang === "bn" && n.messageBn ? n.messageBn : n.message}
                   </p>
-                  <p className="mt-1 text-[10px] text-ink-600/80">
+                  <p className="mt-1 text-xs text-ink-600/80">
                     {new Date(n.createdAt).toLocaleString("en-AU", {
                       month: "short",
                       day: "numeric",

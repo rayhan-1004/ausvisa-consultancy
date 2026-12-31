@@ -107,11 +107,8 @@ export function CustomerDashboardClient({
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-lg border border-gold-500/30 bg-navy-950 p-6 text-white sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-lg bg-navy-900 p-6 text-white sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-            {lang === "bn" ? "ক্লায়েন্ট ড্যাশবোর্ড" : "Applicant Workspace"}
-          </p>
           <h1 className="mt-1 font-serif text-2xl font-semibold sm:text-3xl">
             {lang === "bn" ? `স্বাগতম, ${userName}` : `Welcome, ${userName}`}
           </h1>
@@ -323,7 +320,7 @@ export function CustomerDashboardClient({
                 {/* Desktop Table (md+) */}
                 <div className="hidden overflow-x-auto rounded-md border border-border-subtle md:block">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-ivory-100 text-xs uppercase tracking-wider text-navy-900">
+                    <thead className="bg-ivory-100 text-xs text-navy-900">
                       <tr>
                         <th className="px-4 py-3 font-semibold">Code</th>
                         <th className="px-4 py-3 font-semibold">Visa Type</th>
@@ -356,7 +353,7 @@ export function CustomerDashboardClient({
                                   {lang === "bn" ? st.labelBn : st.labelEn}
                                 </Badge>
                                 {!isDraft ? (
-                                  <span className="text-[11px] text-ink-600">
+                                  <span className="text-xs text-ink-600">
                                     Documents {app.documentsUploaded}/
                                     {app.documentsRequired}
                                   </span>
@@ -461,7 +458,7 @@ export function CustomerDashboardClient({
               className={buttonClasses({ variant: "secondary", size: "sm" })}
             >
               <Calendar className="h-3.5 w-3.5" />
-              {lang === "bn" ? "নতুন বুকিং" : "Book Consultation"}
+              {lang === "bn" ? "নতুন বুকিং" : "Book a consultation"}
             </Link>
           </CardHeader>
           <CardContent>

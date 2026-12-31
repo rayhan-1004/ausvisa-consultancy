@@ -223,7 +223,7 @@ export function AdminApplicationsClient({
           {/* Desktop Table */}
           <div className="hidden overflow-x-auto rounded-lg border border-border-subtle bg-white md:block">
             <table className="w-full text-left text-sm">
-              <thead className="bg-ivory-100 text-xs uppercase tracking-wider text-navy-900">
+              <thead className="bg-ivory-100 text-xs text-navy-900">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Code</th>
                   <th className="px-4 py-3 font-semibold">Applicant</th>

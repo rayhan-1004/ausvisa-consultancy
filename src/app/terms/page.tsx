@@ -16,8 +16,6 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <PolicyPageLayout
-      eyebrowEn="Legal Terms"
-      eyebrowBn="সেবার শর্তাবলি"
       titleEn="Terms of Service"
       titleBn="সেবার শর্তাবলি"
       updatedLabel="Effective: 2026"

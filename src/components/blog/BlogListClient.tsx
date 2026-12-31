@@ -1,19 +1,14 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Search } from "lucide-react";
+import { photoForBlogCategory, photos } from "@/config/photos";
+import { FilterPills } from "@/components/ui/FilterPills";
+import { PageHero } from "@/components/ui/PageHero";
+import { SearchField } from "@/components/ui/SearchField";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { BlogListItem } from "@/lib/public-data";
-import { Badge } from "@/components/ui/Badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
 
 export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
   const { lang } = useLanguage();
@@ -47,139 +42,93 @@ export function BlogListClient({ posts }: { posts: BlogListItem[] }) {
 
   return (
     <div className="w-full overflow-x-clip">
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-            {lang === "bn" ? "অস্ট্রেলিয়ান ভিসা গাইড ও প্রবন্ধ" : "Insights & Migration Guides"}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            {lang === "bn" ? "ব্লগ ও ভিসা প্রস্তুতি গাইড" : "Australian Visa Blog"}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {lang === "bn"
-              ? "স্টুডেন্ট ভিসা, স্কিলড মাইগ্রেশন, ভিজিটর ভিসা এবং IELTS/PTE প্রস্তুতি বিষয়ক ব্যবহারিক নির্দেশিকা।"
-              : "Practical articles on Genuine Student statements, skilled pathways, visitor documentation, employer sponsorship, and English test planning."}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        photo={photos.libraryAisle}
+        title={lang === "bn" ? "ব্লগ ও ভিসা প্রস্তুতি গাইড" : "Guides for your visa file"}
+        intro={
+          lang === "bn"
+            ? "স্টুডেন্ট ভিসা, স্কিলড মাইগ্রেশন, ভিজিটর ভিসা এবং IELTS/PTE প্রস্তুতি বিষয়ক ব্যবহারিক নির্দেশিকা।"
+            : "Practical articles on Genuine Student statements, skilled visas, visitor documents, sponsorship and English tests."
+        }
+      />
 
       <section
         data-source="database"
         className="mx-auto max-w-7xl px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:px-8"
       >
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Blog category filter">
-            {categories.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={[
-                    "rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm",
-                    active
-                      ? "border-navy-900 bg-navy-900 text-white"
-                      : "border-border-subtle bg-white text-ink-700 hover:border-navy-900/40 hover:text-navy-900",
-                  ].join(" ")}
-                >
-                  {cat === "ALL" ? (lang === "bn" ? "সব প্রবন্ধ" : "All Articles") : cat}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="relative w-full lg:w-80">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-600"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              aria-label={lang === "bn" ? "প্রবন্ধ খুঁজুন" : "Search articles"}
-              placeholder={
-                lang === "bn" ? "বিষয় বা কিওয়ার্ড লিখুন..." : "Search articles..."
-              }
-              className="h-11 w-full rounded-md border border-border-subtle bg-white pl-9 pr-3 text-sm text-ink-900 placeholder:text-ink-600/60 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
-            />
-          </div>
+        <div className="grid gap-4 lg:grid-cols-[1fr_20rem] lg:items-start">
+          <FilterPills
+            label={lang === "bn" ? "প্রবন্ধের বিষয়" : "Article topics"}
+            options={categories.map((cat) => ({
+              key: cat,
+              label: cat === "ALL" ? (lang === "bn" ? "সব প্রবন্ধ" : "All articles") : cat,
+            }))}
+            value={selectedCategory}
+            onChange={setSelectedCategory}
+          />
+          <SearchField
+            label={lang === "bn" ? "প্রবন্ধ খুঁজুন" : "Search articles"}
+            placeholder={lang === "bn" ? "প্রবন্ধ খুঁজুন" : "Search articles"}
+            value={query}
+            onChange={setQuery}
+          />
         </div>
 
         {filtered.length === 0 ? (
-          <Card className="mt-8 p-8 text-center">
-            <p className="text-sm text-ink-600">
-              {lang === "bn"
-                ? "কোনো প্রবন্ধ পাওয়া যায়নি।"
-                : "No articles matched your search."}
-            </p>
-          </Card>
+          <p className="mt-10 text-lg text-ink-700">
+            {lang === "bn"
+              ? "কোনো প্রবন্ধ পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।"
+              : "No article matches that search. Try a different word."}
+          </p>
         ) : (
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((post) => {
               const title = lang === "bn" && post.titleBn ? post.titleBn : post.title;
-              const excerpt =
-                lang === "bn" && post.excerptBn ? post.excerptBn : post.excerpt;
+              const excerpt = lang === "bn" && post.excerptBn ? post.excerptBn : post.excerpt;
+              const photo = photoForBlogCategory(post.category);
               const dateText = post.publishedAt
-                ? new Date(post.publishedAt).toLocaleDateString("en-AU", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                  })
+                ? new Date(post.publishedAt).toLocaleDateString(
+                    lang === "bn" ? "bn-BD" : "en-AU",
+                    { year: "numeric", month: "short", day: "numeric", timeZone: "Asia/Dhaka" }
+                  )
                 : null;
 
               return (
-                <Card
-                  key={post.id}
-                  className="flex flex-col justify-between transition-shadow hover:shadow-md"
-                >
-                  <div>
-                    <CardHeader>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        {post.category ? (
-                          <Badge variant="gold">{post.category}</Badge>
-                        ) : null}
-                        <span className="inline-flex items-center gap-1 text-xs text-ink-600">
-                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                          {post.readTimeMins} min read
-                        </span>
-                      </div>
-                      <CardTitle className="mt-3 text-lg leading-snug">
-                        <Link
-                          href={`/blog/${post.slug}`}
-                          className="hover:text-gold-600 transition-colors"
-                        >
-                          {title}
-                        </Link>
-                      </CardTitle>
-                      <CardDescription className="mt-2">{excerpt}</CardDescription>
-                    </CardHeader>
-                    <CardContent className="pt-0">
-                      {dateText ? (
-                        <p className="inline-flex items-center gap-1.5 text-xs text-ink-600">
-                          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                          {dateText}
-                        </p>
-                      ) : null}
-                    </CardContent>
+                <li key={post.id} className="group relative">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-sky">
+                    <Image
+                      src={photo.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, 400px"
+                      className="object-cover"
+                      style={{ objectPosition: photo.position }}
+                    />
                   </div>
-
-                  <CardFooter>
+                  <h2 className="mt-4 text-xl font-semibold leading-snug text-navy-950">
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors"
+                      className="underline-offset-4 after:absolute after:inset-0 group-hover:underline"
                     >
-                      {lang === "bn" ? "সম্পূর্ণ পড়ুন" : "Read Article"}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      {title}
                     </Link>
-                  </CardFooter>
-                </Card>
+                  </h2>
+                  <p className="mt-2 line-clamp-3 leading-relaxed text-ink-600">{excerpt}</p>
+                  <p className="mt-3 flex flex-wrap gap-x-4 text-sm text-ink-600">
+                    {post.category ? (
+                      <span className="font-medium text-navy-800">{post.category}</span>
+                    ) : null}
+                    {dateText ? <span>{dateText}</span> : null}
+                    <span>
+                      {lang === "bn"
+                        ? `${post.readTimeMins.toLocaleString("bn-BD")} মিনিট`
+                        : `${post.readTimeMins} min read`}
+                    </span>
+                  </p>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </section>
     </div>

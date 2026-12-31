@@ -138,7 +138,7 @@ export function DashboardShell({
           <div className="sticky top-24 rounded-lg border border-border-subtle bg-white p-5 shadow-xs">
             <div className="flex items-start justify-between gap-2 border-b border-border-subtle pb-4">
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+                <p className="text-xs font-semibold text-ink-600">
                   {lang === "bn" ? "ক্লায়েন্ট পোর্টাল" : "Client Portal"}
                 </p>
                 <p className="mt-1 truncate font-serif text-lg font-semibold text-navy-900">

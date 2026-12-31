@@ -109,7 +109,7 @@ export default function ForgotPasswordPage() {
           <div className="pt-2 text-center">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {lang === "bn" ? "লগইন পেজে ফিরে যান" : "Back to Sign In"}

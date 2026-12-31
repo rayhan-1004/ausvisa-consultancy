@@ -1,21 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #081426;
-  --navy-900: #0d1f3c;
-  --navy-800: #162e54;
-  --navy-700: #23416e;
-  --gold-600: #946f21;
-  --gold-500: #b88e35;
-  --gold-400: #cfa953;
-  --gold-100: #f7f0df;
-  --ivory-50: #f9f8f5;
-  --ivory-100: #f1eee7;
+  /* "navy" is the brand ink. Its hue is sampled from Sydney Harbour water. */
+  --navy-950: #06262f;
+  --navy-900: #0a3642;
+  --navy-800: #114b5a;
+  --navy-700: #1c6577;
+  /* "gold" is golden wattle, Australia's national flower. 600 is the only
+     step dark enough for text on a light surface. */
+  --gold-600: #7d5a00;
+  --gold-500: #f3b61f;
+  --gold-400: #f8c545;
+  --gold-300: #fbd878;
+  --gold-100: #fef3d2;
+  /* "ivory" is the page ground: pale harbour sky, not cream. */
+  --ivory-50: #f5f8f9;
+  --ivory-100: #e9eff1;
+  --sky: #dbe3ec;
+  --harbour: #093430;
   --surface: #ffffff;
-  --ink-900: #0f172a;
-  --ink-700: #334155;
-  --ink-600: #475569;
-  --border-subtle: #e2dfd7;
+  --ink-900: #0b2128;
+  --ink-700: #2f4a53;
+  --ink-600: #4b646d;
+  --border-subtle: #d5dfe2;
+}
+
+/* Anek is compact at small sizes, so the two smallest steps are nudged up. */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
 }
 
 @theme inline {
@@ -26,15 +41,18 @@
   --color-gold-600: var(--gold-600);
   --color-gold-500: var(--gold-500);
   --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
   --color-gold-100: var(--gold-100);
   --color-ivory-50: var(--ivory-50);
   --color-ivory-100: var(--ivory-100);
+  --color-sky: var(--sky);
   --color-ink-900: var(--ink-900);
   --color-ink-700: var(--ink-700);
   --color-ink-600: var(--ink-600);
   --color-border-subtle: var(--border-subtle);
-  --font-sans: var(--font-jakarta), var(--font-bengali), system-ui, sans-serif;
-  --font-serif: var(--font-playfair), var(--font-bengali), Georgia, serif;
+  --font-sans: var(--font-latin), var(--font-bangla), system-ui, sans-serif;
+  /* Headings share the family; the alias keeps existing `font-serif` usages working. */
+  --font-serif: var(--font-latin), var(--font-bangla), system-ui, sans-serif;
 }
 
 html {
@@ -50,130 +68,83 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Bangla stacks vowel signs above and below the line, so headings need air. */
+html:lang(bn) :is(h1, h2) {
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+::selection {
+  background-color: var(--gold-400);
+  color: var(--navy-950);
+}
+
+/* Visa subclass numbers: how applicants name these visas, so they are set as
+   the loudest thing wherever a visa appears. */
+.visa-code {
+  font-stretch: 75%;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 0.85;
+}
+
 /* ============================================================================
-   Editorial Motion & Animation System
+   Motion: one settle on the home hero, plus disclosure panels that open on tap
    ============================================================================ */
 
-@keyframes kenBurnsSlow {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
+@keyframes heroSettle {
+  from {
+    transform: scale(1.05);
   }
-  50% {
-    transform: scale(1.07) translate3d(-1%, -0.8%, 0);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
+  to {
+    transform: scale(1);
   }
 }
 
-@keyframes heroFadeUp {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.hero-photo {
+  transform-origin: 30% 40%;
+  animation: heroSettle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes floatGentle {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
+/* Blends the top of the harbour photo into the flat sky colour behind it, so
+   the headline always has clear sky no matter how tall it wraps. */
+.hero-sky-mask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9rem);
+  mask-image: linear-gradient(to bottom, transparent, #000 9rem);
 }
 
-@keyframes goldPulseRing {
-  0% {
-    box-shadow: 0 0 0 0 rgba(207, 169, 83, 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 12px rgba(207, 169, 83, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(207, 169, 83, 0);
-  }
+.disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes lineExpand {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
+.disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
 }
 
-.animate-ken-burns {
-  animation: kenBurnsSlow 26s ease-in-out infinite;
-  will-change: transform;
+.disclosure > * {
+  min-height: 0;
+  overflow: hidden;
 }
 
-.animate-hero-up {
-  opacity: 0;
-  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-hero-delay-1 {
-  animation-delay: 90ms;
-}
-
-.animate-hero-delay-2 {
-  animation-delay: 190ms;
-}
-
-.animate-hero-delay-3 {
-  animation-delay: 290ms;
-}
-
-.animate-hero-delay-4 {
-  animation-delay: 400ms;
-}
-
-.animate-float-gentle {
-  animation: floatGentle 6s ease-in-out infinite;
-}
-
-.animate-gold-pulse {
-  animation: goldPulseRing 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.animate-line-expand {
-  transform-origin: left;
-  animation: lineExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
-}
-
-/* Interactive card elevation */
-.card-interactive {
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
-}
-
-.card-interactive:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 38px -14px rgba(8, 20, 38, 0.16);
-  border-color: rgba(184, 142, 53, 0.55);
-}
-
-/* Respect accessibility reduced-motion preference */
 @media (prefers-reduced-motion: reduce) {
-  .animate-ken-burns,
-  .animate-hero-up,
-  .animate-float-gentle,
-  .animate-gold-pulse,
-  .animate-line-expand {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
+  html {
+    scroll-behavior: auto;
   }
 
-  .card-interactive:hover {
-    transform: none;
+  .hero-photo {
+    animation: none;
+  }
+
+  .disclosure {
+    transition: none;
   }
 }

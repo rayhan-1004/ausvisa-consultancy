@@ -11,6 +11,8 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { visaDisplayTitle } from "@/lib/visa-purposes";
+import { VisaCode } from "@/components/ui/VisaCode";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
   EMPTY_APPLICATION_FORM,
@@ -348,7 +350,7 @@ export function ApplyWizardClient({
           </CardHeader>
           <CardContent className="space-y-6 pt-6">
             <div className="rounded-lg border border-border-subtle bg-ivory-50 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+              <p className="text-xs font-semibold text-ink-600">
                 {lang === "bn" ? "অ্যাপ্লিকেশন কোড" : "Application Code"}
               </p>
               <p className="mt-1 font-mono text-xl font-bold text-navy-900">
@@ -463,18 +465,12 @@ export function ApplyWizardClient({
                           "rounded-lg border p-4 text-left transition-colors cursor-pointer",
                           selected
                             ? "border-navy-900 bg-navy-900 text-white"
-                            : "border-border-subtle bg-white text-navy-900 hover:border-gold-500",
+                            : "border-border-subtle bg-white text-navy-900 hover:border-navy-900/50",
                         ].join(" ")}
                       >
-                        <span
-                          className={`text-[11px] font-semibold uppercase tracking-wider ${
-                            selected ? "text-gold-400" : "text-gold-600"
-                          }`}
-                        >
-                          {v.subclass}
-                        </span>
+                        <VisaCode subclass={v.subclass} className={selected ? "text-gold-400" : ""} />
                         <p className="mt-1 font-serif text-base font-semibold">
-                          {lang === "bn" && v.titleBn ? v.titleBn : v.title}
+                          {visaDisplayTitle(v, lang)}
                         </p>
                         <p
                           className={`mt-1 line-clamp-2 text-xs ${
@@ -528,7 +524,7 @@ export function ApplyWizardClient({
                           e.target.value as ApplicationFormData["gender"]
                         )
                       }
-                      className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                      className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                     >
                       <option value="">Select gender</option>
                       <option value="MALE">Male</option>
@@ -555,7 +551,7 @@ export function ApplyWizardClient({
                           e.target.value as ApplicationFormData["maritalStatus"]
                         )
                       }
-                      className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                      className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                     >
                       <option value="">Select status</option>
                       <option value="SINGLE">Single</option>
@@ -765,7 +761,7 @@ export function ApplyWizardClient({
                         e.target.value as ApplicationFormData["englishTestType"]
                       )
                     }
-                    className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                    className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                   >
                     <option value="NONE">None / Not taken yet</option>
                     <option value="IELTS">IELTS</option>
@@ -973,7 +969,7 @@ export function ApplyWizardClient({
                       <button
                         type="button"
                         onClick={() => setStep(block.targetStep)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-gold-600 hover:text-navy-900 cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-ink-600 hover:text-navy-900 cursor-pointer"
                       >
                         <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
                         Edit

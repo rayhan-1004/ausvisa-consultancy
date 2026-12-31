@@ -162,7 +162,7 @@ export function ApplicationPaymentsSection({
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-lg sm:text-xl">
-            <CreditCard className="h-5 w-5 text-gold-600" aria-hidden="true" />
+            <CreditCard className="h-5 w-5 text-navy-700" aria-hidden="true" />
             {lang === "bn"
               ? "কনসালট্যান্সি সার্ভিস চার্জ ও পেমেন্ট"
               : "Agency Service Charge & Payments"}
@@ -326,7 +326,7 @@ export function ApplicationPaymentsSection({
                   onChange={(e) =>
                     setMethod(e.target.value as "BKASH" | "NAGAD" | "BANK")
                   }
-                  className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm"
+                  className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base"
                 >
                   <option value="BKASH">bKash</option>
                   <option value="NAGAD">Nagad</option>

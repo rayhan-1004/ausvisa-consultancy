@@ -12,6 +12,8 @@ import {
   Video,
 } from "lucide-react";
 import { siteSettings } from "@/config/site-settings";
+import { photos } from "@/config/photos";
+import { PageHero } from "@/components/ui/PageHero";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
   CONSULTATION_TIME_SLOTS,
@@ -164,30 +166,32 @@ export function BookConsultationClient({
     }
   }
 
+  // The confirmation replaces a tall form, so move the person to the top of it.
+  const sectionRef = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    if (!confirmation) return;
+    sectionRef.current?.scrollIntoView({ block: "start" });
+    sectionRef.current?.focus({ preventScroll: true });
+  }, [confirmation]);
+
   const selectedDateObj = availableDates.find((d) => d.dateStr === bookingDate);
 
   return (
     <div className="w-full overflow-x-clip">
       {/* Header */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-            {lang === "bn" ? "অ্যাপয়েন্টমেন্ট বুকিং" : "Private Advisory Session"}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            {lang === "bn"
-              ? "অস্ট্রেলিয়ান ভিসা পরামর্শ বুক করুন"
-              : "Book a Consultation"}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {lang === "bn"
+      <PageHero
+        photo={photos.operaReflection}
+        title={lang === "bn" ? "অস্ট্রেলিয়ান ভিসা পরামর্শ বুক করুন" : "Book a consultation"}
+        intro={lang === "bn"
               ? "অফিস ভিজিট অথবা অনলাইন কলের জন্য আপনার সুবিধাজনক তারিখ ও সময় (বাংলাদেশ সময়, শুক্রবার বন্ধ) নির্বাচন করুন।"
               : "Reserve a 30-minute office visit or online consultation within the next 14 days (Asia/Dhaka time; closed on Fridays)."}
-          </p>
-        </div>
-      </section>
+      />
 
-      <section className="mx-auto max-w-5xl px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:px-8">
+      <section
+        ref={sectionRef}
+        tabIndex={-1}
+        className="mx-auto max-w-7xl scroll-mt-16 px-4 py-10 pb-24 outline-none sm:px-6 sm:py-14 lg:px-8"
+      >
         {confirmation ? (
           /* ================================================================
              CONFIRMATION SCREEN
@@ -219,7 +223,7 @@ export function BookConsultationClient({
             <CardContent className="space-y-6 pt-6">
               <div className="grid gap-4 rounded-lg border border-border-subtle bg-ivory-50 p-4 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+                  <p className="text-xs font-semibold text-ink-600">
                     {lang === "bn" ? "বুকিং কোড" : "Booking Code"}
                   </p>
                   <p className="mt-1 font-mono text-base font-bold text-navy-900">
@@ -227,7 +231,7 @@ export function BookConsultationClient({
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+                  <p className="text-xs font-semibold text-ink-600">
                     {lang === "bn" ? "তারিখ ও সময় (ঢাকা)" : "Date & Time (Dhaka)"}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-navy-900">
@@ -236,7 +240,7 @@ export function BookConsultationClient({
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+                  <p className="text-xs font-semibold text-ink-600">
                     {lang === "bn" ? "ধরন" : "Consultation Type"}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-navy-900">
@@ -254,7 +258,7 @@ export function BookConsultationClient({
               <div className="rounded-lg border border-border-subtle p-5">
                 <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-navy-900">
                   <ClipboardList
-                    className="h-5 w-5 text-gold-600"
+                    className="h-5 w-5 text-navy-700"
                     aria-hidden="true"
                   />
                   {lang === "bn"
@@ -302,7 +306,7 @@ export function BookConsultationClient({
                   href="/visas"
                   className={buttonClasses({ variant: "secondary", size: "md" })}
                 >
-                  {lang === "bn" ? "ভিসা ক্যাটাগরি দেখুন" : "Explore Visas"}
+                  {lang === "bn" ? "ভিসা ক্যাটাগরি দেখুন" : "See all visas"}
                 </Link>
               </div>
             </CardContent>
@@ -345,7 +349,7 @@ export function BookConsultationClient({
                         "flex items-center gap-2.5 rounded-lg border p-3.5 text-left transition-colors cursor-pointer",
                         type === "ONLINE_CALL"
                           ? "border-navy-900 bg-navy-900 text-white"
-                          : "border-border-subtle bg-white text-navy-900 hover:border-gold-500",
+                          : "border-border-subtle bg-white text-navy-900 hover:border-navy-900/50",
                       ].join(" ")}
                     >
                       <Video
@@ -364,7 +368,7 @@ export function BookConsultationClient({
                         "flex items-center gap-2.5 rounded-lg border p-3.5 text-left transition-colors cursor-pointer",
                         type === "OFFICE_VISIT"
                           ? "border-navy-900 bg-navy-900 text-white"
-                          : "border-border-subtle bg-white text-navy-900 hover:border-gold-500",
+                          : "border-border-subtle bg-white text-navy-900 hover:border-navy-900/50",
                       ].join(" ")}
                     >
                       <Building2
@@ -390,7 +394,7 @@ export function BookConsultationClient({
                         id="bookingDate"
                         value={bookingDate}
                         onChange={(e) => handleDateChange(e.target.value)}
-                        className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                        className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                       >
                         {availableDates.map((d) => (
                           <option key={d.dateStr} value={d.dateStr}>
@@ -411,7 +415,7 @@ export function BookConsultationClient({
                         id="consultVisaTypeId"
                         value={visaTypeId}
                         onChange={(e) => setVisaTypeId(e.target.value)}
-                        className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                        className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                       >
                         <option value="">
                           {lang === "bn"
@@ -463,12 +467,12 @@ export function BookConsultationClient({
                                 ? "border-border-subtle bg-ivory-100 text-ink-600/60 line-through cursor-not-allowed"
                                 : isSelected
                                   ? "border-navy-900 bg-navy-900 text-white cursor-pointer"
-                                  : "border-border-subtle bg-white text-navy-900 hover:border-gold-500 cursor-pointer",
+                                  : "border-border-subtle bg-white text-navy-900 hover:border-navy-900/50 cursor-pointer",
                             ].join(" ")}
                           >
                             <span>{formatSlotLabel(slot)}</span>
                             {isBooked ? (
-                              <span className="mt-0.5 text-[10px] font-normal no-underline">
+                              <span className="mt-0.5 text-xs font-normal no-underline">
                                 {lang === "bn" ? "বুকড" : "Unavailable"}
                               </span>
                             ) : null}
@@ -550,7 +554,7 @@ export function BookConsultationClient({
                       }
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="block w-full rounded-md border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-600/60 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                      className="block w-full rounded-lg border border-navy-900/25 bg-white px-3.5 py-2.5 text-base text-ink-900 placeholder:text-ink-600/80 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                     />
                   </div>
 
@@ -576,7 +580,7 @@ export function BookConsultationClient({
 
             {/* Right Summary Card */}
             <aside className="lg:col-span-4">
-              <div className="rounded-lg border border-gold-500/30 bg-navy-950 p-6 text-white shadow-sm lg:sticky lg:top-24">
+              <div className="rounded-lg bg-navy-900 p-6 text-white shadow-sm lg:sticky lg:top-24">
                 <h2 className="font-serif text-lg font-semibold text-white">
                   {lang === "bn" ? "বুকিং সারসংক্ষেপ" : "Booking Summary"}
                 </h2>

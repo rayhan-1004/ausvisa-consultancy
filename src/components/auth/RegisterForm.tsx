@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
@@ -106,16 +105,14 @@ export function RegisterForm() {
         className="w-full"
         disabled={isLoading}
       >
-        <UserPlus className="h-4 w-4" aria-hidden="true" />
         {isLoading ? "Creating account..." : "Create Client Account"}
-        {!isLoading ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
       </Button>
 
       <p className="pt-2 text-center text-sm text-ink-600">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-navy-900 underline decoration-gold-500 underline-offset-4 hover:text-gold-600"
+          className="font-semibold text-navy-900 underline underline-offset-4"
         >
           Sign in
         </Link>

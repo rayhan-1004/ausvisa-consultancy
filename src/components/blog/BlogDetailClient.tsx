@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Calendar, Clock, User } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { photoForBlogCategory } from "@/config/photos";
+import { PageHero } from "@/components/ui/PageHero";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { BlogDetailItem, BlogListItem } from "@/lib/public-data";
 import { Badge } from "@/components/ui/Badge";
@@ -9,7 +11,9 @@ import { buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 function renderArticleBlocks(content: string) {
+  // Authors often put the paragraph on the line right after its heading.
   const blocks = content
+    .replace(/^(###\s.+)\n(?!\n)/gm, "$1\n\n")
     .split(/\n\n+/)
     .map((b) => b.trim())
     .filter(Boolean);
@@ -19,7 +23,7 @@ function renderArticleBlocks(content: string) {
       return (
         <h2
           key={index}
-          className="mt-7 font-serif text-xl font-semibold text-navy-900"
+          className="mt-10 text-2xl font-semibold leading-snug text-navy-950"
         >
           {block.replace(/^###\s+/, "")}
         </h2>
@@ -31,7 +35,7 @@ function renderArticleBlocks(content: string) {
       return (
         <ul
           key={index}
-          className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-700 sm:text-base"
+          className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-ink-700"
         >
           {lines.map((line, i) => (
             <li key={i}>{line.replace(/^(-|\d+\.)\s+/, "").replace(/\*\*/g, "")}</li>
@@ -44,7 +48,7 @@ function renderArticleBlocks(content: string) {
       return (
         <p
           key={index}
-          className="mt-6 rounded-md border border-border-subtle bg-ivory-50 p-4 text-xs italic leading-relaxed text-ink-600"
+          className="mt-8 border-t border-border-subtle pt-5 text-base leading-relaxed text-ink-600"
         >
           {block.replace(/^\*|\*$/g, "")}
         </p>
@@ -54,7 +58,7 @@ function renderArticleBlocks(content: string) {
     return (
       <p
         key={index}
-        className="mt-4 text-sm leading-relaxed text-ink-700 sm:text-base"
+        className="mt-4 leading-relaxed text-ink-700"
       >
         {block}
       </p>
@@ -83,62 +87,48 @@ export function BlogDetailClient({
   return (
     <div data-source="database" className="w-full overflow-x-clip pb-20">
       {/* Header */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <PageHero
+        photo={photoForBlogCategory(post.category)}
+        title={title}
+        intro={excerpt}
+        before={
           <Link
             href="/blog"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors"
+            className="inline-flex items-center gap-1.5 text-base font-medium text-navy-900 underline-offset-4 hover:underline"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            {lang === "bn" ? "সব ব্লগ প্রবন্ধে ফিরে যান" : "Back to Blog"}
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {lang === "bn" ? "সব প্রবন্ধ" : "All articles"}
           </Link>
-
-          <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-300">
-            {post.category ? <Badge variant="gold">{post.category}</Badge> : null}
-            {dateText ? (
-              <span className="inline-flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-                {dateText}
-              </span>
-            ) : null}
-            <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-              {post.readTimeMins} min read
-            </span>
-            {post.authorName ? (
-              <span className="inline-flex items-center gap-1">
-                <User className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-                {post.authorName}
-              </span>
-            ) : null}
-          </div>
-
-          <h1 className="mt-3 font-serif text-2xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            {excerpt}
-          </p>
-        </div>
-      </section>
+        }
+      >
+        <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-ink-700">
+          {post.authorName ? <span className="font-medium">{post.authorName}</span> : null}
+          {dateText ? <span>{dateText}</span> : null}
+          <span>
+            {lang === "bn"
+              ? `${post.readTimeMins.toLocaleString("bn-BD")} মিনিট`
+              : `${post.readTimeMins} min read`}
+          </span>
+        </p>
+      </PageHero>
 
       {/* Article Body */}
-      <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <Card className="p-6 sm:p-10">
+      <article className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="max-w-prose text-lg">
           {lang === "bn" ? (
             <div className="mb-4 rounded-md border border-border-subtle bg-ivory-50 px-4 py-2.5 text-xs text-ink-600">
               মূল প্রবন্ধটি ইংরেজিতে প্রকাশিত; বাংলা সারসংক্ষেপ উপরে দেওয়া হয়েছে।
             </div>
           ) : null}
           <div>{renderArticleBlocks(post.content)}</div>
-        </Card>
+        </div>
 
         {/* Consultation CTA */}
-        <div className="mt-8 rounded-lg border border-gold-500/30 bg-navy-950 p-6 text-white shadow-sm sm:p-8">
+        <div className="mt-12 max-w-3xl rounded-xl bg-navy-900 p-6 text-white sm:p-8">
           <h2 className="font-serif text-xl font-semibold text-white">
             {lang === "bn"
               ? "আপনার প্রোফাইল অনুযায়ী ব্যক্তিগত পরামর্শ চান?"
-              : "Need Case-Specific Guidance?"}
+              : "Need advice on your own case?"}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-300">
             {lang === "bn"
@@ -150,14 +140,13 @@ export function BlogDetailClient({
               href="/book-consultation"
               className={buttonClasses({ variant: "gold", size: "md" })}
             >
-              {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {lang === "bn" ? "পরামর্শ বুক করুন" : "Book a consultation"}
             </Link>
             <Link
               href="/visas"
               className={buttonClasses({ variant: "outlineDark", size: "md" })}
             >
-              {lang === "bn" ? "ভিসা ক্যাটাগরি দেখুন" : "Explore Visa Pathways"}
+              {lang === "bn" ? "ভিসা ক্যাটাগরি দেখুন" : "See all visas"}
             </Link>
           </div>
         </div>
@@ -166,7 +155,7 @@ export function BlogDetailClient({
         {relatedPosts.length > 0 ? (
           <section className="mt-12">
             <h2 className="font-serif text-2xl font-semibold text-navy-900">
-              {lang === "bn" ? "আরও পড়ুন" : "Related Articles"}
+              {lang === "bn" ? "আরও পড়ুন" : "Read next"}
             </h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-3">
               {relatedPosts.map((rel) => (
@@ -180,7 +169,7 @@ export function BlogDetailClient({
                     <h3 className="font-serif text-base font-semibold text-navy-900">
                       <Link
                         href={`/blog/${rel.slug}`}
-                        className="hover:text-gold-600 transition-colors"
+                        className="hover:underline transition-colors"
                       >
                         {lang === "bn" && rel.titleBn ? rel.titleBn : rel.title}
                       </Link>
@@ -188,10 +177,9 @@ export function BlogDetailClient({
                   </div>
                   <Link
                     href={`/blog/${rel.slug}`}
-                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-gold-600 hover:text-navy-900"
+                    className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-ink-600 hover:text-navy-900"
                   >
                     {lang === "bn" ? "পড়ুন" : "Read more"}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </Card>
               ))}

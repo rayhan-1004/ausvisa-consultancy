@@ -126,7 +126,7 @@ export function AdminAppointmentsClient({
             <Card key={a.id} className="p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-mono text-xs font-semibold text-gold-600">
+                  <span className="font-mono text-xs font-semibold text-ink-600">
                     {a.bookingCode || a.id.slice(0, 10)}
                   </span>
                   <p className="text-base font-semibold text-navy-900">

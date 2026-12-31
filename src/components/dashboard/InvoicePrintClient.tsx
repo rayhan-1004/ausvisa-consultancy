@@ -30,7 +30,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
       <div className="mb-6 flex items-center justify-between gap-3 print:hidden">
         <Link
           href={invoice.backUrl}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-gold-600"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back
         </Link>
@@ -52,7 +52,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
             </p>
           </div>
           <div className="sm:text-right">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">
+            <p className="text-xs font-semibold text-ink-600">
               Official Payment Receipt
             </p>
             <p className="mt-1 font-mono text-lg font-bold text-navy-900">
@@ -67,7 +67,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
         {/* Bill To & Meta */}
         <div className="mt-6 grid gap-6 sm:grid-cols-2 text-sm">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+            <p className="text-xs font-semibold text-ink-600">
               Received From
             </p>
             <p className="mt-1 font-semibold text-navy-900">
@@ -97,7 +97,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
         {/* Line Item, Mobile Stacked Card (hidden on sm+ and print) */}
         <div className="mt-6 space-y-3 rounded-md border border-border-subtle p-3.5 text-sm sm:hidden print:hidden">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-600">
+            <p className="text-xs font-semibold text-ink-600">
               Description
             </p>
             <p className="mt-0.5 font-medium text-navy-900">
@@ -126,7 +126,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
         {/* Line Item Table, Desktop & Print */}
         <div className="mt-8 hidden overflow-x-auto rounded-md border border-border-subtle sm:block print:block">
           <table className="w-full text-left text-sm">
-            <thead className="bg-ivory-100 text-xs uppercase tracking-wider text-navy-900">
+            <thead className="bg-ivory-100 text-xs text-navy-900">
               <tr>
                 <th className="px-4 py-3 font-semibold">Description</th>
                 <th className="px-4 py-3 font-semibold">Method / TrxID</th>
@@ -164,7 +164,7 @@ export function InvoicePrintClient({ invoice }: { invoice: InvoiceData }) {
         </div>
 
         {/* Footer Legal Note */}
-        <div className="mt-8 border-t border-border-subtle pt-4 text-[11px] leading-relaxed text-ink-600">
+        <div className="mt-8 border-t border-border-subtle pt-4 text-xs leading-relaxed text-ink-600">
           <p>
             This receipt confirms payment of private agency consultancy service
             charges only. Official Australian Government visa application charges

@@ -6,12 +6,13 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  Calculator,
   Calendar,
   CheckCircle2,
   RotateCcw,
   Scale,
 } from "lucide-react";
+import { photos } from "@/config/photos";
+import { PageHero } from "@/components/ui/PageHero";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
   isValidBangladeshMobile,
@@ -261,6 +262,17 @@ export function EligibilityWizardClient() {
     setError(null);
   }
 
+  // Steps and the result differ in height, so start each one from its top.
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const view = result ? "result" : step;
+  const shownView = React.useRef<typeof view>(view);
+  React.useEffect(() => {
+    if (shownView.current === view) return;
+    shownView.current = view;
+    sectionRef.current?.scrollIntoView({ block: "start" });
+    sectionRef.current?.focus({ preventScroll: true });
+  }, [view]);
+
   const showSkilledBreakdown =
     form.visaInterest === "SKILLED_PR" || form.visaInterest === "NOT_SURE";
 
@@ -269,28 +281,19 @@ export function EligibilityWizardClient() {
   return (
     <div className="w-full overflow-x-clip">
       {/* Header */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="inline-flex items-center gap-2 rounded-sm border border-gold-400/35 bg-navy-900 px-3 py-1 text-xs font-medium text-gold-400">
-            <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-            {lang === "bn"
-              ? "প্রাথমিক যোগ্যতা ও পয়েন্ট ক্যালকুলেটর"
-              : "Primary Assessment & Skilled Points Estimator"}
-          </div>
-          <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            {lang === "bn"
-              ? "অস্ট্রেলিয়ান ভিসা যোগ্যতা যাচাই করুন"
-              : "Check Your Australian Visa Eligibility"}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {lang === "bn"
+      <PageHero
+        photo={photos.signing}
+        title={lang === "bn" ? "অস্ট্রেলিয়ান ভিসা যোগ্যতা যাচাই করুন" : "Check your Australian visa eligibility"}
+        intro={lang === "bn"
               ? "তিনটি সহজ ধাপে আপনার প্রোফাইল দিন এবং আনুমানিক স্কিলড পয়েন্ট ব্রেকডাউনসহ প্রাথমিক ভিসা সুপারিশ দেখুন।"
-              : "Complete three short steps to receive an instant primary assessment, estimated skilled points breakdown, and recommended Australian visa pathways."}
-          </p>
-        </div>
-      </section>
+              : "Three short steps. You get a first assessment, an estimated points breakdown and the visas worth looking at."}
+      />
 
-      <section className="mx-auto max-w-4xl px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:px-8">
+      <section
+        ref={sectionRef}
+        tabIndex={-1}
+        className="mx-auto max-w-4xl scroll-mt-16 px-4 py-10 pb-24 outline-none sm:px-6 sm:py-14 lg:px-8"
+      >
         {result ? (
           /* ================================================================
              RESULT VIEW
@@ -352,13 +355,13 @@ export function EligibilityWizardClient() {
                   {/* Top score cards */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div className="rounded-lg border border-navy-900 bg-navy-950 p-4 text-white">
-                      <p className="text-xs font-medium uppercase tracking-wider text-gold-400">
+                      <p className="text-xs font-medium text-gold-400">
                         {lang === "bn" ? "বেস স্কোর (১৮৯)" : "Base Score (189)"}
                       </p>
                       <p className="mt-1 font-serif text-3xl font-semibold">
                         {result.points.baseScore}
                       </p>
-                      <p className="mt-1 text-[11px] text-slate-300">
+                      <p className="mt-1 text-xs text-slate-300">
                         {result.points.meetsThreshold
                           ? "Meets 65-pt EOI minimum"
                           : "Below 65-pt EOI minimum"}
@@ -366,7 +369,7 @@ export function EligibilityWizardClient() {
                     </div>
 
                     <div className="rounded-lg border border-border-subtle bg-ivory-50 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+                      <p className="text-xs font-semibold text-ink-600">
                         {lang === "bn"
                           ? "১৯০ নমিনেশনসহ (+৫)"
                           : "With 190 Nomination (+5)"}
@@ -374,13 +377,13 @@ export function EligibilityWizardClient() {
                       <p className="mt-1 font-serif text-3xl font-semibold text-navy-900">
                         {result.points.with190Score}
                       </p>
-                      <p className="mt-1 text-[11px] text-ink-600">
+                      <p className="mt-1 text-xs text-ink-600">
                         Shown separately from base score
                       </p>
                     </div>
 
                     <div className="rounded-lg border border-border-subtle bg-ivory-50 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
+                      <p className="text-xs font-semibold text-ink-600">
                         {lang === "bn"
                           ? "৪৯১ রিজিওনালসহ (+১৫)"
                           : "With 491 Nomination (+15)"}
@@ -388,7 +391,7 @@ export function EligibilityWizardClient() {
                       <p className="mt-1 font-serif text-3xl font-semibold text-navy-900">
                         {result.points.with491Score}
                       </p>
-                      <p className="mt-1 text-[11px] text-ink-600">
+                      <p className="mt-1 text-xs text-ink-600">
                         Shown separately from base score
                       </p>
                     </div>
@@ -531,7 +534,7 @@ export function EligibilityWizardClient() {
           ================================================================= */
           <Card>
             <CardHeader className="border-b border-border-subtle pb-5">
-              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-gold-600">
+              <div className="flex items-center justify-between text-xs font-semibold text-ink-600">
                 <span>
                   {lang === "bn"
                     ? `ধাপ ${step} / ৩`
@@ -585,7 +588,7 @@ export function EligibilityWizardClient() {
                             "rounded-lg border p-4 text-left transition-colors cursor-pointer",
                             selected
                               ? "border-navy-900 bg-navy-900 text-white"
-                              : "border-border-subtle bg-white text-navy-900 hover:border-gold-500",
+                              : "border-border-subtle bg-white text-navy-900 hover:border-navy-900/50",
                           ].join(" ")}
                         >
                           <p className="text-sm font-semibold">
@@ -634,7 +637,7 @@ export function EligibilityWizardClient() {
                               e.target.value as MaritalStatusKey
                             )
                           }
-                          className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                          className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="SINGLE">
                             {lang === "bn" ? "অবিবাহিত (Single)" : "Single"}
@@ -667,7 +670,7 @@ export function EligibilityWizardClient() {
                               e.target.value as EducationLevelKey
                             )
                           }
-                          className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                          className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="DOCTORATE">Doctorate / PhD (20 pts)</option>
                           <option value="BACHELOR_OR_MASTER">
@@ -711,7 +714,7 @@ export function EligibilityWizardClient() {
                               e.target.value as EnglishTestTypeKey
                             )
                           }
-                          className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                          className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="IELTS">IELTS</option>
                           <option value="PTE">PTE Academic</option>
@@ -742,7 +745,7 @@ export function EligibilityWizardClient() {
                               e.target.value as EnglishBandKey
                             )
                           }
-                          className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 disabled:bg-ivory-100 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                          className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 disabled:bg-ivory-100 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="SUPERIOR">
                             Superior (IELTS 8 / PTE 79), 20 pts
@@ -808,7 +811,7 @@ export function EligibilityWizardClient() {
                               e.target.value === "YES"
                             )
                           }
-                          className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                          className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="NO">No (0 pts)</option>
                           <option value="YES">
@@ -836,7 +839,7 @@ export function EligibilityWizardClient() {
                                 e.target.value as PartnerPointsKey
                               )
                             }
-                            className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                            className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                           >
                             <option value="SINGLE_OR_AU_PARTNER">
                               Partner is Australian Citizen / PR (10 pts)
@@ -872,7 +875,7 @@ export function EligibilityWizardClient() {
                               e.target.value as StateNominationInterestKey
                             )
                           }
-                          className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                          className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                         >
                           <option value="BOTH">
                             Open to both State (190: +5) &amp; Regional (491: +15)
@@ -959,7 +962,7 @@ export function EligibilityWizardClient() {
                             e.target.value as "PHONE" | "WHATSAPP" | "EMAIL"
                           )
                         }
-                        className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                        className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                       >
                         <option value="WHATSAPP">WhatsApp</option>
                         <option value="PHONE">Phone Call</option>

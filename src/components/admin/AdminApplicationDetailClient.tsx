@@ -249,7 +249,7 @@ export function AdminApplicationDetailClient({
     <div className="space-y-6">
       <Link
         href="/admin/applications"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-gold-600"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" /> Back to Applications
       </Link>
@@ -537,7 +537,7 @@ export function AdminApplicationDetailClient({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Lock className="h-4 w-4 text-gold-600" />
+            <Lock className="h-4 w-4 text-navy-700" />
             Internal Notes (Admin / Consultant Only)
           </CardTitle>
           <CardDescription>
@@ -639,7 +639,7 @@ export function AdminApplicationDetailClient({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Clock className="h-4 w-4 text-gold-600" /> Status Timeline
+              <Clock className="h-4 w-4 text-navy-700" /> Status Timeline
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -654,7 +654,7 @@ export function AdminApplicationDetailClient({
                   </p>
                   {h.note ? <p className="mt-0.5 text-ink-700">{h.note}</p> : null}
                   {h.changedByName ? (
-                    <p className="text-[11px] text-ink-600">By: {h.changedByName}</p>
+                    <p className="text-xs text-ink-600">By: {h.changedByName}</p>
                   ) : null}
                 </li>
               ))}

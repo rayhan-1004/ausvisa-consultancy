@@ -34,6 +34,8 @@ export function AdminShell({
   role,
   children,
 }: AdminShellProps) {
+  // SUPER_ADMIN -> "Super admin"
+  const roleLabel = role.charAt(0) + role.slice(1).toLowerCase().replace("_", " ");
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
@@ -116,8 +118,8 @@ export function AdminShell({
       <div className="mb-5 rounded-lg border border-border-subtle bg-navy-950 p-3.5 text-white lg:hidden">
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <Badge variant="gold" className="text-[10px]">
-              {role}
+            <Badge variant="gold" className="text-xs">
+              {roleLabel}
             </Badge>
             <p className="mt-1 truncate text-sm font-semibold">{userName}</p>
             <p className="truncate text-xs text-slate-300">{userEmail}</p>
@@ -179,7 +181,7 @@ export function AdminShell({
           <div className="sticky top-24 rounded-lg border border-navy-800 bg-navy-950 p-5 text-white shadow-sm">
             <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-4">
               <div className="min-w-0">
-                <Badge variant="gold">{role}</Badge>
+                <Badge variant="gold">{roleLabel}</Badge>
                 <p className="mt-2 truncate font-serif text-lg font-semibold text-white">
                   {userName}
                 </p>

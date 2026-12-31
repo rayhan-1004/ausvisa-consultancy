@@ -7,7 +7,7 @@ export function DemoBanner() {
     <div
       role="status"
       aria-label="Demo mode notice"
-      className="w-full border-b border-gold-500/40 bg-navy-950 px-3 py-1.5 text-center text-[11px] font-medium leading-snug text-slate-100 sm:text-xs print:hidden"
+      className="w-full bg-navy-950 px-3 py-1.5 text-center text-xs leading-snug text-slate-100 sm:text-sm print:hidden"
     >
       <span className="font-semibold text-gold-400">Demo Website:</span> সকল
       তথ্য ও ফি ডেমো, চূড়ান্ত নয় | All information and fees are demo

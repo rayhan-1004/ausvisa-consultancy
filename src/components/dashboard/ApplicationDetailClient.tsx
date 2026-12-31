@@ -83,7 +83,7 @@ export function ApplicationDetailClient({
     <div className="space-y-6">
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-gold-600"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         {lang === "bn" ? "ড্যাশবোর্ডে ফিরে যান" : "Back to Dashboard"}
@@ -131,7 +131,7 @@ export function ApplicationDetailClient({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Clock className="h-4 w-4 text-gold-600" aria-hidden="true" />
+            <Clock className="h-4 w-4 text-navy-700" aria-hidden="true" />
             {lang === "bn" ? "আবেদনের স্ট্যাটাস টাইমলাইন" : "Status Timeline"}
           </CardTitle>
         </CardHeader>
@@ -173,7 +173,7 @@ export function ApplicationDetailClient({
         </CardHeader>
         <CardContent className="space-y-6">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <h3 className="text-xs font-semibold text-ink-600">
               Personal Information
             </h3>
             <div className="mt-2 divide-y divide-border-subtle/70">
@@ -187,7 +187,7 @@ export function ApplicationDetailClient({
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <h3 className="text-xs font-semibold text-ink-600">
               Passport &amp; Contact
             </h3>
             <div className="mt-2 divide-y divide-border-subtle/70">
@@ -202,7 +202,7 @@ export function ApplicationDetailClient({
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <h3 className="text-xs font-semibold text-ink-600">
               Education &amp; Work Experience
             </h3>
             <div className="mt-2 divide-y divide-border-subtle/70">
@@ -222,7 +222,7 @@ export function ApplicationDetailClient({
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <h3 className="text-xs font-semibold text-ink-600">
               English, Refusal History &amp; Travel
             </h3>
             <div className="mt-2 divide-y divide-border-subtle/70">

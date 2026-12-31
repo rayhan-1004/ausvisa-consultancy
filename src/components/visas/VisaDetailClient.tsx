@@ -2,27 +2,15 @@
 
 import * as React from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronDown,
-  ExternalLink,
-  FileCheck2,
-  Info,
-  Scale,
-} from "lucide-react";
+import { ArrowLeft, Check, ExternalLink } from "lucide-react";
+import { photos } from "@/config/photos";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { VisaDetailRecord } from "@/lib/public-data";
-import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
+import { FaqList } from "@/components/faq/FaqList";
+import { PageHero } from "@/components/ui/PageHero";
+import { VisaCode } from "@/components/ui/VisaCode";
+import { purposeForCategory, visaDisplayTitle } from "@/lib/visa-purposes";
 
 interface VisaFaqItem {
   id: string;
@@ -32,6 +20,8 @@ interface VisaFaqItem {
   answerBn: string | null;
   category: string;
 }
+
+const sectionHeading = "text-2xl font-semibold tracking-tight text-navy-950 sm:text-3xl";
 
 export function VisaDetailClient({
   visa,
@@ -43,11 +33,9 @@ export function VisaDetailClient({
   faqs: VisaFaqItem[];
 }) {
   const { lang } = useLanguage();
-  const [openFaqId, setOpenFaqId] = React.useState<string | null>(
-    faqs[0]?.id ?? null
-  );
+  const purpose = purposeForCategory(visa.category);
 
-  const title = lang === "bn" && visa.titleBn ? visa.titleBn : visa.title;
+  const title = visaDisplayTitle(visa, lang);
   const shortDesc =
     lang === "bn" && visa.shortDescriptionBn
       ? visa.shortDescriptionBn
@@ -55,379 +43,228 @@ export function VisaDetailClient({
 
   return (
     <div data-source="database" className="w-full overflow-x-clip pb-28 sm:pb-16">
-      {/* Top Breadcrumb + Hero */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <PageHero
+        photo={purpose?.photo ?? photos.harbourFerry}
+        title={title}
+        intro={shortDesc}
+        before={
+          <>
+            <Link
+              href="/visas"
+              className="flex w-fit items-center gap-1.5 text-base font-medium text-navy-900 underline-offset-4 hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              {lang === "bn" ? "সব ভিসা" : "All visas"}
+            </Link>
+            <VisaCode subclass={visa.subclass} size="xl" className="mt-6 text-navy-900" />
+          </>
+        }
+      >
+        <div className="mt-7 flex flex-wrap gap-3">
           <Link
-            href="/visas"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-400 hover:text-gold-300 transition-colors"
+            href={`/apply?visa=${visa.slug}`}
+            className={buttonClasses({ variant: "gold", size: "lg" })}
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            {lang === "bn" ? "সব ভিসা ক্যাটাগরিতে ফিরে যান" : "Back to All Visa Pathways"}
+            {lang === "bn" ? "আবেদন শুরু করুন" : "Start application"}
           </Link>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Badge variant="gold">{visa.subclass}</Badge>
-            <span className="rounded-sm border border-white/20 px-2.5 py-0.5 text-xs text-slate-200">
-              {visa.category.replace("_", " ")}
-            </span>
-          </div>
-
-          <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            {title}
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {shortDesc}
-          </p>
-
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href={`/apply?visa=${visa.slug}`}
-              className={buttonClasses({
-                variant: "gold",
-                size: "lg",
-                className: "w-full sm:w-auto",
-              })}
-            >
-              {lang === "bn" ? "এখনই আবেদন করুন" : "Apply Now"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/book-consultation"
-              className={buttonClasses({
-                variant: "outlineDark",
-                size: "lg",
-                className: "w-full sm:w-auto",
-              })}
-            >
-              {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
-            </Link>
-          </div>
+          <Link
+            href="/book-consultation"
+            className={buttonClasses({ variant: "secondary", size: "lg" })}
+          >
+            {lang === "bn" ? "পরামর্শ বুক করুন" : "Book a consultation"}
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
-      {/* Main Content + Desktop Sticky Sidebar */}
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Primary Column */}
-          <div className="space-y-8 lg:col-span-8">
-            {/* Overview & Who Can Apply */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {lang === "bn"
-                    ? "সংক্ষিপ্ত পরিচিতি ও কারা আবেদন করতে পারবেন"
-                    : "Overview & Who Can Apply"}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-sm leading-relaxed text-ink-700">
-                <p>{visa.overview || visa.shortDescription}</p>
-                {visa.processingTimeNote ? (
-                  <div className="flex items-start gap-2.5 rounded-md border border-border-subtle bg-ivory-50 p-3.5 text-xs text-ink-700">
-                    <Info
-                      className="mt-0.5 h-4 w-4 shrink-0 text-gold-600"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <strong className="text-navy-900">
-                        {lang === "bn" ? "প্রসেসিং সময়সীমা:" : "Processing Time Note:"}
-                      </strong>{" "}
-                      {visa.processingTimeNote}
+      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="space-y-14 lg:col-span-8">
+            <section>
+              <h2 className={sectionHeading}>{lang === "bn" ? "সংক্ষিপ্ত পরিচিতি" : "About this visa"}</h2>
+              <p className="mt-3 max-w-prose text-lg leading-relaxed text-ink-700">
+                {visa.overview || visa.shortDescription}
+              </p>
+              {visa.processingTimeNote ? (
+                <p className="mt-4 max-w-prose leading-relaxed text-ink-700">
+                  <span className="font-semibold text-navy-950">
+                    {lang === "bn" ? "প্রসেসিং সময়:" : "Processing time:"}
+                  </span>{" "}
+                  {visa.processingTimeNote}
+                </p>
+              ) : null}
+            </section>
+
+            <section>
+              <h2 className={sectionHeading}>{lang === "bn" ? "কারা আবেদন করতে পারবেন" : "Who can apply"}</h2>
+              <ul className="mt-4 grid gap-x-10 gap-y-3 leading-relaxed text-ink-700 sm:grid-cols-2">
+                {visa.eligibility.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-navy-700" strokeWidth={3} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section>
+              <h2 className={sectionHeading}>{lang === "bn" ? "যেসব কাগজপত্র লাগবে" : "Documents you will need"}</h2>
+              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">
+                {lang === "bn"
+                  ? "আপনার প্রোফাইল অনুযায়ী অতিরিক্ত নথি প্রয়োজন হতে পারে।"
+                  : "This is the baseline list. We confirm anything extra after your assessment."}
+              </p>
+              <ul className="mt-5 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-white px-5 sm:px-6">
+                {visa.documentRequirements.map((doc) => (
+                  <li key={doc.id} className="flex items-start justify-between gap-4 py-4">
+                    <div>
+                      <p className="font-medium leading-snug text-navy-950">{doc.name}</p>
+                      {doc.description ? (
+                        <p className="mt-1 text-sm text-ink-600">{doc.description}</p>
+                      ) : null}
+                    </div>
+                    <span className="shrink-0 text-sm text-ink-600">
+                      {doc.isMandatory
+                        ? lang === "bn" ? "আবশ্যিক" : "Required"
+                        : lang === "bn" ? "প্রযোজ্য ক্ষেত্রে" : "If applicable"}
                     </span>
-                  </div>
-                ) : null}
-              </CardContent>
-            </Card>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-            {/* Eligibility Criteria */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {lang === "bn" ? "যোগ্যতার শর্তাবলি" : "Eligibility Criteria"}
-                </CardTitle>
-                <CardDescription>
-                  {lang === "bn"
-                    ? "এই সাবক্লাসের জন্য সাধারণ যোগ্যতার মানদণ্ড নিচে দেওয়া হলো।"
-                    : "Core eligibility benchmarks assessed during your initial profile review."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 text-sm leading-relaxed text-ink-700">
-                  {visa.eligibility.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-100 text-gold-600">
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-
-            {/* Document Checklist */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <FileCheck2
-                    className="h-5 w-5 text-gold-600"
-                    aria-hidden="true"
-                  />
-                  {lang === "bn" ? "প্রয়োজনীয় কাগজপত্রের চেকলিস্ট" : "Document Checklist"}
-                </CardTitle>
-                <CardDescription>
-                  {lang === "bn"
-                    ? "আবেদনকারীর ব্যক্তিগত প্রোফাইল অনুযায়ী অতিরিক্ত নথি প্রয়োজন হতে পারে।"
-                    : "Baseline checklist loaded from our visa requirements register. Tailored items are confirmed after assessment."}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="divide-y divide-border-subtle">
-                  {visa.documentRequirements.map((doc) => (
-                    <li
-                      key={doc.id}
-                      className="flex flex-col gap-1.5 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+            <section>
+              <h2 className={sectionHeading}>{lang === "bn" ? "ধাপে ধাপে প্রক্রিয়া" : "How it works"}</h2>
+              <ol className="mt-6">
+                {visa.processSteps.map((st, idx) => (
+                  <li key={st.step} className="relative grid grid-cols-[2.5rem_1fr] gap-4 pb-7 last:pb-0">
+                    {idx < visa.processSteps.length - 1 ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-[1.1875rem] top-10 w-0.5 bg-navy-900/15"
+                      />
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-navy-900 text-lg font-bold text-white"
                     >
-                      <div>
-                        <p className="text-sm font-semibold text-navy-900">
-                          {doc.name}
-                        </p>
-                        {doc.description ? (
-                          <p className="mt-0.5 text-xs leading-relaxed text-ink-600">
-                            {doc.description}
-                          </p>
-                        ) : null}
-                      </div>
-                      <Badge
-                        variant={doc.isMandatory ? "navy" : "neutral"}
-                        className="w-fit shrink-0"
-                      >
-                        {doc.isMandatory
-                          ? lang === "bn"
-                            ? "আবশ্যিক"
-                            : "Mandatory"
-                          : lang === "bn"
-                            ? "প্রযোজ্য ক্ষেত্রে"
-                            : "If Applicable"}
-                      </Badge>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+                      {st.step.toLocaleString(lang === "bn" ? "bn-BD" : "en")}
+                    </span>
+                    <div className="pt-1.5">
+                      <h3 className="text-lg font-semibold leading-snug text-navy-950">{st.title}</h3>
+                      <p className="mt-1 max-w-prose leading-relaxed text-ink-600">{st.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
 
-            {/* Step-by-Step Process */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {lang === "bn" ? "ধাপে ধাপে আবেদন প্রক্রিয়া" : "Step-by-Step Process"}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ol className="space-y-4">
-                  {visa.processSteps.map((st) => (
-                    <li
-                      key={st.step}
-                      className="flex items-start gap-3.5 rounded-md border border-border-subtle bg-ivory-50 p-4"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 font-serif text-sm font-semibold text-gold-400">
-                        {st.step}
-                      </span>
-                      <div>
-                        <h3 className="text-sm font-semibold text-navy-900">
-                          {st.title}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-ink-600 sm:text-sm">
-                          {st.description}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </CardContent>
-            </Card>
-
-            {/* Fees Section */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-xl">
-                  {lang === "bn" ? "ফি ও চার্জ কাঠামো" : "Fees & Transparency"}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-md border border-border-subtle bg-ivory-50 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
-                      {lang === "bn"
-                        ? "অস্ট্রেলিয়ান সরকারি ভিসা ফি"
-                        : "Australian Government Visa Fee"}
-                    </p>
-                    <p className="mt-2 text-sm font-semibold text-navy-900">
-                      {lang === "bn"
-                        ? "নিশ্চিত করা হবে, অফিসিয়াল সোর্স যাচাই করুন"
-                        : "To be confirmed, check official source"}
-                    </p>
+            <section>
+              <h2 className={sectionHeading}>{lang === "bn" ? "ফি" : "What it costs"}</h2>
+              <dl className="mt-4 border-t-2 border-navy-900">
+                <div className="grid gap-1 border-b border-border-subtle py-4 sm:grid-cols-[1fr_1fr] sm:gap-6">
+                  <dt className="font-medium text-navy-950">
+                    {lang === "bn" ? "অস্ট্রেলিয়ান সরকারি ভিসা ফি" : "Government visa charge"}
+                  </dt>
+                  <dd className="sm:text-right">
+                    <span className="font-semibold text-navy-950">
+                      {lang === "bn" ? "জমার আগে নিশ্চিত করা হয়" : "Confirmed before lodgement"}
+                    </span>
                     <a
                       href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-gold-600 underline underline-offset-4 hover:text-navy-900"
+                      className="mt-1 flex items-center gap-1 text-sm text-navy-800 underline underline-offset-4 sm:justify-end"
                     >
-                      immi.homeaffairs.gov.au
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      {lang === "bn" ? "হোম অ্যাফেয়ার্সের বর্তমান ফি" : "Current Home Affairs pricing"}
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  </div>
-
-                  <div className="rounded-md border border-border-subtle bg-ivory-50 p-4">
-                    <div className="flex items-center gap-2">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">
-                        {lang === "bn"
-                          ? "আমাদের কনসালট্যান্সি চার্জ"
-                          : "Consultancy Service Charge"}
-                      </p>
-                      {visa.isServiceChargeDemo ? (
-                        <Badge variant="demo">DEMO</Badge>
-                      ) : null}
-                    </div>
-                    <p className="mt-2 text-lg font-serif font-semibold text-navy-900">
-                      {visa.serviceChargeLabel || "Quoted after assessment"}
-                    </p>
-                    <p className="mt-1 text-xs text-ink-600">
+                  </dd>
+                </div>
+                <div className="grid gap-1 border-b border-border-subtle py-4 sm:grid-cols-[1fr_1fr] sm:gap-6">
+                  <dt className="font-medium text-navy-950">
+                    {lang === "bn" ? "আমাদের কনসালট্যান্সি ফি" : "Our consultancy fee"}
+                  </dt>
+                  <dd className="sm:text-right">
+                    <span className="font-semibold text-navy-950">
+                      {visa.serviceChargeLabel ||
+                        (lang === "bn" ? "মূল্যায়নের পর জানানো হয়" : "Quoted after assessment")}
+                    </span>
+                    <span className="mt-1 block text-sm text-ink-600">
                       {lang === "bn"
-                        ? "কাজ শুরুর আগে লিখিত ফি এগ্রিমেন্ট প্রদান করা হয়।"
-                        : "Editable indicative demo figure. Written quote provided prior to engagement."}
-                    </p>
-                  </div>
+                        ? "কাজ শুরুর আগে লিখিত ফি এগ্রিমেন্ট দেওয়া হয়।"
+                        : "You get a written quote before we start."}
+                    </span>
+                  </dd>
                 </div>
+              </dl>
+              <p className="mt-4 max-w-prose text-sm leading-relaxed text-ink-600">
+                {lang === "bn"
+                  ? "সরকারি ভিসা ফি ও ইমিগ্রেশন নিয়মাবলি অস্ট্রেলিয়ান সরকার কর্তৃক যেকোনো সময় পরিবর্তিত হতে পারে। চূড়ান্ত সিদ্ধান্ত একমাত্র ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স গ্রহণ করে।"
+                  : "Government visa charges and migration criteria may change at any time without notice. Visa decisions are made solely by the Australian Department of Home Affairs; no visa approval is guaranteed."}
+              </p>
+            </section>
 
-                <div className="flex items-start gap-2.5 rounded-md border border-amber-200 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-amber-950">
-                  <Scale className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" aria-hidden="true" />
-                  <span>
-                    {lang === "bn"
-                      ? "সরকারি ভিসা ফি ও ইমিগ্রেশন নিয়মাবলি অস্ট্রেলিয়ান সরকার কর্তৃক যেকোনো সময় পরিবর্তিত হতে পারে। চূড়ান্ত সিদ্ধান্ত একমাত্র ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স গ্রহণ করে।"
-                      : "Government visa charges and migration criteria may change at any time without notice. Visa decisions are made solely by the Australian Department of Home Affairs; no visa approval is guaranteed."}
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Visa FAQs */}
             {faqs.length > 0 ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-xl">
-                    {lang === "bn" ? "সংশ্লিষ্ট প্রশ্নোত্তর" : "Frequently Asked Questions"}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {faqs.map((faq) => {
-                    const isOpen = openFaqId === faq.id;
-                    const q =
-                      lang === "bn" && faq.questionBn ? faq.questionBn : faq.question;
-                    const a =
-                      lang === "bn" && faq.answerBn ? faq.answerBn : faq.answer;
-
-                    return (
-                      <div
-                        key={faq.id}
-                        className="rounded-md border border-border-subtle bg-ivory-50/60"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                          aria-expanded={isOpen}
-                          className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm font-medium text-navy-900 cursor-pointer"
-                        >
-                          <span>{q}</span>
-                          <ChevronDown
-                            className={`h-4 w-4 shrink-0 text-gold-600 transition-transform ${
-                              isOpen ? "rotate-180" : ""
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
-                        {isOpen ? (
-                          <div className="border-t border-border-subtle/70 px-4 py-3 text-xs leading-relaxed text-ink-700 sm:text-sm">
-                            {a}
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </CardContent>
-              </Card>
+              <section>
+                <h2 className={sectionHeading}>{lang === "bn" ? "সংশ্লিষ্ট প্রশ্ন" : "Common questions"}</h2>
+                <div className="mt-2">
+                  <FaqList faqs={faqs} />
+                </div>
+              </section>
             ) : null}
           </div>
 
           {/* Right Sidebar */}
-          <aside className="space-y-6 lg:col-span-4">
-            <div className="rounded-lg border border-gold-500/30 bg-navy-950 text-white shadow-sm lg:sticky lg:top-24">
-              <div className="p-5 sm:p-6 pb-3">
-                <Badge variant="gold" className="w-fit">
-                  {visa.subclass}
-                </Badge>
-                <h2 className="mt-2 font-serif text-lg font-semibold tracking-tight text-white">
-                  {lang === "bn"
-                    ? "এই ভিসার জন্য যোগ্যতা যাচাই করুন"
-                    : "Start Your Case Assessment"}
+          <aside className="lg:col-span-4">
+            <div className="space-y-8 lg:sticky lg:top-24">
+              <div className="rounded-xl bg-navy-900 p-6 text-white">
+                <h2 className="text-2xl font-semibold leading-tight">
+                  {lang === "bn" ? "এই ভিসা আপনার জন্য কি না জানুন" : "See if this visa fits you"}
                 </h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2 leading-relaxed text-slate-200">
                   {lang === "bn"
-                    ? "অ্যাকাউন্ট তৈরি করে আবেদন শুরু করুন অথবা আমাদের পরামর্শদাতার সাথে কথা বলুন।"
-                    : "Register your client account to begin or book a private consultation to review your eligibility."}
+                    ? "তিনটি ছোট ধাপে প্রাথমিক মূল্যায়ন দেখুন, অথবা পরামর্শদাতার সাথে কথা বলুন।"
+                    : "Get a first assessment in three short steps, or talk it through with a consultant."}
                 </p>
+                <div className="mt-5 space-y-3">
+                  <Link
+                    href="/eligibility"
+                    className={buttonClasses({ variant: "gold", size: "md", className: "w-full" })}
+                  >
+                    {lang === "bn" ? "যোগ্যতা যাচাই করুন" : "Check eligibility"}
+                  </Link>
+                  <Link
+                    href="/book-consultation"
+                    className={buttonClasses({ variant: "outlineDark", size: "md", className: "w-full" })}
+                  >
+                    {lang === "bn" ? "পরামর্শ বুক করুন" : "Book a consultation"}
+                  </Link>
+                </div>
               </div>
-              <div className="space-y-3 px-5 sm:px-6 pb-5 sm:pb-6">
-                <Link
-                  href={`/apply?visa=${visa.slug}`}
-                  className={buttonClasses({
-                    variant: "gold",
-                    size: "lg",
-                    className: "w-full",
-                  })}
-                >
-                  {lang === "bn" ? "এখনই আবেদন করুন" : "Apply Now"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/book-consultation"
-                  className={buttonClasses({
-                    variant: "outlineDark",
-                    size: "lg",
-                    className: "w-full",
-                  })}
-                >
-                  {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
-                </Link>
-              </div>
-            </div>
 
-            {/* Related Visas */}
-            {relatedVisas.length > 0 ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">
-                    {lang === "bn" ? "অন্যান্য ভিসা ক্যাটাগরি" : "Related Visa Pathways"}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {relatedVisas.map((rel) => (
-                    <Link
-                      key={rel.id}
-                      href={`/visas/${rel.slug}`}
-                      className="block rounded-md border border-border-subtle bg-ivory-50 p-3.5 transition-colors hover:border-gold-500"
-                    >
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-600">
-                        {rel.subclass}
-                      </span>
-                      <p className="mt-0.5 text-sm font-semibold text-navy-900">
-                        {lang === "bn" && rel.titleBn ? rel.titleBn : rel.title}
-                      </p>
-                    </Link>
-                  ))}
-                </CardContent>
-              </Card>
-            ) : null}
+              {relatedVisas.length > 0 ? (
+                <div>
+                  <h2 className="text-lg font-semibold text-navy-950">
+                    {lang === "bn" ? "অন্যান্য ভিসা" : "Other visas to compare"}
+                  </h2>
+                  <ul className="mt-2 divide-y divide-border-subtle">
+                    {relatedVisas.map((rel) => (
+                      <li key={rel.id}>
+                        <Link
+                          href={`/visas/${rel.slug}`}
+                          className="group flex items-center gap-4 py-3 text-navy-900"
+                        >
+                          <VisaCode subclass={rel.subclass} />
+                          <span className="font-medium leading-tight group-hover:underline">
+                            {visaDisplayTitle(rel, lang)}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
           </aside>
         </div>
       </div>
@@ -443,7 +280,7 @@ export function VisaDetailClient({
               className: "w-full text-xs",
             })}
           >
-            {lang === "bn" ? "পরামর্শ বুক" : "Book Consultation"}
+            {lang === "bn" ? "পরামর্শ বুক" : "Book a consultation"}
           </Link>
           <Link
             href={`/apply?visa=${visa.slug}`}
@@ -453,7 +290,7 @@ export function VisaDetailClient({
               className: "w-full text-xs",
             })}
           >
-            {lang === "bn" ? "আবেদন করুন" : "Apply Now"}
+            {lang === "bn" ? "আবেদন শুরু করুন" : "Start application"}
           </Link>
         </div>
       </div>

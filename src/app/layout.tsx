@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Noto_Sans_Bengali,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Anek_Bangla, Anek_Latin } from "next/font/google";
 import { siteSettings } from "@/config/site-settings";
 import { getLiveSiteSettings } from "@/lib/site-settings-server";
 import { getCurrentSession, getDashboardPathForRole } from "@/lib/auth";
@@ -16,24 +12,19 @@ import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { MarketingScripts } from "@/components/analytics/MarketingScripts";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+// Anek is one type family drawn across scripts, so English and Bangla pages
+// share the same proportions and weight.
+const anekLatin = Anek_Latin({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  axes: ["wdth"],
+  variable: "--font-latin",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const notoBengali = Noto_Sans_Bengali({
+const anekBangla = Anek_Bangla({
   subsets: ["bengali"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-bengali",
+  axes: ["wdth"],
+  variable: "--font-bangla",
   display: "swap",
 });
 
@@ -90,7 +81,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${playfair.variable} ${notoBengali.variable} h-full antialiased`}
+      className={`${anekLatin.variable} ${anekBangla.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory-50 text-ink-900">
         <SiteSettingsProvider settings={liveSettings}>

@@ -3,40 +3,17 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Briefcase,
-  Check,
-  ChevronDown,
-  ClipboardCheck,
-  Compass,
-  FileCheck2,
-  GraduationCap,
-  HeartHandshake,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  Plane,
-  Scale,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+import { ChevronRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { photos } from "@/config/photos";
 import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { PublicFaqItem, PublicVisaCardItem } from "@/lib/home-data";
-import { Badge } from "@/components/ui/Badge";
+import { formatDocumentStatus } from "@/lib/status-labels";
+import { VISA_PURPOSES, visaDisplayTitle } from "@/lib/visa-purposes";
 import { buttonClasses } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
+import { FaqList } from "@/components/faq/FaqList";
+import { VisaCode } from "@/components/ui/VisaCode";
+import { VisaRow } from "@/components/visas/VisaRow";
 
 interface HomeClientProps {
   visas: PublicVisaCardItem[];
@@ -44,215 +21,153 @@ interface HomeClientProps {
   fromDatabase: boolean;
 }
 
-const CATEGORY_FILTERS = [
-  { key: "ALL", labelEn: "All Pathways", labelBn: "সব ভিসা" },
-  { key: "STUDY", labelEn: "Study", labelBn: "শিক্ষা" },
-  { key: "SKILLED", labelEn: "Skilled PR", labelBn: "দক্ষ অভিবাসন" },
-  { key: "EMPLOYER_SPONSORED", labelEn: "Employer", labelBn: "নিয়োগকর্তা" },
-  { key: "FAMILY", labelEn: "Family", labelBn: "পারিবারিক" },
-  { key: "VISIT", labelEn: "Visitor", labelBn: "ভিজিটর" },
-  { key: "GRADUATE", labelEn: "Graduate", labelBn: "গ্র্যাজুয়েট" },
-] as const;
-
-function getCategoryIcon(category: string) {
-  switch (category) {
-    case "STUDY":
-    case "GRADUATE":
-      return GraduationCap;
-    case "SKILLED":
-      return Compass;
-    case "EMPLOYER_SPONSORED":
-      return Briefcase;
-    case "FAMILY":
-      return Users;
-    default:
-      return Plane;
-  }
-}
-
 const copy = {
   en: {
-    eyebrow: "Independent Private Australian Visa Advisory",
-    heroTitle: "Structured Guidance for Your Australian Visa Pathway",
+    heroTitle: "Your Australian visa, prepared properly.",
     heroSubtitle:
-      "Clear eligibility assessments, disciplined document audits, and transparent case management for students, skilled professionals, employers, and families, without false promises or hidden charges.",
-    ctaEligibility: "Check Eligibility",
-    ctaApply: "Apply Now",
+      "We check your eligibility, audit every document and manage the application with you, in English or Bangla.",
+    ctaEligibility: "Check eligibility",
+    ctaBook: "Book a consultation",
     heroNotice:
-      "Private consultancy, not affiliated with the Australian Government. Visa outcomes are decided solely by the Department of Home Affairs.",
-    briefTitle: "Advisory Standards at a Glance",
-    briefItems: [
-      "10 Australian visa subclasses structured with clear checklists",
-      "Government visa fees separated & confirmed before lodgement",
-      "Written private service fee schedule prior to engagement",
-      "Bilingual English & Bangla client communication",
-    ],
-    visasEyebrow: "Australian Visa Pathways",
-    visasTitle: "Ten Core Visa Subclasses We Advise On",
+      "Private consultancy, not part of the Australian Government. Home Affairs alone decides visas.",
+    finderLabel: "I want to",
+    finderUnsureTitle: "Not sure which one?",
+    finderUnsureDesc: "Answer three short steps",
+    visasTitle: "Ten visas we prepare",
     visasSubtitle:
-      "Explore eligibility criteria, key steps, and document requirements. Official government fees are never estimated arbitrarily and are confirmed directly against Home Affairs schedules.",
-    govtFeeLabel: "Govt. Visa Fee",
-    serviceFeeLabel: "Consultancy Fee",
-    checklistCount: (n: number) => `${n} checklist items`,
-    viewDetails: "Inspect Eligibility & Checklist",
-    hideDetails: "Hide Details",
-    eligibilityHeading: "Key Eligibility Criteria",
-    stepsHeading: "Typical Process Stages",
-    docsHeading: "Core Document Checklist",
-    mandatory: "Mandatory",
-    optional: "If applicable",
-    processEyebrow: "Structured Workflow",
-    processTitle: "How We Prepare Your Application",
+      "Open any visa for its criteria, steps and document list. Government fees are confirmed against the Home Affairs schedule before anything is lodged.",
+    visasAll: "Search all visas",
+    processTitle: "Four checks before your file is lodged",
     processSubtitle:
-      "Every file follows a documented four-stage review so omissions and inconsistencies are caught before lodgement.",
+      "Omissions and contradictions cause most delays. Each stage is there to catch them early.",
     processSteps: [
       {
-        num: "01",
-        title: "Profile & Eligibility Review",
-        desc: "We evaluate age, education, English test scores, occupation, and ties against current Australian visa criteria.",
+        title: "Profile and eligibility",
+        desc: "We compare your age, education, English scores, occupation and ties with current criteria.",
       },
       {
-        num: "02",
-        title: "Pathway & Fee Clarity",
-        desc: "You receive a written roadmap separating official government charges (confirmed before lodgement) from our private advisory fee.",
+        title: "Visa and fees in writing",
+        desc: "You get a written roadmap with government charges and our fee listed separately.",
       },
       {
-        num: "03",
-        title: "Document Audit & Assembly",
-        desc: "We provide a tailored checklist, review every transcript, employment letter, and financial statement for consistency.",
+        title: "Document audit",
+        desc: "We read every transcript, employment letter and bank statement and tell you what to fix.",
       },
       {
-        num: "04",
-        title: "Lodgement & Case Follow-Up",
-        desc: "Your file is lodged cleanly and monitored for biometrics, health examinations, or requests for further information.",
+        title: "Lodgement and follow-up",
+        desc: "We lodge the file and track biometrics, health checks and requests for information.",
       },
     ],
-    whyEyebrow: "Why Clients Work With Us",
-    whyTitle: "Measured, Ethical, Detail-First Advisory",
+    fileTitle: "Student visa (500)",
+    fileCaption: "A sample file, as you would see it in your client portal",
+    fileNote: "The sponsor bank statement covers 4 months. Please upload 6.",
+    fileNoteFrom: "Note from your consultant",
+    feeTitle: "Two fees, never mixed together",
+    feeSubtitle:
+      "The government charge goes to Home Affairs. Our fee is for our work. You see both in writing before you commit to anything.",
+    feeCaption: "Example: Student visa (500)",
+    feeItem: "Item",
+    feePaidTo: "Paid to",
+    feeAmount: "Amount",
+    feeGovt: "Visa application charge",
+    feeGovtTo: "Department of Home Affairs",
+    feeGovtAmount: "Confirmed before lodgement",
+    feeOurs: "Consultancy service",
+    feeOnAssessment: "Quoted after assessment",
     whyItems: [
       {
-        icon: FileCheck2,
-        title: "Document-First Rigor",
-        desc: "Incomplete or contradictory evidence is the most common cause of delays. We audit every supporting record before submission.",
+        title: "We tell you when a case is weak",
+        desc: "If your profile has gaps we explain the risk plainly and suggest realistic next steps. Nobody can guarantee an approval, and we never say we can.",
       },
       {
-        icon: Scale,
-        title: "Honest Risk Assessment",
-        desc: "We never promise guaranteed approvals. If your profile has gaps, we explain the risk plainly and suggest realistic next steps.",
-      },
-      {
-        icon: ShieldCheck,
-        title: "Transparent Fee Separation",
-        desc: "Official Department of Home Affairs fees and our private consultancy charges are clearly itemized, no opaque bundles.",
-      },
-      {
-        icon: HeartHandshake,
-        title: "Bilingual Client Support",
-        desc: "Communicate comfortably in English or Bangla throughout consultations, document gathering, and status updates.",
+        title: "Bangla or English, your choice",
+        desc: "Consultations, document requests and status updates all work in the language you are comfortable with.",
       },
     ],
-    faqEyebrow: "Common Questions",
-    faqTitle: "Straight Answers Before You Start",
-    faqSubtitle:
-      "Clear facts about our private consultancy status, fee structure, and assessment process.",
-    ctaEyebrow: "Book a Private Assessment",
-    ctaTitle: "Ready to Review Your Australian Visa Options?",
+    faqTitle: "Questions people ask first",
+    faqAll: "See all questions",
+    ctaTitle: "Talk it through with a consultant",
     ctaSubtitle:
-      "Create your client account to start an eligibility file, or speak directly with our advisory desk via phone, email, or WhatsApp.",
-    ctaButtonPrimary: "Create Client Account",
-    ctaButtonWhatsapp: "Message on WhatsApp",
+      "Thirty minutes at our office or on a call. Bring your questions and any documents you already have.",
+    ctaWhatsapp: "Message on WhatsApp",
   },
   bn: {
-    eyebrow: "স্বাধীন বেসরকারি অস্ট্রেলিয়ান ভিসা পরামর্শ সেবা",
-    heroTitle: "আপনার অস্ট্রেলিয়ান ভিসা যাত্রায় সুসংগঠিত ও স্বচ্ছ পরামর্শ",
+    heroTitle: "আপনার অস্ট্রেলিয়ান ভিসা, নিখুঁত প্রস্তুতিতে।",
     heroSubtitle:
-      "শিক্ষার্থী, দক্ষ পেশাজীবী, নিয়োগকর্তা ও পরিবারের জন্য নির্ভুল যোগ্যতা যাচাই, ডকুমেন্ট অডিট এবং স্বচ্ছ আবেদন ব্যবস্থাপনা, কোনো অবাস্তব প্রতিশ্রুতি বা গোপন চার্জ ছাড়াই।",
+      "আমরা আপনার যোগ্যতা যাচাই করি, প্রতিটি কাগজ পরীক্ষা করি এবং আবেদন শেষ হওয়া পর্যন্ত পাশে থাকি, বাংলা বা ইংরেজিতে।",
     ctaEligibility: "যোগ্যতা যাচাই করুন",
-    ctaApply: "এখনই আবেদন করুন",
+    ctaBook: "পরামর্শ বুক করুন",
     heroNotice:
-      "বেসরকারি পরামর্শ প্রতিষ্ঠান, অস্ট্রেলিয়ান সরকারের সাথে সম্পৃক্ত নয়। ভিসার চূড়ান্ত সিদ্ধান্ত একমাত্র ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স গ্রহণ করে।",
-    briefTitle: "আমাদের পরামর্শ মানদণ্ড",
-    briefItems: [
-      "১০টি প্রধান অস্ট্রেলিয়ান ভিসা ক্যাটাগরির সুস্পষ্ট চেকলিস্ট",
-      "সরকারি ভিসা ফি আলাদাভাবে ও আবেদনের আগে নিশ্চিত করা হয়",
-      "কাজ শুরুর আগেই লিখিত কনসালট্যান্সি ফি কাঠামো",
-      "ইংরেজি ও বাংলা উভয় ভাষায় সরাসরি পরামর্শ সহায়তা",
-    ],
-    visasEyebrow: "অস্ট্রেলিয়ান ভিসা ক্যাটাগরি",
-    visasTitle: "যে ১০টি প্রধান অস্ট্রেলিয়ান ভিসায় আমরা সহায়তা করি",
+      "বেসরকারি প্রতিষ্ঠান, অস্ট্রেলিয়ান সরকারের অংশ নয়। ভিসার সিদ্ধান্ত একমাত্র হোম অ্যাফেয়ার্স নেয়।",
+    finderLabel: "আমি",
+    finderUnsureTitle: "কোনটি আপনার জন্য?",
+    finderUnsureDesc: "তিনটি ছোট ধাপে জেনে নিন",
+    visasTitle: "যে দশটি ভিসায় আমরা কাজ করি",
     visasSubtitle:
-      "প্রতিটি ভিসার যোগ্যতা, ধাপ এবং প্রয়োজনীয় কাগজপত্রের তালিকা দেখুন। সরকারি ফি মনগড়াভাবে দেখানো হয় না; হোম অ্যাফেয়ার্সের হালনাগাদ তালিকা অনুযায়ী নিশ্চিত করা হয়।",
-    govtFeeLabel: "সরকারি ভিসা ফি",
-    serviceFeeLabel: "কনসালট্যান্সি ফি",
-    checklistCount: (n: number) => `${n}টি ডকুমেন্ট চেকলিস্ট`,
-    viewDetails: "যোগ্যতা ও চেকলিস্ট দেখুন",
-    hideDetails: "বিস্তারিত বন্ধ করুন",
-    eligibilityHeading: "মূল যোগ্যতার শর্তাবলি",
-    stepsHeading: "আবেদনের প্রধান ধাপ",
-    docsHeading: "প্রয়োজনীয় কাগজপত্রের তালিকা",
-    mandatory: "আবশ্যিক",
-    optional: "প্রযোজ্য ক্ষেত্রে",
-    processEyebrow: "সুসংগঠিত কর্মপদ্ধতি",
-    processTitle: "আমাদের ৪ ধাপের আবেদন প্রস্তুতি",
+      "যেকোনো ভিসা খুলে শর্ত, ধাপ ও কাগজপত্রের তালিকা দেখুন। আবেদন জমার আগে হোম অ্যাফেয়ার্সের তালিকা থেকে সরকারি ফি নিশ্চিত করা হয়।",
+    visasAll: "সব ভিসা খুঁজুন",
+    processTitle: "জমা দেওয়ার আগে চার ধাপে যাচাই",
     processSubtitle:
-      "প্রতিটি আবেদন জমা দেওয়ার আগে চারটি সুনির্দিষ্ট ধাপে যাচাই করা হয় যাতে অপ্রয়োজনীয় ভুল এড়ানো যায়।",
+      "বেশিরভাগ বিলম্বের কারণ বাদ পড়া বা অমিল তথ্য। প্রতিটি ধাপের কাজ সেগুলো আগেই ধরা।",
     processSteps: [
       {
-        num: "০১",
-        title: "প্রোফাইল ও যোগ্যতা মূল্যায়ন",
-        desc: "বয়স, শিক্ষাগত যোগ্যতা, ইংরেজি স্কোর ও কর্মঅভিজ্ঞতা বর্তমান ভিসা শর্তের সাথে মিলিয়ে যাচাই করা হয়।",
+        title: "প্রোফাইল ও যোগ্যতা",
+        desc: "বয়স, শিক্ষা, ইংরেজি স্কোর, পেশা ও পারিবারিক বন্ধন বর্তমান শর্তের সাথে মিলিয়ে দেখি।",
       },
       {
-        num: "০২",
-        title: "ভিসা পথ ও ফি স্বচ্ছতা",
-        desc: "সরকারি ফি এবং আমাদের কনসালট্যান্সি ফি আলাদাভাবে উল্লেখ করে লিখিত রোডম্যাপ প্রদান করা হয়।",
+        title: "লিখিত ভিসা পরিকল্পনা ও ফি",
+        desc: "সরকারি ফি ও আমাদের ফি আলাদা করে লেখা একটি রোডম্যাপ পাবেন।",
       },
       {
-        num: "০৩",
-        title: "ডকুমেন্ট অডিট ও ফাইল প্রস্তুতি",
-        desc: "কাস্টমাইজড চেকলিস্ট অনুযায়ী প্রতিটি সনদ, চাকরির প্রমাণ ও ব্যাংক স্টেটমেন্ট নিখুঁতভাবে যাচাই করা হয়।",
+        title: "ডকুমেন্ট অডিট",
+        desc: "প্রতিটি সনদ, চাকরির চিঠি ও ব্যাংক স্টেটমেন্ট পড়ে কী ঠিক করতে হবে জানাই।",
       },
       {
-        num: "০৪",
-        title: "আবেদন দাখিল ও ফলো-আপ",
-        desc: "সঠিকভাবে আবেদন জমা দিয়ে বায়োমেট্রিক্স, মেডিকেল ও অতিরিক্ত তথ্যের অনুরোধ পর্যবেক্ষণ করা হয়।",
+        title: "জমা ও ফলো-আপ",
+        desc: "আবেদন জমা দিয়ে বায়োমেট্রিক্স, মেডিকেল ও অতিরিক্ত তথ্যের অনুরোধ অনুসরণ করি।",
       },
     ],
-    whyEyebrow: "কেন আমাদের সাথে কাজ করবেন",
-    whyTitle: "বাস্তবসম্মত, নৈতিক ও নির্ভুল পরামর্শ",
+    fileTitle: "স্টুডেন্ট ভিসা (৫০০)",
+    fileCaption: "একটি নমুনা ফাইল, ক্লায়েন্ট পোর্টালে যেমন দেখবেন",
+    fileNote: "স্পন্সরের ব্যাংক স্টেটমেন্ট ৪ মাসের। অনুগ্রহ করে ৬ মাসের আপলোড করুন।",
+    fileNoteFrom: "আপনার পরামর্শদাতার নোট",
+    feeTitle: "দুটি ফি, কখনো একসাথে মেশানো নয়",
+    feeSubtitle:
+      "সরকারি ফি যায় হোম অ্যাফেয়ার্সে। আমাদের ফি আমাদের কাজের জন্য। সিদ্ধান্ত নেওয়ার আগেই দুটিই লিখিতভাবে পাবেন।",
+    feeCaption: "উদাহরণ: স্টুডেন্ট ভিসা (৫০০)",
+    feeItem: "খাত",
+    feePaidTo: "যাকে দেবেন",
+    feeAmount: "পরিমাণ",
+    feeGovt: "ভিসা আবেদন ফি",
+    feeGovtTo: "ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্স",
+    feeGovtAmount: "জমার আগে নিশ্চিত করা হয়",
+    feeOurs: "কনসালট্যান্সি সেবা",
+    feeOnAssessment: "মূল্যায়নের পর জানানো হয়",
     whyItems: [
       {
-        icon: FileCheck2,
-        title: "নিখুঁত ডকুমেন্ট যাচাই",
-        desc: "অসম্পূর্ণ বা অসামঞ্জস্যপূর্ণ কাগজপত্রই বিলম্বের প্রধান কারণ। জমা দেওয়ার আগে প্রতিটি নথি আমরা যাচাই করি।",
+        title: "দুর্বলতা থাকলে সরাসরি বলি",
+        desc: "প্রোফাইলে ঘাটতি থাকলে ঝুঁকি স্পষ্ট করে জানাই এবং বাস্তবসম্মত পরবর্তী পদক্ষেপ বলি। ভিসার গ্যারান্টি কেউ দিতে পারে না, আমরাও দিই না।",
       },
       {
-        icon: Scale,
-        title: "সৎ ও বাস্তবসম্মত মূল্যায়ন",
-        desc: "আমরা কখনোই ভিসা অনুমোদনের গ্যারান্টি দিই না। প্রোফাইলে ঘাটতি থাকলে তা স্পষ্টভাবে জানিয়ে সঠিক দিকনির্দেশনা দিই।",
-      },
-      {
-        icon: ShieldCheck,
-        title: "স্বচ্ছ ফি কাঠামো",
-        desc: "ডিপার্টমেন্ট অব হোম অ্যাফেয়ার্সের সরকারি ফি এবং আমাদের সার্ভিস চার্জ সম্পূর্ণ আলাদাভাবে উল্লেখ থাকে।",
-      },
-      {
-        icon: HeartHandshake,
-        title: "বাংলা ও ইংরেজি সহায়তা",
-        desc: "প্রাথমিক পরামর্শ থেকে আবেদন দাখিল পর্যন্ত স্বাচ্ছন্দ্যে বাংলা বা ইংরেজিতে যোগাযোগ করতে পারবেন।",
+        title: "বাংলা বা ইংরেজি, আপনার পছন্দ",
+        desc: "পরামর্শ, কাগজপত্রের অনুরোধ ও আবেদনের অগ্রগতি, সবই আপনার স্বাচ্ছন্দ্যের ভাষায়।",
       },
     ],
-    faqEyebrow: "সাধারণ প্রশ্নোত্তর",
-    faqTitle: "শুরু করার আগে জরুরি কিছু উত্তর",
-    faqSubtitle:
-      "আমাদের বেসরকারি অবস্থান, ফি কাঠামো এবং যোগ্যতা যাচাই প্রক্রিয়া সম্পর্কে স্পষ্ট ধারণা।",
-    ctaEyebrow: "ব্যক্তিগত পরামর্শ বুক করুন",
-    ctaTitle: "আপনার অস্ট্রেলিয়ান ভিসার সম্ভাবনা যাচাই করতে প্রস্তুত?",
+    faqTitle: "শুরুতেই যা সবাই জানতে চান",
+    faqAll: "সব প্রশ্ন দেখুন",
+    ctaTitle: "একজন পরামর্শদাতার সাথে কথা বলুন",
     ctaSubtitle:
-      "যোগ্যতা যাচাই শুরু করতে ক্লায়েন্ট অ্যাকাউন্ট তৈরি করুন অথবা ফোন, ইমেইল কিংবা হোয়াটসঅ্যাপে আমাদের ডেস্কে যোগাযোগ করুন।",
-    ctaButtonPrimary: "ক্লায়েন্ট অ্যাকাউন্ট তৈরি করুন",
-    ctaButtonWhatsapp: "হোয়াটসঅ্যাপে মেসেজ দিন",
+      "আমাদের অফিসে বা কলে ত্রিশ মিনিট। আপনার প্রশ্ন ও হাতে থাকা কাগজপত্র নিয়ে আসুন।",
+    ctaWhatsapp: "হোয়াটসঅ্যাপে মেসেজ দিন",
   },
+};
+
+const SAMPLE_STATUSES = ["APPROVED", "APPROVED", "PENDING", "APPROVED", "PENDING", "REJECTED"];
+
+const statusStyles: Record<string, string> = {
+  APPROVED: "bg-emerald-100 text-emerald-900",
+  PENDING: "bg-gold-100 text-gold-600",
+  REJECTED: "bg-red-100 text-red-800",
 };
 
 export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
@@ -260,656 +175,396 @@ export function HomeClient({ visas, faqs, fromDatabase }: HomeClientProps) {
   const { lang } = useLanguage();
   const t = copy[lang];
 
-  const [selectedCategory, setSelectedCategory] = React.useState<string>("ALL");
-  const [expandedSlug, setExpandedSlug] = React.useState<string | null>(null);
-  const [openFaqId, setOpenFaqId] = React.useState<string | null>(
-    faqs[0]?.id ?? null
-  );
+  const [purposeKey, setPurposeKey] = React.useState(VISA_PURPOSES[0].key);
 
-  const filteredVisas = React.useMemo(() => {
-    if (selectedCategory === "ALL") return visas;
-    return visas.filter((v) => v.category === selectedCategory);
-  }, [selectedCategory, visas]);
+  const purpose = VISA_PURPOSES.find((p) => p.key === purposeKey) ?? VISA_PURPOSES[0];
+  const matches = visas.filter((v) => purpose.categories.includes(v.category));
+  const studentVisa = visas.find((v) => v.slug === "student-visa-500") ?? visas[0];
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* =====================================================================
-          HERO SECTION (FULL-BLEED AUSTRALIA PHOTOGRAPHY + MOTION)
-      ====================================================================== */}
-      <section className="relative overflow-hidden bg-navy-950 text-white">
-        {/* Iconic Sydney Harbour & Opera House golden-hour background */}
-        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+      {/* Hero: the headline sits in the open sky above Sydney Harbour */}
+      <section className="relative bg-sky">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 top-[44rem] bg-(--harbour) sm:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-sky-mask absolute inset-x-0 top-[21rem] h-[26rem] overflow-hidden sm:bottom-0 sm:top-[10rem] sm:h-auto lg:top-20"
+        >
           <Image
-            src="/images/australia-hero.jpg"
-            alt="Sydney Harbour, Opera House, and Australian skyline at golden hour"
+            src={photos.harbourFerry.src}
+            alt=""
             fill
             priority
-            sizes="100vw"
-            quality={85}
-            className="object-cover object-center animate-ken-burns"
+            sizes="(max-width: 640px) 624px, 100vw"
+            className="hero-photo object-cover object-[4%_0%] sm:object-top"
           />
-          {/* Directional editorial scrim for crisp text legibility while showing Australia */}
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-950/75 to-navy-950/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-transparent to-navy-950/30" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left content */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="animate-hero-up inline-flex items-center gap-2 rounded-sm border border-gold-400/45 bg-navy-950/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-gold-400 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold-400 animate-pulse" />
-                {t.eyebrow}
-              </div>
-
-              <div className="space-y-4">
-                <h1 className="animate-hero-up animate-hero-delay-1 font-serif text-3xl font-semibold leading-[1.15] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-[3.4rem]">
-                  {t.heroTitle}
-                </h1>
-                <div
-                  aria-hidden="true"
-                  className="animate-line-expand h-0.5 w-24 bg-gold-400"
-                />
-              </div>
-
-              <p className="animate-hero-up animate-hero-delay-2 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-                {t.heroSubtitle}
-              </p>
-
-              <div className="animate-hero-up animate-hero-delay-3 flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-                <Link
-                  href="/eligibility"
-                  className={buttonClasses({
-                    variant: "gold",
-                    size: "lg",
-                    className:
-                      "group w-full sm:w-auto animate-gold-pulse shadow-lg",
-                  })}
-                >
-                  {t.ctaEligibility}
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-                <Link
-                  href="/apply"
-                  className={buttonClasses({
-                    variant: "outlineDark",
-                    size: "lg",
-                    className:
-                      "w-full sm:w-auto bg-navy-950/50 backdrop-blur-sm hover:bg-white/15",
-                  })}
-                >
-                  {t.ctaApply}
-                </Link>
-              </div>
-
-              <p className="animate-hero-up animate-hero-delay-4 max-w-xl border-l-2 border-gold-400/80 pl-3.5 text-xs leading-relaxed text-slate-200/95">
-                {t.heroNotice}
-              </p>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl pt-10 sm:pt-12">
+            <h1
+              className={`text-[2.75rem] font-semibold leading-[0.98] tracking-tight text-navy-950 ${lang === "bn" ? "sm:text-[3.5rem]" : "sm:text-6xl lg:text-7xl"}`}
+            >
+              {t.heroTitle}
+            </h1>
+            <p className="mt-4 max-w-xl text-lg leading-snug text-navy-950 sm:text-xl">
+              {t.heroSubtitle}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/eligibility" className={buttonClasses({ variant: "gold", size: "lg" })}>
+                {t.ctaEligibility}
+              </Link>
+              <Link
+                href="/book-consultation"
+                className={buttonClasses({ variant: "secondary", size: "lg" })}
+              >
+                {t.ctaBook}
+              </Link>
             </div>
+          </div>
 
-            {/* Right advisory summary panel */}
-            <div className="animate-hero-up animate-hero-delay-3 lg:col-span-5">
-              <div className="rounded-xl border border-white/20 bg-navy-950/75 p-6 shadow-2xl backdrop-blur-md sm:p-7 lg:animate-float-gentle">
-                <div className="flex items-center justify-between border-b border-white/15 pb-4">
-                  <h2 className="font-serif text-lg font-semibold text-white">
-                    {t.briefTitle}
-                  </h2>
-                  <ClipboardCheck
-                    className="h-5 w-5 shrink-0 text-gold-400"
-                    aria-hidden="true"
-                  />
-                </div>
-                <ul className="mt-5 space-y-3.5">
-                  {t.briefItems.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-slate-100"
+          {/* Visa finder */}
+          <div className="pb-8 pt-64 sm:pt-72">
+            <div className="rounded-xl bg-white p-5 shadow-[0_24px_60px_-20px_rgba(6,38,47,0.55)] sm:p-6">
+              <div
+                role="group"
+                aria-label={lang === "bn" ? "আপনার লক্ষ্য" : "What you want to do"}
+                className="flex flex-wrap items-center gap-2"
+              >
+                <span className="mr-1 w-full text-lg font-semibold text-navy-950 sm:w-auto">
+                  {t.finderLabel}
+                </span>
+                {VISA_PURPOSES.map((p) => {
+                  const active = p.key === purpose.key;
+                  return (
+                    <button
+                      key={p.key}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setPurposeKey(p.key)}
+                      className={[
+                        "h-11 cursor-pointer rounded-full px-4 text-base font-medium transition-colors",
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900",
+                        active
+                          ? "bg-navy-900 text-white"
+                          : "bg-ivory-100 text-navy-900 hover:bg-navy-900/15",
+                      ].join(" ")}
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/25 text-gold-400">
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-white/15 pt-5 text-center">
-                  <div className="rounded-lg border border-white/10 bg-navy-900/75 p-3">
-                    <p className="font-serif text-2xl font-semibold text-gold-400">
-                      <AnimatedCounter target={visas.length} />
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-200">
-                      {lang === "bn" ? "ভিসা সাবক্লাস" : "Visa Subclasses"}
-                    </p>
-                  </div>
-                  <div className="rounded-lg border border-white/10 bg-navy-900/75 p-3">
-                    <p className="font-serif text-2xl font-semibold text-gold-400">
-                      EN / বাংলা
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-200">
-                      {lang === "bn" ? "দ্বিভাষিক পরামর্শ" : "Bilingual Desk"}
-                    </p>
-                  </div>
-                </div>
+                      {p.goal[lang]}
+                    </button>
+                  );
+                })}
               </div>
+
+              <ul className="mt-4 grid gap-x-6 border-t border-border-subtle pt-2 sm:grid-cols-2 lg:grid-cols-4 lg:pt-4">
+                {matches.map((visa) => (
+                  <li key={visa.id}>
+                    <Link
+                      href={`/visas/${visa.slug}`}
+                      className="group flex h-full min-h-16 items-center gap-3 rounded-md py-2 text-navy-900 focus-visible:outline-2 focus-visible:outline-navy-900"
+                    >
+                      <VisaCode subclass={visa.subclass} />
+                      <span className="text-base font-medium leading-tight group-hover:underline">
+                        {visaDisplayTitle(visa, lang)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/eligibility"
+                    className="group flex h-full min-h-16 items-center justify-between gap-2 rounded-md py-2 focus-visible:outline-2 focus-visible:outline-navy-900"
+                  >
+                    <span className="leading-tight">
+                      <span className="block font-medium text-navy-900 group-hover:underline">
+                        {t.finderUnsureTitle}
+                      </span>
+                      <span className="text-sm text-ink-600">{t.finderUnsureDesc}</span>
+                    </span>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-navy-700" aria-hidden="true" />
+                  </Link>
+                </li>
+              </ul>
             </div>
+            <p className="mx-auto mt-4 w-fit rounded-full bg-navy-950/75 px-4 py-1.5 text-center text-sm text-white">
+              {t.heroNotice}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          VISA CATEGORIES SECTION (LOADED FROM DATABASE)
-      ====================================================================== */}
+      {/* Every visa, grouped by purpose */}
       <section
         id="visas"
         data-source={fromDatabase ? "database" : "fallback"}
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
+        className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
       >
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">
-            {t.visasEyebrow}
-          </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl lg:text-4xl">
-            {t.visasTitle}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
-            {t.visasSubtitle}
-          </p>
-        </div>
-
-        {/* Category Filter Pills */}
-        <div
-          role="tablist"
-          aria-label="Filter visa subclasses by category"
-          className="mt-7 flex flex-wrap gap-2"
-        >
-          {CATEGORY_FILTERS.map((cat) => {
-            const active = selectedCategory === cat.key;
-            return (
-              <button
-                key={cat.key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedCategory(cat.key)}
-                className={[
-                  "rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm",
-                  active
-                    ? "border-navy-900 bg-navy-900 text-white"
-                    : "border-border-subtle bg-white text-ink-700 hover:border-navy-900/40 hover:text-navy-900",
-                ].join(" ")}
-              >
-                {lang === "bn" ? cat.labelBn : cat.labelEn}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Visa Cards Grid */}
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {filteredVisas.map((visa, idx) => {
-            const Icon = getCategoryIcon(visa.category);
-            const isExpanded = expandedSlug === visa.slug;
-            const title =
-              lang === "bn" && visa.titleBn ? visa.titleBn : visa.title;
-            const desc =
-              lang === "bn" && visa.shortDescriptionBn
-                ? visa.shortDescriptionBn
-                : visa.shortDescription;
-
-            return (
-              <Reveal key={visa.id} delayMs={(idx % 4) * 70}>
-              <Card
-                className="card-interactive flex h-full flex-col justify-between"
-              >
-                <div>
-                  <CardHeader>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="navy">{visa.subclass}</Badge>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-600">
-                        <Icon
-                          className="h-3.5 w-3.5 text-gold-600"
-                          aria-hidden="true"
-                        />
-                        {t.checklistCount(visa.documents.length)}
-                      </span>
-                    </div>
-                    <CardTitle className="mt-3 text-xl">{title}</CardTitle>
-                    <CardDescription className="mt-1.5">{desc}</CardDescription>
-                  </CardHeader>
-
-                  <CardContent className="space-y-4">
-                    {/* Fee transparency row */}
-                    <div className="grid grid-cols-1 gap-2.5 rounded-md border border-border-subtle bg-ivory-50 p-3.5 text-xs sm:grid-cols-2">
-                      <div>
-                        <p className="font-semibold uppercase tracking-wider text-ink-600">
-                          {t.govtFeeLabel}
-                        </p>
-                        <p className="mt-1 font-medium text-navy-900">
-                          {visa.governmentFeeNote}
-                        </p>
-                      </div>
-                      <div className="sm:border-l sm:border-border-subtle sm:pl-3">
-                        <div className="flex items-center gap-1.5">
-                          <p className="font-semibold uppercase tracking-wider text-ink-600">
-                            {t.serviceFeeLabel}
-                          </p>
-                          {visa.isServiceChargeDemo ? (
-                            <Badge variant="demo" className="px-1.5 py-0 text-[10px]">
-                              DEMO
-                            </Badge>
-                          ) : null}
-                        </div>
-                        <p className="mt-1 font-semibold text-navy-900">
-                          {visa.serviceChargeLabel || "Upon assessment"}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Expandable details panel (eligibility, steps, checklist) */}
-                    {isExpanded ? (
-                      <div className="space-y-4 border-t border-border-subtle pt-4 text-sm">
-                        <div>
-                          <h4 className="font-semibold text-navy-900">
-                            {t.eligibilityHeading}
-                          </h4>
-                          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-700">
-                            {visa.eligibility.map((item, idx) => (
-                              <li key={idx} className="flex items-start gap-2">
-                                <Check
-                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-600"
-                                  aria-hidden="true"
-                                />
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div>
-                          <h4 className="font-semibold text-navy-900">
-                            {t.stepsHeading}
-                          </h4>
-                          <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-700">
-                            {visa.processSteps.map((st) => (
-                              <li key={st.step} className="flex items-start gap-2">
-                                <span className="font-semibold text-gold-600">
-                                  {st.step}.
-                                </span>
-                                <span>
-                                  <strong className="text-navy-900">
-                                    {st.title}:
-                                  </strong>{" "}
-                                  {st.description}
-                                </span>
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
-
-                        <div>
-                          <h4 className="font-semibold text-navy-900">
-                            {t.docsHeading}
-                          </h4>
-                          <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink-700">
-                            {visa.documents.map((doc, idx) => (
-                              <li
-                                key={idx}
-                                className="flex items-start justify-between gap-2 rounded border border-border-subtle/70 bg-ivory-50/70 px-2.5 py-1.5"
-                              >
-                                <span>
-                                  <strong className="text-navy-900">
-                                    {doc.name}
-                                  </strong>
-                                  {doc.description ? `, ${doc.description}` : ""}
-                                </span>
-                                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-gold-600">
-                                  {doc.isMandatory ? t.mandatory : t.optional}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    ) : null}
-                  </CardContent>
-                </div>
-
-                <CardFooter className="flex-wrap">
-                  <Link
-                    href={`/visas/${visa.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 hover:text-gold-600 transition-colors sm:text-sm"
-                  >
-                    {lang === "bn" ? "বিস্তারিত দেখুন" : "View Visa Details"}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedSlug(isExpanded ? null : visa.slug)
-                      }
-                      aria-expanded={isExpanded}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-ink-600 hover:text-navy-900 transition-colors cursor-pointer"
-                    >
-                      {isExpanded ? t.hideDetails : lang === "bn" ? "চেকলিস্ট" : "Quick Preview"}
-                      <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform ${
-                          isExpanded ? "rotate-180" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    <Link
-                      href={`/apply?visa=${visa.slug}`}
-                      className={buttonClasses({ variant: "secondary", size: "sm" })}
-                    >
-                      {t.ctaApply}
-                    </Link>
-                  </div>
-                </CardFooter>
-              </Card>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 text-center">
-          <Link
-            href="/visas"
-            className={buttonClasses({ variant: "primary", size: "md" })}
-          >
-            {lang === "bn" ? "সব ভিসা খুঁজুন ও ফিল্টার করুন" : "Explore & Filter All Visa Pathways"}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">
+              {t.visasTitle}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-600 sm:text-lg">
+              {t.visasSubtitle}
+            </p>
+          </div>
+          <Link href="/visas" className={buttonClasses({ variant: "secondary", size: "md" })}>
+            {t.visasAll}
           </Link>
         </div>
-      </section>
 
-      {/* =====================================================================
-          PROCESS STEPS SECTION
-      ====================================================================== */}
-      <section
-        id="process"
-        className="border-y border-border-subtle bg-white py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">
-              {t.processEyebrow}
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl lg:text-4xl">
-              {t.processTitle}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
-              {t.processSubtitle}
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.processSteps.map((step, idx) => (
-              <Reveal key={step.num} delayMs={idx * 90}>
-                <div className="card-interactive relative h-full rounded-lg border border-border-subtle bg-ivory-50 p-6">
-                  <span className="font-serif text-3xl font-semibold text-gold-500">
-                    {step.num}
-                  </span>
-                  <h3 className="mt-3 font-serif text-lg font-semibold text-navy-900">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                    {step.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          WHY CHOOSE US + MELBOURNE EDITORIAL BANNER
-      ====================================================================== */}
-      <section
-        id="why-us"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
-      >
-        <Reveal>
-          <div className="relative mb-12 overflow-hidden rounded-xl border border-border-subtle bg-navy-950 shadow-md">
-            <div className="grid items-center lg:grid-cols-12">
-              <div className="relative h-56 w-full overflow-hidden sm:h-72 lg:col-span-6 lg:h-80">
-                <Image
-                  src="/images/melbourne-city.jpg"
-                  alt="Melbourne city skyline and Yarra River waterfront in Australia"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-              <div className="space-y-4 p-6 text-white sm:p-10 lg:col-span-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-                  {t.whyEyebrow}
-                </p>
-                <h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-                  {t.whyTitle}
-                </h2>
-                <p className="text-sm leading-relaxed text-slate-300">
-                  {lang === "bn"
-                    ? "সিডনি, মেলবোর্ন, ব্রিসবেন কিংবা পার্থ, অস্ট্রেলিয়ার যেকোনো শহরে পড়াশোনা, দক্ষ ক্যারিয়ার বা পারিবারিক পুনর্মিলনের পরিকল্পনায় আমরা প্রতিটি কাগজপত্র নিখুঁতভাবে যাচাই করি।"
-                    : "Whether you are planning university study, skilled migration, employer sponsorship, or family reunification in Sydney, Melbourne, Brisbane, or regional Australia, every file receives methodical pre-lodgement review."}
-                </p>
-                <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4 text-center">
-                  <div>
-                    <p className="font-serif text-2xl font-semibold text-gold-400">
-                      <AnimatedCounter target={10} />
-                    </p>
-                    <p className="text-[11px] text-slate-300">
-                      {lang === "bn" ? "ভিসা পথ" : "Visa Pathways"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-serif text-2xl font-semibold text-gold-400">
-                      <AnimatedCounter target={4} />
-                    </p>
-                    <p className="text-[11px] text-slate-300">
-                      {lang === "bn" ? "ধাপে অডিট" : "Stage Audit"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-serif text-2xl font-semibold text-gold-400">
-                      <AnimatedCounter target={100} suffix="%" />
-                    </p>
-                    <p className="text-[11px] text-slate-300">
-                      {lang === "bn" ? "স্বচ্ছ ফি" : "Fee Clarity"}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-6 sm:grid-cols-2">
-          {t.whyItems.map((item, idx) => {
-            const Icon = item.icon;
+        <div className="mt-12 space-y-14 sm:mt-16 sm:space-y-20">
+          {VISA_PURPOSES.map((group) => {
+            const groupVisas = visas.filter((v) => group.categories.includes(v.category));
+            if (groupVisas.length === 0) return null;
             return (
-              <Reveal key={item.title} delayMs={idx * 85}>
-                <Card className="card-interactive h-full">
-                  <CardHeader className="pb-2">
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-navy-900 text-gold-400">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+              <div key={group.key} className="grid gap-x-12 gap-y-4 lg:grid-cols-12">
+                <div className="lg:col-span-4">
+                  <div className="lg:sticky lg:top-24">
+                    <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-sky lg:aspect-[4/3]">
+                      <Image
+                        src={group.photo.src}
+                        alt={group.photo.alt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 400px"
+                        className="object-cover"
+                        style={{ objectPosition: group.photo.position }}
+                      />
                     </div>
-                    <CardTitle>{item.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm leading-relaxed text-ink-600">
-                      {item.desc}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Reveal>
+                    <h3 className="mt-4 text-2xl font-semibold leading-tight text-navy-950">
+                      {group.heading[lang]}
+                    </h3>
+                    <p className="mt-1 text-ink-600">{group.note[lang]}</p>
+                  </div>
+                </div>
+                <ul className="lg:col-span-8 lg:-mt-6">
+                  {groupVisas.map((visa) => (
+                    <VisaRow key={visa.id} visa={visa} />
+                  ))}
+                </ul>
+              </div>
             );
           })}
         </div>
       </section>
 
-      {/* =====================================================================
-          FAQ PREVIEW SECTION
-      ====================================================================== */}
-      <section
-        id="faq"
-        className="border-t border-border-subtle bg-ivory-100/70 py-14 sm:py-20"
-      >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-gold-600">
-              {t.faqEyebrow}
+      {/* Process, shown next to the client's own view of a file */}
+      <section id="process" className="bg-navy-900 text-white">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-6">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">{t.processTitle}</h2>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
+              {t.processSubtitle}
             </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl lg:text-4xl">
+            <ol className="mt-10">
+              {t.processSteps.map((step, idx) => (
+                <li
+                  key={step.title}
+                  className="relative grid grid-cols-[2.75rem_1fr] gap-4 pb-8 last:pb-0"
+                >
+                  {idx < t.processSteps.length - 1 ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-[1.3125rem] top-11 w-0.5 bg-white/20"
+                    />
+                  ) : null}
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-500 text-xl font-bold text-navy-950"
+                  >
+                    {(idx + 1).toLocaleString(lang === "bn" ? "bn-BD" : "en")}
+                  </span>
+                  <div className="pt-1.5">
+                    <h3 className="text-xl font-semibold leading-snug">{step.title}</h3>
+                    <p className="mt-1 max-w-md leading-relaxed text-slate-200">{step.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <figure className="self-center lg:col-span-6 lg:pl-6">
+            <div className="rounded-xl bg-white p-5 text-ink-900 sm:p-7">
+              <p className="text-xl font-semibold text-navy-950">{t.fileTitle}</p>
+              <ul className="mt-3 divide-y divide-border-subtle">
+                {studentVisa?.documents.slice(0, SAMPLE_STATUSES.length).map((doc, idx) => {
+                  const status = SAMPLE_STATUSES[idx];
+                  return (
+                    <li key={doc.name} className="py-3">
+                      <div className="flex items-start justify-between gap-4">
+                        <span className="font-medium leading-snug text-navy-950">{doc.name}</span>
+                        <span
+                          className={`shrink-0 rounded px-2 py-0.5 text-sm font-medium ${statusStyles[status]}`}
+                        >
+                          {formatDocumentStatus(status, lang)}
+                        </span>
+                      </div>
+                      {status === "REJECTED" ? (
+                        <p className="mt-2 rounded-md bg-ivory-100 px-3 py-2 text-sm leading-relaxed text-ink-700">
+                          <span className="font-semibold text-navy-950">{t.fileNoteFrom}:</span>{" "}
+                          {t.fileNote}
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <figcaption className="mt-3 text-sm text-slate-200">{t.fileCaption}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Fees and how we work */}
+      <section id="why-us" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-5xl">
+              {t.feeTitle}
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-600 sm:text-lg">
+              {t.feeSubtitle}
+            </p>
+            <table className="mt-8 w-full text-left">
+              <caption className="pb-3 text-left font-semibold text-navy-950">
+                {t.feeCaption}
+              </caption>
+              <thead className="text-sm text-ink-600">
+                <tr className="border-b-2 border-navy-900">
+                  <th scope="col" className="py-2 pr-4 font-medium">{t.feeItem}</th>
+                  <th scope="col" className="hidden py-2 pr-4 font-medium sm:table-cell">
+                    {t.feePaidTo}
+                  </th>
+                  <th scope="col" className="py-2 text-right font-medium">{t.feeAmount}</th>
+                </tr>
+              </thead>
+              <tbody className="align-top text-navy-950">
+                <tr className="border-b border-border-subtle">
+                  <th scope="row" className="py-4 pr-4 font-medium">
+                    {t.feeGovt}
+                    <span className="block text-sm font-normal text-ink-600 sm:hidden">
+                      {t.feeGovtTo}
+                    </span>
+                  </th>
+                  <td className="hidden py-4 pr-4 text-ink-700 sm:table-cell">{t.feeGovtTo}</td>
+                  <td className="py-4 text-right font-semibold">{t.feeGovtAmount}</td>
+                </tr>
+                <tr className="border-b border-border-subtle">
+                  <th scope="row" className="py-4 pr-4 font-medium">
+                    {t.feeOurs}
+                    <span className="block text-sm font-normal text-ink-600 sm:hidden">
+                      {lang === "bn" ? siteSettings.agencyNameBn : siteSettings.agencyName}
+                    </span>
+                  </th>
+                  <td className="hidden py-4 pr-4 text-ink-700 sm:table-cell">
+                    {lang === "bn" ? siteSettings.agencyNameBn : siteSettings.agencyName}
+                  </td>
+                  <td className="py-4 text-right font-semibold">
+                    {studentVisa?.serviceChargeLabel || t.feeOnAssessment}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sky lg:col-span-5 lg:aspect-[4/5]">
+            <Image
+              src={photos.consultation.src}
+              alt={photos.consultation.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 500px"
+              className="object-cover"
+              style={{ objectPosition: photos.consultation.position }}
+            />
+          </div>
+        </div>
+
+        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:gap-14">
+          {t.whyItems.map((item) => (
+            <div key={item.title}>
+              <h3 className="text-2xl font-semibold leading-tight text-navy-950">{item.title}</h3>
+              <p className="mt-2 max-w-prose leading-relaxed text-ink-600">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="border-t border-border-subtle bg-white">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-4">
+            <h2 className="text-3xl font-semibold tracking-tight text-navy-950 sm:text-4xl">
               {t.faqTitle}
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-ink-600 sm:text-base">
-              {t.faqSubtitle}
-            </p>
-          </div>
-
-          <div className="mt-9 space-y-3">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaqId === faq.id;
-              const q =
-                lang === "bn" && faq.questionBn ? faq.questionBn : faq.question;
-              const a =
-                lang === "bn" && faq.answerBn ? faq.answerBn : faq.answer;
-
-              return (
-                <Reveal key={faq.id} delayMs={idx * 65}>
-                  <div className="card-interactive rounded-lg border border-border-subtle bg-white">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
-                    >
-                      <span className="font-medium text-navy-900 text-sm sm:text-base">
-                        {q}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-gold-600 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {isOpen ? (
-                      <div className="border-t border-border-subtle/70 px-5 py-4 text-sm leading-relaxed text-ink-600">
-                        {a}
-                      </div>
-                    ) : null}
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <div className="mt-8 text-center">
             <Link
               href="/faq"
-              className={buttonClasses({ variant: "secondary", size: "md" })}
+              className={buttonClasses({ variant: "secondary", size: "md", className: "mt-6" })}
             >
-              {lang === "bn" ? "সব প্রশ্নোত্তর দেখুন" : "View All FAQs"}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              {t.faqAll}
             </Link>
+          </div>
+          <div className="lg:col-span-8 lg:-mt-4">
+            <FaqList faqs={faqs} />
           </div>
         </div>
       </section>
 
-      {/* =====================================================================
-          CONSULTATION CTA SECTION
-      ====================================================================== */}
-      <section id="consultation" className="bg-navy-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <Reveal>
-          <div className="grid items-center gap-8 rounded-xl border border-gold-500/30 bg-navy-950/75 p-6 shadow-xl sm:p-10 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-                {t.ctaEyebrow}
-              </p>
-              <h2 className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                {t.ctaTitle}
-              </h2>
-              <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-                {t.ctaSubtitle}
-              </p>
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-                <Link
-                  href="/book-consultation"
-                  className={buttonClasses({
-                    variant: "gold",
-                    size: "lg",
-                    className: "w-full sm:w-auto",
-                  })}
-                >
-                  {lang === "bn" ? "পরামর্শ বুক করুন" : "Book Consultation"}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/eligibility"
-                  className={buttonClasses({
-                    variant: "outlineDark",
-                    size: "lg",
-                    className: "w-full sm:w-auto",
-                  })}
-                >
-                  {t.ctaEligibility}
-                </Link>
-                <a
-                  href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappDefaultMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClasses({
-                    variant: "outlineDark",
-                    size: "lg",
-                    className: "w-full sm:w-auto",
-                  })}
-                >
-                  <MessageCircle className="h-4 w-4 text-gold-400" aria-hidden="true" />
-                  {t.ctaButtonWhatsapp}
-                </a>
-              </div>
+      {/* Consultation */}
+      <section id="consultation" className="relative overflow-hidden bg-navy-950 text-white">
+        <Image
+          src={photos.operaDusk.src}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+          style={{ objectPosition: photos.operaDusk.position }}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-navy-950/70 lg:bg-transparent lg:bg-linear-to-r lg:from-navy-950/85 lg:from-30% lg:to-navy-950/10"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">{t.ctaTitle}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-slate-100">{t.ctaSubtitle}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/book-consultation"
+                className={buttonClasses({ variant: "gold", size: "lg" })}
+              >
+                {t.ctaBook}
+              </Link>
+              <a
+                href={`https://wa.me/${siteSettings.whatsappNumber}?text=${encodeURIComponent(siteSettings.whatsappDefaultMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonClasses({ variant: "outlineDark", size: "lg" })}
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {t.ctaWhatsapp}
+              </a>
             </div>
-
-            <div className="lg:col-span-5 space-y-3 rounded-lg border border-white/10 bg-navy-900/80 p-5 text-sm">
-              <div className="flex items-center gap-3">
+            <ul className="mt-10 space-y-3">
+              <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
-                <a
-                  href={siteSettings.phoneHref}
-                  className="text-slate-100 hover:text-gold-400 transition-colors"
-                >
+                <a href={siteSettings.phoneHref} className="hover:underline">
                   {siteSettings.phone}
                 </a>
-              </div>
-              <div className="flex items-center gap-3">
+              </li>
+              <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
-                <a
-                  href={`mailto:${siteSettings.email}`}
-                  className="break-all text-slate-100 hover:text-gold-400 transition-colors"
-                >
+                <a href={`mailto:${siteSettings.email}`} className="break-all hover:underline">
                   {siteSettings.email}
                 </a>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-400"
-                  aria-hidden="true"
-                />
-                <span className="text-slate-200">
-                  {lang === "bn" ? siteSettings.addressBn : siteSettings.address}
-                </span>
-              </div>
-            </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-gold-400" aria-hidden="true" />
+                {lang === "bn" ? siteSettings.addressBn : siteSettings.address}
+              </li>
+            </ul>
           </div>
-          </Reveal>
         </div>
       </section>
     </div>

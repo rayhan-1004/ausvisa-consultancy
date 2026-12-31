@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { trackLeadSubmit } from "@/lib/analytics";
 import {
   CheckCircle2,
@@ -12,6 +13,8 @@ import {
   Send,
 } from "lucide-react";
 import { useSiteSettings } from "@/components/settings/SiteSettingsProvider";
+import { photos } from "@/config/photos";
+import { PageHero } from "@/components/ui/PageHero";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -42,6 +45,12 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
   const [error, setError] = React.useState<string | null>(null);
   const [success, setSuccess] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const successRef = React.useRef<HTMLDivElement>(null);
+
+  // The confirmation sits above the form, so bring it into view after submitting.
+  React.useEffect(() => {
+    if (success) successRef.current?.scrollIntoView({ block: "center" });
+  }, [success]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -87,23 +96,13 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
   return (
     <div className="w-full overflow-x-clip">
       {/* Header */}
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-400">
-            {lang === "bn" ? "পরামর্শ ও যোগাযোগ" : "Book a Private Consultation"}
-          </p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            {lang === "bn"
-              ? "আমাদের অস্ট্রেলিয়ান ভিসা ডেস্কে যোগাযোগ করুন"
-              : "Contact Our Advisory Desk"}
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            {lang === "bn"
+      <PageHero
+        photo={photos.consultation}
+        title={lang === "bn" ? "আমাদের অস্ট্রেলিয়ান ভিসা ডেস্কে যোগাযোগ করুন" : "Talk to our visa desk"}
+        intro={lang === "bn"
               ? "আপনার ভিসা পরিকল্পনা সম্পর্কে নিচের ফর্মটি পূরণ করুন অথবা ফোন, ইমেইল কিংবা হোয়াটসঅ্যাপের মাধ্যমে সরাসরি যোগাযোগ করুন।"
-              : "Share your target Australian visa pathway and questions below. Our private advisory team responds during office hours with clear next steps."}
-          </p>
-        </div>
-      </section>
+              : "Tell us which visa you have in mind and what you want to know. We reply during office hours with clear next steps."}
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-10 pb-24 sm:px-6 sm:py-14 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
@@ -112,7 +111,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
             <Card>
               <CardHeader>
                 <CardTitle className="text-xl">
-                  {lang === "bn" ? "পরামর্শের অনুরোধ পাঠান" : "Send an Inquiry"}
+                  {lang === "bn" ? "পরামর্শের অনুরোধ পাঠান" : "Send a message"}
                 </CardTitle>
                 <CardDescription>
                   {lang === "bn"
@@ -123,6 +122,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
               <CardContent>
                 {success ? (
                   <div
+                    ref={successRef}
                     role="status"
                     className="rounded-lg border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-950"
                   >
@@ -216,7 +216,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
                         name="visaTypeId"
                         value={visaTypeId}
                         onChange={(e) => setVisaTypeId(e.target.value)}
-                        className="block h-11 w-full rounded-md border border-border-subtle bg-white px-3 text-sm text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                        className="block h-12 w-full rounded-lg border border-navy-900/25 bg-white px-3 text-base text-ink-900 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                       >
                         <option value="">
                           {lang === "bn"
@@ -254,7 +254,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
                       }
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="block w-full rounded-md border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-ink-900 placeholder:text-ink-600/60 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
+                      className="block w-full rounded-lg border border-navy-900/25 bg-white px-3.5 py-2.5 text-base text-ink-900 placeholder:text-ink-600/80 focus:border-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-900/20"
                     />
                   </div>
 
@@ -269,22 +269,22 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
                     {isSubmitting
                       ? lang === "bn"
                         ? "পাঠানো হচ্ছে..."
-                        : "Submitting..."
+                        : "Sending..."
                       : lang === "bn"
                         ? "বার্তা পাঠান"
-                        : "Submit Inquiry"}
+                        : "Send message"}
                   </Button>
                 </form>
               </CardContent>
             </Card>
           </div>
 
-          {/* Office Details & Map Placeholder */}
+          {/* Office details and map */}
           <div className="space-y-6 lg:col-span-5">
             <Card>
               <CardHeader>
                 <CardTitle className="text-lg">
-                  {lang === "bn" ? "সরাসরি যোগাযোগ" : "Office Details"}
+                  {lang === "bn" ? "সরাসরি যোগাযোগ" : "Visit or call"}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-sm text-ink-700">
@@ -314,7 +314,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
                     </p>
                     <a
                       href={siteSettings.phoneHref}
-                      className="mt-0.5 block hover:text-gold-600"
+                      className="mt-0.5 block hover:underline"
                     >
                       {siteSettings.phone}
                     </a>
@@ -332,7 +332,7 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
                     </p>
                     <a
                       href={`mailto:${siteSettings.email}`}
-                      className="mt-0.5 block break-all hover:text-gold-600"
+                      className="mt-0.5 block break-all hover:underline"
                     >
                       {siteSettings.email}
                     </a>
@@ -374,16 +374,48 @@ export function ContactClient({ visaOptions }: { visaOptions: VisaOption[] }) {
               </CardContent>
             </Card>
 
-            {/* Map Placeholder */}
             <Card className="overflow-hidden">
-              <div className="flex h-48 flex-col items-center justify-center bg-navy-900/95 px-6 text-center text-white">
-                <MapPin className="h-7 w-7 text-gold-400" aria-hidden="true" />
-                <p className="mt-2 font-serif text-base font-semibold">
-                  {lang === "bn" ? "অফিস লোকেশন ম্যাপ (প্লেসহোল্ডার)" : "Office Location Map (Placeholder)"}
-                </p>
-                <p className="mt-1 max-w-xs text-xs text-slate-300">
+              {/* The bundled map only covers the Gulshan office, so it is hidden
+                  if the address is changed in Site Settings. */}
+              {/gulshan/i.test(siteSettings.address) ? (
+                <figure className="relative">
+                  <Image
+                    src="/images/map-gulshan.png"
+                    alt={
+                      lang === "bn"
+                        ? "গুলশান এভিনিউ ও আশেপাশের এলাকার মানচিত্র"
+                        : "Street map of Gulshan Avenue and the surrounding area"
+                    }
+                    width={1200}
+                    height={640}
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="h-60 w-full object-cover"
+                  />
+                  <figcaption className="absolute bottom-0 right-0 bg-white/90 px-2 py-0.5 text-xs text-ink-700">
+                    ©{" "}
+                    <a
+                      href="https://www.openstreetmap.org/copyright"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline"
+                    >
+                      OpenStreetMap contributors
+                    </a>
+                  </figcaption>
+                </figure>
+              ) : null}
+              <div className="flex flex-wrap items-center justify-between gap-3 p-5">
+                <p className="max-w-xs leading-snug text-navy-950">
                   {lang === "bn" ? siteSettings.addressBn : siteSettings.address}
                 </p>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteSettings.address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses({ variant: "secondary", size: "sm" })}
+                >
+                  {lang === "bn" ? "ম্যাপে দেখুন" : "Open in Google Maps"}
+                </a>
               </div>
             </Card>
           </div>

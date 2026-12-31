@@ -146,7 +146,7 @@ export default async function AdminReportsPage() {
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <div className="space-y-1.5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+              <p className="text-xs font-semibold text-ink-600">
                 Leads by Status
               </p>
               {leadsByStatus.length === 0 ? (
@@ -161,7 +161,7 @@ export default async function AdminReportsPage() {
               )}
             </div>
             <div className="space-y-1.5 border-t border-border-subtle pt-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+              <p className="text-xs font-semibold text-ink-600">
                 Document Review Counts
               </p>
               {docsByStatus.length === 0 ? (
